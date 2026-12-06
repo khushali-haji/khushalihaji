@@ -2289,6 +2289,14 @@
     }
   </style>
   <script src="js/cursor-handoff.js"></script>
+
+  <style>
+    /* ── Alternate landing page overrides ── */
+    body::after { display: none; }
+
+    /* quiet project label: a small handwritten note above the title, like the section label */
+    .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .55); margin-bottom: .15rem; }
+  </style>
 </head>
 
 <body>
@@ -2297,7 +2305,6 @@
 
   <nav class="nav" id="nav" aria-label="Primary">
     <a class="nav-brand" href="index.html">Khushali Haji</a>
-    <span class="nav-loc"><span class="loc-dot" aria-hidden="true"></span><span class="sr-only">Currently in </span>New York</span>
     <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span><span></span><span></span>
     </button>
@@ -2328,24 +2335,12 @@
   </nav>
 
   <canvas id="mapGrid" aria-hidden="true"></canvas>
-  <div class="bg-orb" aria-hidden="true"></div>
   <div class="hero-fade" id="heroFade" aria-hidden="true"></div>
   <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
   <div class="cursor-arrow" id="cursorArrow" aria-hidden="true"></div>
-  <div class="progress-line" aria-hidden="true"></div>
   <canvas id="ray-canvas" aria-hidden="true"></canvas>
 
   <main id="main">
-  <div class="location-tag">
-    <span class="loc-text">
-      <span class="loc-label">Current Location</span>
-      <span class="loc-row">
-        <span class="loc-dot" aria-hidden="true"></span>
-        <span class="loc-name">New York</span>
-      </span>
-      <span class="loc-coords">40.71&deg; N, 74.01&deg; W</span>
-    </span>
-  </div>
 
   <section class="hero" aria-label="Introduction">
     <div class="hero-content">
@@ -2393,8 +2388,8 @@
     <div class="projects-grid">
       <a class="project-card reveal" href="case-studies/conflict-lens.html">
         <div class="project-media is-whole is-zoomed" style="--media-bg:#1b1e1a"><img src="images/card-conflict-lens.jpg" alt="Conflict Lens home screen: a dark input page with a paste-a-link field and an Analyze Link button" loading="lazy"></div>
-        <span class="project-num">01</span>
-        <h3 class="project-title">Conflict Lens</h3>
+        
+        <h3 class="project-title"><span class="t-num">No. 1</span>Conflict Lens</h3>
         <p class="project-desc">Turns a single news article into a geo-referenced, bias-aware conflict briefing, in
           under a minute. A map-first dashboard that synthesizes location, actors, history, and source slant in one
           view.
@@ -2407,8 +2402,8 @@
       </a>
       <a class="project-card reveal" href="case-studies/fin-lit-ed.html">
         <div class="project-media"><img src="images/card-fin-lit-ed.jpg" alt="The strain index chart from the Fin-Lit case study: satisfaction lines trending down and vulnerability lines trending up across income groups" loading="lazy"></div>
-        <span class="project-num">02</span>
-        <h3 class="project-title">Fin-Lit Education<span class="pt-sub">
+        
+        <h3 class="project-title"><span class="t-num">No. 2</span>Fin-Lit Education<span class="pt-sub">
             <p>(A Data Analysis)</p>
           </span></h3>
         <p class="project-desc">Making the case for a financial literacy education app that personalizes learning by
@@ -2422,8 +2417,8 @@
       </a>
       <a class="project-card reveal" href="case-studies/st-joes-hoes.html">
         <div class="project-media"><img src="images/card-st-joes-hoes.jpg" alt="The residents of St. Joseph’s gathered around the communal dinner table" loading="lazy"></div>
-        <span class="project-num">03</span>
-        <h3 class="project-title">St. Joe's Hoes</h3>
+        
+        <h3 class="project-title"><span class="t-num">No. 3</span>St. Joe's Hoes</h3>
         <p class="project-desc">A character-driven documentary exploring immigration, housing insecurity, and creative
           ambition in NYC.
           Edited, filmed, and produced independently. Premiered at Woodstock Film Festival 2026.
@@ -2436,8 +2431,8 @@
       </a>
       <a class="project-card reveal" href="case-studies/excalidraw-attribution.html">
         <div class="project-media is-whole" style="--media-bg:#fff"><img src="images/card-excalidraw.jpg" alt="Annotated before and after of the Excalidraw export dialog, with notes on the added formats, aspect ratios and default attribution mark" loading="lazy"></div>
-        <span class="project-num">04</span>
-        <h3 class="project-title">Made with Excalidraw</h3>
+        
+        <h3 class="project-title"><span class="t-num">No. 4</span>Made with Excalidraw</h3>
         <p class="project-desc">Led product design and strategy for Excalidraw, an open source whiteboard whose drawings travel
           everywhere without credit. The idea: a quiet, free-to-remove credit on every shared drawing, plus a way to
           measure it.</p>
@@ -2449,8 +2444,8 @@
       </a>
       <div class="project-card is-soon is-teaser reveal">
         <div class="project-media" aria-hidden="true"><span class="soon-label">Coming soon</span></div>
-        <span class="project-num">05</span>
-        <h3 class="project-title">Ghar Se<span class="sr-only"> (coming soon)</span></h3>
+        
+        <h3 class="project-title"><span class="t-num">No. 5</span>Ghar Se<span class="sr-only"> (coming soon)</span></h3>
         <p class="project-desc">A chat assistant for women in Ahmedabad who sell homemade food. It turns a phone photo and
           a short description, in their own language, into designed marketing assets and copy in English or other
           languages, supporting economic mobility and financial literacy.</p>
@@ -2462,8 +2457,8 @@
       </div>
       <div class="project-card is-soon is-teaser reveal">
         <div class="project-media" aria-hidden="true"><span class="soon-label">Coming soon</span></div>
-        <span class="project-num">06</span>
-        <h3 class="project-title">SlideVault<span class="sr-only"> (coming soon)</span></h3>
+        
+        <h3 class="project-title"><span class="t-num">No. 6</span>SlideVault<span class="sr-only"> (coming soon)</span></h3>
         <p class="project-desc">A platform for M Moser Associates' proposal team to search through 45 years of
           presentations and slideshows. Surfaces slides through natural-language and AI-powered smart searches, and
           suggests outlines to guide assembly and export of ready-to-edit PowerPoint decks.</p>
@@ -2584,13 +2579,25 @@
 
         mx.setLineDash([]);
 
-        // Small dots at major-line intersections
+        // Cross-stitches at major-line intersections (sit on the bowed latitude line)
+        mx.strokeStyle = 'rgba(26,107,107,0.3)';
+        mx.lineWidth = 1;
+        mx.lineCap = 'round';
+        let k = 0;
         for (let y = 0; y <= h + hStep * 5; y += hStep * 5) {
-          for (let x = 0; x <= w + vStep * 5; x += vStep * 5) {
+          for (let x = 0; x <= w + vStep * 5; x += vStep * 5, k++) {
+            const t = x / w, yy = y + 2 * t * (1 - t) * bow;
+            // hand-sewn: each stitch is turned a little, its two threads are
+            // gently bowed, and the top thread runs slightly longer
+            const rot = Math.sin(k * 2.7) * 0.16;
+            mx.save();
+            mx.translate(x, yy);
+            mx.rotate(rot);
             mx.beginPath();
-            mx.arc(x, y, 1.8, 0, Math.PI * 2);
-            mx.fillStyle = dotColor;
-            mx.fill();
+            mx.moveTo(-2.6, -2.8); mx.quadraticCurveTo(0.5, -0.4, 2.4, 2.6);
+            mx.moveTo(2.9, -3.1); mx.quadraticCurveTo(-0.3, 0.3, -2.7, 3.0);
+            mx.stroke();
+            mx.restore();
           }
         }
       }
