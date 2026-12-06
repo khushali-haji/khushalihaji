@@ -125,6 +125,16 @@
       opacity: 0.55;
     }
 
+    /* Teal depth gradient (html::before so it sits behind the page content, not over it) */
+    html::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 95% 85% at 14% 45%, rgba(26, 107, 107, 0.12) 0%, rgba(26, 107, 107, 0.05) 40%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
     /* Map grid canvas */
     #mapGrid {
       position: fixed;
@@ -652,6 +662,17 @@
       border-radius: 46% 54% 48% 52% / 54% 46% 53% 47%;
       transform: rotate(5deg);
       border-color: rgba(26, 107, 107, 0.32);
+    }
+
+    /* the portrait gif has a solid white background; a faint teal wash over it
+       settles it into the tinted page */
+    .hero-gif::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: rgba(26, 107, 107, 0.04);
+      pointer-events: none;
     }
 
     .hero-gif img,
