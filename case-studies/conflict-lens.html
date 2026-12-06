@@ -3767,16 +3767,13 @@
       <p class="eyebrow">01 / The Problem</p>
       <h2 class="section-head">Your first read on an international conflict shouldn't take 12 browser tabs</h2>
       <p class="body lede">
-        When an international event breaks, a single news report gives you fragments, not holistic understanding. The
-        main location may be named at the top, but the rest of its international dynamics and its actors are never in
-        visual form. You have to look up who is where, and how the geography plays a role. The
-        historical backdrop is assumed to be knowledge the reader already has. And the article's own media slant is
-        invisible unless you already know the outlet's political positioning.
+        A single news report gives you fragments. The main location is named at the top, but who is where, how the
+        geography matters and the history behind it are left for you to look up. And the article's slant is invisible
+        unless you already know the outlet's politics.
       </p>
       <p class="body">
-        So an engaged reader does the synthesis by hand: open a second map tab to locate where the action occurred, skim
-        Wikipedia to understand the history, and load a media-bias tool to detect the narrative framing. Three tools,
-        ten minutes, and most readers give up before starting. Worse, the most rigorous reporting sits behind paywalls.
+        So engaged readers stitch it together by hand across several tabs. Ten minutes later, most have given up.
+        And the most rigorous reporting sits behind paywalls.
       </p>
       <!-- Users: three persona snapshots -->
       <h3 class="sub">User Stories</h3>
@@ -3786,19 +3783,17 @@
             <img width="969" height="1180" src="Conflict%20Lens/User1_Jamila_crop.png" loading="lazy" alt="Illustrated portrait of Jamila">
           </div>
           <p class="persona-role">Journalist</p>
-          <p class="persona-text"><strong>Jamila</strong> is a journalist, who wants a <strong>fast synthesis</strong>
-            of an unfolding conflict's timeline, actors, and geography, so that she has a grounded starting point
-            before she starts writing about a connected story.</p>
+          <p class="persona-text"><strong>Jamila</strong> is a journalist who needs a <strong>fast synthesis</strong>
+            of a conflict's timeline, actors and geography before she starts writing.</p>
         </div>
         <div class="persona-col">
           <div class="persona-icon">
             <img width="1055" height="1285" src="Conflict%20Lens/User2_Zaif_crop.png" loading="lazy" alt="Illustrated portrait of Zaif">
           </div>
           <p class="persona-role">Researcher &amp; Tutor</p>
-          <p class="persona-text"><strong>Zaif</strong> is a tutor teaching an international affairs
-            class, who wants an interactive, <strong>visual walkthrough</strong> of a conflict's history and media
-            framing, so that they can quickly brief their students live on screen instead of narrating from static
-            notes.</p>
+          <p class="persona-text"><strong>Zaif</strong> teaches international affairs and wants a
+            <strong>visual walkthrough</strong> of a conflict's history and media framing, to brief students live
+            instead of narrating from static notes.</p>
         </div>
         <div class="persona-col">
           <div class="persona-icon">
@@ -3806,9 +3801,9 @@
               style="transform: translateY(10px);">
           </div>
           <p class="persona-role">Reader</p>
-          <p class="persona-text"><strong>Amara</strong> is a member of a diaspora community, who wants to understand
-            a conflict in her home region beyond the <strong>biased coverage</strong> that reaches her, whose framing
-            she already distrusts, so that she can form her own read on events. </p>
+          <p class="persona-text"><strong>Amara</strong> is part of a diaspora community and wants to understand
+            a conflict in her home region beyond the <strong>biased coverage</strong> that reaches her, so she can
+            form her own read.</p>
         </div>
       </div>
 
@@ -4087,36 +4082,31 @@
 
       <div class="decision">
         <h4>The map leads, the article supports.</h4>
-        <p class="line"><b>Why</b>News layouts put the text first and the map off to the side, which leaves the reader picturing
-          the geography in their head. I made the map the main canvas and pinned every event and actor to it, so
-          the story hangs off the place.</p>
+        <p class="line"><b>Why</b>News layouts put the text first and the map off to the side, so readers picture the geography
+          in their head. I made the map the main canvas and pinned every event and actor to it.</p>
         <p class="line"><b>Cost</b>Less room for the article text, which now sits in panels floating over the map.</p>
       </div>
 
       <div class="decision">
         <h4>Results arrive in stages, not all at once.</h4>
-        <p class="line"><b>Why</b>One big request to the model took over 25 seconds, often timed out and returned broken data.
-          Splitting it into three smaller model calls lets the map and key details appear first while the slower
-          analysis keeps loading.</p>
+        <p class="line"><b>Why</b>One big request to the model took over 25 seconds and often timed out. Three smaller calls
+          let the map and key details appear first while the slower analysis keeps loading.</p>
         <p class="line"><b>Cost</b>Three calls to keep in sync instead of one.</p>
       </div>
 
       <div class="decision">
         <h4>A PDF upload for paywalled articles.</h4>
-        <p class="line"><b>Why</b>The scraper can't get past subscriber login screens, and the most rigorous reporting often sits
-          behind them. Saving the page as a PDF and uploading it lets readers bring the article in themselves. Pasted
-          text and screenshots work too.</p>
-        <p class="line"><b>Cost</b>An extra step for the reader. Some wire services (Reuters, AP, Bloomberg) also block scrapers
-          outright, so the app says up front which outlets work as a link and which need a PDF, and a blocked
-          request shows a plain message instead of an error code.</p>
+        <p class="line"><b>Why</b>The scraper can't get past subscriber logins, and the best reporting often sits behind them.
+          Readers can save the page as a PDF and upload it. Pasted text and screenshots work too.</p>
+        <p class="line"><b>Cost</b>An extra step. Reuters, AP and Bloomberg block scrapers outright, so the app says up front
+          which outlets work as a link and which need a PDF.</p>
       </div>
 
       <div class="decision">
         <h4>The bias read is labeled as the model's view.</h4>
-        <p class="line"><b>Why</b>The bias read is itself an automated judgment. The model can make things up or carry its own
-          slant, so presenting it as fact would be dishonest. The "Journalistic Analysis" panel states plainly that
-          Gemini produced it, so readers weigh it as one model's read, not a verdict. The outlet's owner and lean
-          rating come from a fixed reference table.</p>
+        <p class="line"><b>Why</b>The bias read is an automated judgment, and the model can carry its own slant. The
+          "Journalistic Analysis" panel says plainly that Gemini produced it, so readers weigh it as one model's read,
+          not a verdict. The outlet's owner and lean come from a fixed reference table.</p>
         <p class="line"><b>Cost</b>One model grading bias is the ceiling for now. A second model as a cross-check is next.</p>
       </div>
     </section>
@@ -4219,7 +4209,8 @@
         </figcaption>
       </div>
 
-      <h3 class="sub">Hardening the AI pipeline</h3>
+      <details class="ev-more">
+        <summary>See how I hardened the AI pipeline</summary>
       <p class="body">
         Every article is sent to Gemini, the AI model behind the app. That handoff could go wrong in ways ordinary
         apps don't face. For example, Gemini can refuse to answer, or a web page can try to give it orders (prompt
@@ -4248,6 +4239,7 @@
         <p class="line"><b>Cost</b>Not a complete fix, since no known method fully stops prompt injection. It closes the
           obvious gap.</p>
       </div>
+      </details>
 
     </section>
 
@@ -4294,7 +4286,7 @@
       <p class="body">Claude was my AI assistant. It ran the articles, checked facts, graded and built fixes under my direction. I graded Round 1 and reviewed Claude's pass. Every problem went into a log of about 70 fixes, and each fix was replayed on all the earlier articles before the next round.</p>
 
       <h3 class="sub">Error analysis</h3>
-      <p class="body">Every way a briefing could mislead a reader was noted and grouped into 13 error types. These taught me the most.</p>
+      <p class="body">Every way a briefing could mislead a reader was noted and grouped into 13 error types. The biggest lesson was that the model often ignored written instructions, so the rules that mattered became checks in code.</p>
       <div class="decision">
         <span class="ev-tag">Round 1</span>
         <h4>It read the whole page.</h4>
@@ -4307,6 +4299,8 @@
         <p class="line"><b>Found</b>My instructions asked every article for a conflict timeline, so a tech story about AI attacks got 17 events, 13 of them Palestine-Israel history.</p>
         <p class="line"><b>Fix</b>The app now checks whether a story involves conflict first. That article went from passing no sections to all five.</p>
       </div>
+      <details class="ev-more">
+        <summary>See the other 3 errors</summary>
       <div class="decision">
         <span class="ev-tag">Rounds 2 and 3</span>
         <h4>The grader was too lenient.</h4>
@@ -4333,7 +4327,7 @@
       </div>
         <p class="line"><b>Fix</b>It now accepts spelling variants within a country and removes any pin outside the country it names.</p>
       </div>
-      <p class="body">The model often ignored written instructions, so the rules that mattered became checks in code.</p>
+      </details>
 
       <h3 class="sub">Results</h3>
       <p class="body">After four rounds, the same 18 articles went from <strong>44% to 63% of sections passed</strong>. Five fresh articles scored 72%.</p>
