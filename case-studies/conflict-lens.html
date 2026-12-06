@@ -4614,7 +4614,9 @@
     const sections = document.querySelectorAll('section');
     const observerOptions = {
       root: null,
-      threshold: 0.1,
+      // 0, not 0.1: a long section on a short screen (phone in landscape) can never
+      // show 10% of its height at once, so it would stay invisible forever
+      threshold: 0,
       rootMargin: '0px 0px -50px 0px'
     };
 
