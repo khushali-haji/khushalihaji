@@ -125,16 +125,6 @@
       opacity: 0.55;
     }
 
-    /* Teal depth gradient */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(ellipse 85% 75% at 12% 50%, rgba(26, 107, 107, 0.07) 0%, transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
     /* Map grid canvas */
     #mapGrid {
       position: fixed;
@@ -143,22 +133,6 @@
       height: 100%;
       pointer-events: none;
       z-index: 0;
-    }
-
-    /* Drifting gradient orb */
-    .bg-orb {
-      position: fixed;
-      width: 72vmax;
-      height: 72vmax;
-      border-radius: 50%;
-      background: radial-gradient(circle at center,
-          rgba(26, 107, 107, 0.09) 0%,
-          rgba(201, 162, 39, 0.05) 42%,
-          transparent 66%);
-      pointer-events: none;
-      z-index: 0;
-      animation: orbDrift 20s ease-in-out infinite;
-      will-change: transform;
     }
 
     /* Custom cursor — hand-drawn outline pointer.
@@ -238,135 +212,6 @@
       opacity: 0;
       transition: opacity 0.8s ease;
       will-change: translate;
-    }
-
-    /* Bottom progress line */
-    .progress-line {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 0%;
-      height: 1.5px;
-      background: linear-gradient(to right, var(--teal), var(--yellow));
-      z-index: 10;
-      pointer-events: none;
-      animation: drawLine 2s 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    /* Location marker — a map-style coordinate readout pinned bottom-right.
-       z-index 1 keeps it above the map background (0) but UNDER the cards and
-       sections (z-index 2), so foreground content scrolls over it. */
-    .location-tag {
-      position: fixed;
-      bottom: max(1.4rem, 2.6vh);
-      right: max(1.6rem, 3.4vw);
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0;
-      font-family: var(--mono);
-      animation: fadeUp 1s 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .loc-text {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      line-height: 1.4;
-    }
-
-    .loc-label {
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(24, 21, 18, 0.64);
-    }
-
-    .loc-row {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin: 2px 0 1px;
-    }
-
-    .loc-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--teal);
-      flex-shrink: 0;
-      animation: locPulse 2.6s ease-out infinite;
-    }
-
-    .loc-name {
-      font-size: 13px;
-      letter-spacing: 0.06em;
-      color: var(--teal);
-    }
-
-    .loc-coords {
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      color: rgba(24, 21, 18, 0.64);
-    }
-
-    @keyframes locPulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(26, 107, 107, 0.45);
-      }
-
-      70% {
-        box-shadow: 0 0 0 8px rgba(26, 107, 107, 0);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(26, 107, 107, 0);
-      }
-    }
-
-    /* City readout inside the nav bar — phones only (see the 560px query below).
-       It's a flex child, so it centres vertically with the brand and keeps a fixed
-       gap from the hamburger, which is absolutely positioned at the right edge. */
-    .nav-loc {
-      display: none;
-      align-items: center;
-      gap: 0.45rem;
-      margin-left: auto;
-      margin-right: calc(30px + 1.1rem);
-      position: relative;
-      top: 1px;   /* the logo's ink sits ~1px below its box centre; keep New York on the same axis */
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      line-height: 1;
-      color: var(--teal);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 560px) {
-      /* Phones: the floating readout gives way to a compact one inside the nav bar */
-      .location-tag {
-        display: none;
-      }
-
-      .nav-loc {
-        display: flex;
-      }
-
-      .loc-coords {
-        display: none;
-      }
-
-      .loc-name {
-        font-size: 10px;
-        letter-spacing: 0.16em;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .loc-dot {
-        animation: none;
-      }
     }
 
     /* ─── Nav bar ──────────────────────────────────────────────────────────────── */
@@ -1098,34 +943,6 @@
       }
     }
 
-    @keyframes orbDrift {
-      0% {
-        transform: translate(2vw, 4vh);
-      }
-
-      25% {
-        transform: translate(44vw, -6vh);
-      }
-
-      50% {
-        transform: translate(6vw, 36vh);
-      }
-
-      75% {
-        transform: translate(36vw, 22vh);
-      }
-
-      100% {
-        transform: translate(2vw, 4vh);
-      }
-    }
-
-    @keyframes drawLine {
-      to {
-        width: 100%;
-      }
-    }
-
     /* ─── Sections below the hero ─────────────────────────────── */
     .section-label {
       font-family: 'Caveat', cursive;
@@ -1324,7 +1141,6 @@
           transparent 8px 16px);
     }
 
-    .project-card.is-soon .project-num,
     .project-card.is-soon .project-title,
     .project-card.is-soon .project-desc,
     .project-card.is-soon .project-tags {
@@ -1332,7 +1148,6 @@
     }
 
     /* Teaser card (Ghar Se): the card stays greyed out, but its copy is readable */
-    .project-card.is-soon.is-teaser .project-num,
     .project-card.is-soon.is-teaser .project-title,
     .project-card.is-soon.is-teaser .project-desc,
     .project-card.is-soon.is-teaser .project-tags {
@@ -1350,14 +1165,6 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(40, 36, 33, 0.7);
-    }
-
-    .project-num {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      color: var(--yellow-text);
-      margin-bottom: 1rem;
     }
 
     .project-title {
@@ -1645,26 +1452,6 @@
       .gif-ring {
         --gif-size: 84px;
       }
-
-      /* location readout: compact, top right just under the nav, scrolling away with the page */
-      .location-tag {
-        position: absolute;
-        top: 4.4rem;
-        bottom: auto;
-        right: 1.6rem;
-      }
-
-      .loc-coords {
-        display: none;
-      }
-
-      .loc-label {
-        font-size: 9px;
-      }
-
-      .loc-name {
-        font-size: 11px;
-      }
     }
 
     @media (orientation: landscape) and (max-height: 500px) {
@@ -1675,25 +1462,6 @@
       html.force-touch .hero-gif,
       html.force-touch .gif-ring {
         --gif-size: 84px;
-      }
-
-      html.force-touch .location-tag {
-        position: absolute;
-        top: 4.4rem;
-        bottom: auto;
-        right: 1.6rem;
-      }
-
-      html.force-touch .loc-coords {
-        display: none;
-      }
-
-      html.force-touch .loc-label {
-        font-size: 9px;
-      }
-
-      html.force-touch .loc-name {
-        font-size: 11px;
       }
     }
 
@@ -1732,7 +1500,6 @@
       .hero-gif,
       .gif-ring,
       .hero-body.shown,
-      .bg-orb,
       .word-trigger {
         animation: none;
       }
@@ -1783,14 +1550,6 @@
       .hero {
         padding-left: 4rem;
         padding-right: 4rem;
-      }
-
-      /* location readout moves from the bottom corner to just under the nav, top right;
-         absolute (not fixed) so it stays at the top and scrolls away with the page */
-      .location-tag {
-        position: absolute;
-        top: 4.6rem;
-        bottom: auto;
       }
     }
 
@@ -1843,12 +1602,6 @@
         right: -0.8rem;
         bottom: 3.1rem;
       }
-
-      .location-tag {
-        top: 4.6rem;
-        bottom: auto;
-        right: 1.1rem;
-      }
     }
 
     @media (orientation: landscape) and (max-height: 500px) and (min-width: 640px) and (max-width: 759px) {
@@ -1860,12 +1613,6 @@
       html.force-touch .hover-invite {
         right: -0.8rem;
         bottom: 3.1rem;
-      }
-
-      html.force-touch .location-tag {
-        top: 4.6rem;
-        bottom: auto;
-        right: 1.1rem;
       }
     }
 
@@ -1880,12 +1627,6 @@
         right: -0.95rem;
         bottom: 2.55rem;
       }
-
-      .location-tag {
-        top: 4.9rem;
-        bottom: auto;
-        right: 1rem;
-      }
     }
 
     @media (orientation: landscape) and (max-height: 500px) and (min-width: 760px) and (max-width: 889px) {
@@ -1897,12 +1638,6 @@
       html.force-touch .hover-invite {
         right: -0.95rem;
         bottom: 2.55rem;
-      }
-
-      html.force-touch .location-tag {
-        top: 4.9rem;
-        bottom: auto;
-        right: 1rem;
       }
     }
 
@@ -1916,12 +1651,6 @@
       .hover-invite {
         right: -1.2rem;
       }
-
-      .location-tag {
-        top: 4.8rem;
-        bottom: auto;
-        right: 1.1rem;
-      }
     }
 
     @media (orientation: landscape) and (max-height: 500px) and (min-width: 890px) and (max-width: 1000px) {
@@ -1932,12 +1661,6 @@
 
       html.force-touch .hover-invite {
         right: -1.2rem;
-      }
-
-      html.force-touch .location-tag {
-        top: 4.8rem;
-        bottom: auto;
-        right: 1.1rem;
       }
     }
 
@@ -2018,12 +1741,6 @@
       .hover-invite {
         right: -0.9rem;
       }
-
-      .location-tag {
-        top: 6.5rem;
-        bottom: auto;
-        right: 2.6rem;
-      }
     }
 
     /* iPad Pro 11" portrait */
@@ -2031,24 +1748,12 @@
       .hover-invite {
         right: -0.7rem;
       }
-
-      .location-tag {
-        top: 6.2rem;
-        bottom: auto;
-        right: 2.7rem;
-      }
     }
 
     /* iPad Pro 12.9" portrait */
     @media (orientation: portrait) and (min-width: 901px) and (max-width: 1100px) {
       .hover-invite {
         right: -0.7rem;
-      }
-
-      .location-tag {
-        top: 6.7rem;
-        bottom: auto;
-        right: 2.7rem;
       }
     }
 
@@ -2291,8 +1996,6 @@
   <script src="js/cursor-handoff.js"></script>
 
   <style>
-    /* ── Alternate landing page overrides ── */
-    body::after { display: none; }
 
     /* quiet project label: a small handwritten note above the title, like the section label */
     .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .55); margin-bottom: .15rem; }
