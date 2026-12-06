@@ -610,8 +610,8 @@
     .ev-more { margin: 1.6rem 0 2.4rem; }
     .ev-more summary { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); padding: .5rem 0; }
     .ev-more[open] summary { margin-bottom: .8rem; }
-    .ev-link { display: inline-block; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); border: 1.5px solid var(--ink); border-radius: 3px; padding: .75rem 1.1rem; text-decoration: none; background: var(--card-paper); box-shadow: 3px 3px 0 var(--rule); }
-    .ev-link:hover { box-shadow: 3px 3px 0 var(--ink); }
+    .ev-link { display: inline-block; margin-top: 1.2rem; font-family: var(--serif); font-weight: 500; font-size: clamp(16.5px, 1.4vw, 19px); color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .ev-link:hover { text-decoration-thickness: 2px; }
     .scorecard a { color: var(--teal); }
     #eval h3.sub { margin-top: 3.4rem; margin-bottom: 1.4rem; }
     @media (max-width: 720px) {
@@ -779,6 +779,9 @@
       font-size: 15.5px;
       color: var(--ink);
     }
+
+    .meta-link { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .meta-link:hover { text-decoration-thickness: 2px; }
 
     .hero-links {
       display: flex;
@@ -3678,6 +3681,10 @@
         <span class="meta-label">Stack</span>
         <span class="meta-val">React &middot; Leaflet &middot; Gemini</span>
       </div>
+      <div class="meta-item">
+        <span class="meta-label">AI eval</span>
+        <a class="meta-val meta-link" href="#eval">38 articles, 44% to 63% passed</a>
+      </div>
     </div>
 
     <!-- Screens deck: home screen, loading screen, and two coming-soon
@@ -3901,7 +3908,7 @@
       </figcaption>
 
       <h3 class="sub">Value Proposition</h3>
-      <p class="body"><strong>Conflict Lens is the only tool that puts geography, history, and media bias in one
+      <p class="body"><strong>Conflict Lens is the one tool I found that puts geography, history, and media bias in one
           view</strong>, turning a single article into a grounded briefing in under a minute.</p>
 
     </section>
@@ -3911,8 +3918,8 @@
       <p class="eyebrow">03 / Scope</p>
       <h2 class="section-head">The flow</h2>
       <p class="body">
-        For the MVP, I kept the scope extremely narrow. No user accounts, no saved dashboards, and no feed
-        pages. The entire product is optimized for a single 3-step sequence: Input link or PDF &rarr; Run processing
+        For the MVP, I kept the scope extremely narrow. No accounts, no saved dashboards, and no feed
+        pages. The entire product is optimized for a single 3-step sequence: Input a link, text, PDF or screenshot &rarr; Run processing
         &rarr; Explore interactive briefing.
       </p>
 
@@ -3948,8 +3955,7 @@
           <p class="pipeline-hint" id="pipelineHint"></p>
         </div>
         <figcaption>
-          <b>Pipeline Walkthrough:</b> Simulates sequential processing, delivering core spatial metadata
-          quickly while heavy narrative analysis streams.
+          <b>Pipeline walkthrough.</b> The map and core details arrive first while the slower analysis keeps loading.
         </figcaption>
       </div>
 
@@ -3970,8 +3976,8 @@
       <div class="screen-block">
         <div class="screen-copy">
           <h3 class="sub">Screen 1: Input</h3>
-          <p class="body">A quiet, editorial entry point of warm neutrals, sage highlights, and a clean serif title
-            layout. A simple two tab selector allows pasting an article URL or dragging in a raw PDF file.</p>
+          <p class="body">An entry point with one box for a link. Below it, options for a PDF, pasted text or a screenshot, and
+            three example articles to try.</p>
         </div>
         <div class="swf">
           <span class="swf-lab">Input</span>
@@ -3985,9 +3991,8 @@
       <div class="screen-block">
         <div class="screen-copy">
           <h3 class="sub">Screen 2: Analysis</h3>
-          <p class="body">The wait screen uses precise copy indicating what stage is processing:
-            <em>"Extracting primary incidents and locating actors (~5-10s)..."</em> Honest state indicators manage
-            expectations and lower perceived wait times.
+          <p class="body">The wait screen says what stage it's on, such as
+            <em>"Extracting incidents, locating actors ~5-10s"</em>. Honest progress makes the wait feel shorter.
           </p>
         </div>
         <div class="swf">
@@ -4004,9 +4009,8 @@
       <div class="screen-block">
         <div class="screen-copy">
           <h3 class="sub">Screen 3: The Briefing Dashboard</h3>
-          <p class="body">A dark, high contrast satellite map fills the background, with clean panels floating on top.
-            Map boundaries automatically adjust on load to display all georeferenced events, with timeline markers
-            matching the color coded map pins.</p>
+          <p class="body">A full-screen map with panels floating on top. It loads framed to show every located event, and
+            timeline markers match the color of the map pins. There's a light and a dark theme.</p>
         </div>
         <div class="swf">
           <span class="swf-lab">Briefing</span>
@@ -4043,15 +4047,14 @@
           </video>
         </div>
         <figcaption>
-          <b>The built product:</b> a full walkthrough of the desktop app, from input to the finished briefing.
+          A walkthrough of the desktop app before usability testing, from input to briefing.
         </figcaption>
       </div>
 
       <h3 class="sub" id="mobile">On mobile</h3>
       <p class="body">
-        Floating overlays on desktop maps are great, but they cover the entire viewport on a mobile screen. Instead of
-        wrapping overlays in tiny scroll zones, I reordered the layout so that the map remains the
-        base layer, and a bottom sheet slides up dynamically.
+        On a phone, floating panels would cover the whole map. So I kept the map as the base layer and made each
+        panel a bottom sheet that slides up.
       </p>
 
       <div class="media-container">
@@ -4120,23 +4123,20 @@
       <ul class="stack-points">
         <li>
           <b>Frontend Framework</b>
-          <span>React with Vite builds the interface, React-Leaflet draws the map over muted greyscale satellite tiles,
-            and the styling is hand tuned in custom CSS.</span>
+          <span>React with Vite, React-Leaflet for the map over muted greyscale tiles, and hand-tuned CSS.</span>
         </li>
         <li>
           <b>Backend Engine</b>
-          <span>Node and Express call Google Gemini three times per article, so results arrive in pieces without a long
-            single wait.</span>
+          <span>Node and Express call Gemini three times per article, so results arrive in pieces.</span>
         </li>
         <li>
           <b>Scraper Pipeline</b>
-          <span>Mozilla Readability, the engine behind Firefox's reader view, pulls the text out of a web page and
-            pdf-parse reads an uploaded PDF. Finished results are saved for 24 hours.</span>
+          <span>Mozilla Readability, the engine behind Firefox's reader view, pulls text from a page and pdf-parse
+            reads uploaded PDFs. Results are saved for 24 hours.</span>
         </li>
         <li>
           <b>Deployment</b>
-          <span>The interface is served as static files on GitHub Pages, and the backend runs on Render's free tier.
-          </span>
+          <span>Static files on GitHub Pages, and the backend on Render's free tier.</span>
         </li>
       </ul>
 
@@ -4202,21 +4202,12 @@
               in ~5s</text>
           </svg>
         </div>
-        <figcaption>
-          <b>System Architecture:</b> The React client sends a link to the Node backend, which scrapes the article
-          text and passes it to Gemini for geocoding and bias analysis, then streams the finished briefing back to the
-          client.
-        </figcaption>
       </div>
 
+      <h3 class="sub">Hardening the AI pipeline</h3>
+      <p class="body">Every article is sent to Gemini, and that handoff can fail in ways ordinary apps don't face. Gemini can refuse to answer, and a web page can try to give it orders. Each case needed its own fix.</p>
       <details class="ev-more">
-        <summary>See how I hardened the AI pipeline</summary>
-      <p class="body">
-        Every article is sent to Gemini, the AI model behind the app. That handoff could go wrong in ways ordinary
-        apps don't face. For example, Gemini can refuse to answer, or a web page can try to give it orders (prompt
-        injection). Each case needed to be handled in its own way.
-      </p>
-
+        <summary>See the 3 safeguards</summary>
       <div class="decision">
         <h4>Refusals show a message, not a crash.</h4>
         <p class="line"><b>Why</b>Gemini blocks responses it judges unsafe, and a basic integration assumes every response is
@@ -4281,7 +4272,7 @@
         </figcaption>
       </div>
 
-      <h3 class="sub">How I tested it</h3>
+      <h3 class="sub">Testing Methodology</h3>
       <p class="body">I ran 38 articles from 23 outlets through four rounds. Each briefing is graded pass or fail on five parts: core details, map pins, timeline, bias read and verification links. A fail means a reader would leave believing something wrong. My standard for the timeline and bias read was universal human rights and international humanitarian law, applied equally to civilians on every side, with no Western outlet treated as the neutral baseline.</p>
       <p class="body">Claude was my AI assistant. It ran the articles, checked facts, graded and built fixes under my direction. I graded Round 1 and reviewed Claude's pass. Every problem went into a log of about 70 fixes, and each fix was replayed on all the earlier articles before the next round.</p>
 
@@ -4377,7 +4368,7 @@
         <li>Only 2 of the 18 briefings passed all five sections after fixes, and none of the 5 fresh ones did.</li>
         <li>The fixes were built from the same 18 articles used to measure them, and the AI graded its own fixes, so the scores are probably generous.</li>
       </ul>
-      <a class="ev-link" href="https://docs.google.com/spreadsheets/d/1H8f4VNGiHujaivyghPGqg2zlXsMIrZOClR2mxhpltRc/edit?usp=sharing" target="_blank" rel="noopener">Open the full eval sheet &#8599;</a>
+      <a class="ev-link" href="https://docs.google.com/spreadsheets/d/1H8f4VNGiHujaivyghPGqg2zlXsMIrZOClR2mxhpltRc/edit?usp=sharing" target="_blank" rel="noopener">Open the full eval sheet</a>
     </section>
 
     <!-- ============ 10. REFLECTION ============ -->
@@ -4399,7 +4390,7 @@
         <li class="done"><span class="sc-mark" aria-hidden="true">&#10003;</span><strong>Under a minute</strong>
           <span>Loads in stages. The first run takes up to a minute while the free server wakes up.</span><span class="sr-only">Done.</span></li>
         <li class="testing"><span class="sc-mark" aria-hidden="true">&#9680;</span><strong>Accurate</strong>
-          <span>Better, not solved: 63% of sections passed on re-test, but only 2 of 18 briefings passed all five. <a href="https://docs.google.com/spreadsheets/d/1H8f4VNGiHujaivyghPGqg2zlXsMIrZOClR2mxhpltRc/edit?usp=sharing" target="_blank" rel="noopener">See the sheet &#8599;</a></span></li>
+          <span>Better, not solved: 63% of sections passed on re-test, but only 2 of 18 briefings passed all five. <a href="https://docs.google.com/spreadsheets/d/1H8f4VNGiHujaivyghPGqg2zlXsMIrZOClR2mxhpltRc/edit?usp=sharing" target="_blank" rel="noopener">See the sheet</a></span></li>
         <li class="testing"><span class="sc-mark" aria-hidden="true">&#9680;</span><strong>Useful to readers</strong>
           <span>Testing next: usability sessions with target readers.</span></li>
       </ul>
