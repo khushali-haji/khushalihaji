@@ -29,7 +29,11 @@
     input,
     select,
     textarea,
-    video {
+    video,
+    a,
+    summary,
+    label,
+    [role="button"] {
       cursor: none;
     }
 
@@ -568,53 +572,7 @@
     }
 
     /* What's next: three short themed columns */
-    .next-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.4rem;
-      margin-top: 0;
-    }
-
-    .next-grid > div {
-      padding: 1.1rem 1.2rem;
-      background: var(--card-paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 4px;
-      box-shadow: 3px 3px 0 var(--rule);
-      transition: var(--transition);
-    }
-
     /* same hover as the decision cards */
-    .next-grid > div:hover {
-      background: #fff;
-      transform: translateX(4px);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
-
-    .next-grid h4 {
-      font-family: var(--sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--teal);
-      margin: 0 0 0.5rem;
-    }
-
-    .next-grid ul {
-      list-style: disc;
-      padding-left: 1.1rem;
-      margin: 0;
-    }
-
-    .next-grid li {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 16px;
-      line-height: 1.45;
-      color: rgba(40, 36, 33, 0.85);
-      margin-bottom: 0.4rem;
-    }
-
     @media (max-width: 720px) {
       .scorecard li {
         grid-template-columns: 1.4rem 1fr;
@@ -622,9 +580,58 @@
       .scorecard li > span:not(.sc-mark):not(.sr-only) {
         grid-column: 2;
       }
-      .next-grid {
-        grid-template-columns: 1fr;
       }
+
+    /* Error analysis + AI eval */
+    .ev-chart { margin: 2.6rem 0 3rem; }
+    .ev-title { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 .5rem; }
+    .ev-key { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 0 0 1.4rem; font-family: var(--sans); font-size: 12px; }
+    .ev-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .45rem; background: #b3aa9b; }
+    .ev-key .after::before { background: var(--teal); }
+    .ev-row { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; align-items: center; margin-bottom: 1.1rem; }
+    .ev-label { font-family: var(--sans); font-size: 13px; color: var(--ink); }
+    .ev-bars { display: grid; gap: 2px; }
+    .ev-bar { display: flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: 11px; color: var(--ink); }
+    .ev-bar i { display: block; height: 11px; width: calc((100% - 3.2rem) * var(--v)); background: #b3aa9b; border-radius: 0 4px 4px 0; border-left: 1px solid var(--ink); }
+    .ev-bar.after i { background: var(--teal); }
+    .ev-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin: 1.8rem 0 1rem; }
+    .ev-maps figure { margin: 0; }
+    .ev-maps img { width: 100%; height: auto; display: block; border: 1.5px solid var(--ink); border-radius: 4px; }
+    .ev-output { margin: 1.4rem 0 1.8rem; padding: 1.1rem 1.2rem; background: var(--card-paper); border: 1.5px dashed var(--ink); border-radius: 4px; font-family: var(--mono); font-size: 13px; line-height: 1.7; }
+    .ev-output b { display: block; color: var(--coral); }
+    .ev-cases { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4rem; }
+    .ev-cases li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .75rem .2rem; border-bottom: 1.5px dashed var(--rule); font-family: var(--serif); font-weight: 500; font-size: 17px; color: var(--ink); }
+    .ev-cases b { font-family: var(--mono); font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .ev-cases i { font-style: normal; color: var(--teal); }
+    .ev-limits { margin: 0 0 2rem; padding-left: 1.2rem; font-family: var(--serif); font-weight: 500; font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.6; color: rgba(40, 36, 33, .85); }
+    .ev-limits li { margin-bottom: .7rem; }
+    .decision { position: relative; }
+    .ev-tag { position: absolute; top: 1.1rem; right: 1.2rem; font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: rgba(40, 36, 33, .55); }
+    .ev-more { margin: 1.6rem 0 2.4rem; }
+    .ev-more summary { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); padding: .5rem 0; }
+    .ev-more[open] summary { margin-bottom: .8rem; }
+    .ev-link { display: inline-block; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--teal); border: 1.5px solid var(--ink); border-radius: 3px; padding: .75rem 1.1rem; text-decoration: none; background: var(--card-paper); box-shadow: 3px 3px 0 var(--rule); }
+    .ev-link:hover { box-shadow: 3px 3px 0 var(--ink); }
+    .scorecard a { color: var(--teal); }
+    #eval h3.sub { margin-top: 3.4rem; margin-bottom: 1.4rem; }
+    @media (max-width: 720px) {
+      .ev-row { grid-template-columns: 1fr; gap: .35rem; }
+      .ev-maps, .ev-cases { grid-template-columns: 1fr; }
+    }
+
+    .next-card { margin-top: 1.4rem; padding: .7rem 2.1rem; background: var(--card-paper); border: 2px dashed rgba(40, 36, 33, .55); border-radius: 2px; box-shadow: 3px 3px 0 var(--rule); }
+    .next-table { margin-top: 0 !important; width: 100%; border-collapse: collapse; margin-top: 1.4rem; }
+    .next-table tr { border-bottom: 1.5px dashed rgba(40, 36, 33, .22); }
+    .next-table tr:last-child { border-bottom: 0; }
+    .next-table th { width: 11rem; text-align: left; vertical-align: top; padding: 1rem .2rem 1rem 0; font-family: 'Caveat', cursive; font-size: clamp(22px, 2.2vw, 26px); font-weight: 400; line-height: 1.1; color: var(--teal); }
+    .next-table td { padding: 1rem 0; font-family: var(--serif); font-weight: 500; font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.5; color: rgba(40, 36, 33, .85); }
+    .next-table p { margin: 0 0 .5rem; }
+    .next-table p:last-child { margin-bottom: 0; }
+    @media (max-width: 720px) {
+      .next-card { padding: .4rem 1.5rem; }
+      .next-table th, .next-table td, .next-table tr { display: block; width: auto; }
+      .next-table th { padding: 1rem 0 .2rem; }
+      .next-table td { padding: 0 0 1rem; }
     }
 
     /* Users — three persona snapshots, sitting above the How Might We */
@@ -2858,6 +2865,13 @@
         cursor: auto;
       }
 
+      a,
+      summary,
+      label,
+      [role="button"] {
+        cursor: pointer;
+      }
+
       .cursor-arrow {
         display: none;
       }
@@ -3628,7 +3642,7 @@
       <a href="#research">Research</a>
       <a href="#interface">Product</a>
       <a href="#decisions">Decisions</a>
-      <a href="#ai">AI</a>
+      <a href="#eval">Eval</a>
       <a href="#reflection">Results</a>
     </div>
   </nav>
@@ -3644,7 +3658,7 @@
       <strong>TLDR:</strong> When an international conflict breaks, a single news article leaves out the map, the
       history and the outlet's slant, so readers piece it together across a dozen tabs. Designed and built Conflict
       Lens: a web app that turns one article into a map-first briefing with a timeline, the key actors and a clearly
-      labeled bias read, in under a minute.
+      labeled bias read, in under a minute. Tested on 38 articles; on a re-test of 18, the share of sections passed rose from 44% to 63%.
     </p>
 
     <div class="meta-row" id="heroMeta" style="animation: fadeUp 0.8s 1.0s forwards;">
@@ -4082,15 +4096,16 @@
       <div class="decision">
         <h4>Results arrive in stages, not all at once.</h4>
         <p class="line"><b>Why</b>One big request to the model took over 25 seconds, often timed out and returned broken data.
-          Splitting it into four smaller requests lets the map and key details appear first while the slower
+          Splitting it into three smaller model calls lets the map and key details appear first while the slower
           analysis keeps loading.</p>
-        <p class="line"><b>Cost</b>Four requests to keep in sync instead of one.</p>
+        <p class="line"><b>Cost</b>Three calls to keep in sync instead of one.</p>
       </div>
 
       <div class="decision">
         <h4>A PDF upload for paywalled articles.</h4>
         <p class="line"><b>Why</b>The scraper can't get past subscriber login screens, and the most rigorous reporting often sits
-          behind them. Saving the page as a PDF and uploading it lets readers bring the article in themselves.</p>
+          behind them. Saving the page as a PDF and uploading it lets readers bring the article in themselves. Pasted
+          text and screenshots work too.</p>
         <p class="line"><b>Cost</b>An extra step for the reader. Some wire services (Reuters, AP, Bloomberg) also block scrapers
           outright, so the app says up front which outlets work as a link and which need a PDF, and a blocked
           request shows a plain message instead of an error code.</p>
@@ -4100,95 +4115,15 @@
         <h4>The bias read is labeled as the model's view.</h4>
         <p class="line"><b>Why</b>The bias read is itself an automated judgment. The model can make things up or carry its own
           slant, so presenting it as fact would be dishonest. The "Journalistic Analysis" panel states plainly that
-          Gemini produced it, so readers weigh it as one model's read, not a verdict.</p>
+          Gemini produced it, so readers weigh it as one model's read, not a verdict. The outlet's owner and lean
+          rating come from a fixed reference table.</p>
         <p class="line"><b>Cost</b>One model grading bias is the ceiling for now. A second model as a cross-check is next.</p>
       </div>
     </section>
 
-    <!-- ============ 7. DESIGNING FOR UNRELIABLE AI ============ -->
-    <section id="ai">
-      <p class="eyebrow">06 / AI + Safety Nets</p>
-      <h2 class="section-head">Designing for AI</h2>
-      <p class="body">
-        Language models are probabilistic systems. They can return malformed JSON, hallucinate URLs, or geocode
-        coordinates to the middle of the Atlantic Ocean. Designing for AI requires building defensive UI safety nets
-        around messy data.
-      </p>
-      <p class="body">
-        Early prompts told the model to never leave a coordinate or a score empty, so under uncertainty it started
-        inventing plausible-looking numbers instead. The fix was to let it say it didn't know. A model that always
-        looks confident is more dangerous than one that visibly isn't, especially in a tool reporting on real
-        conflicts and casualties.
-      </p>
-
-      <!-- Micro Prototype 4: Torn Paper comparison sandbox -->
-      <div class="media-container">
-        <div class="ai-comparison">
-          <div class="ai-controls">
-            <span class="ai-controls-title">Compare Interface States</span>
-            <div>
-              <button class="ai-toggle-btn active" data-state="raw">Raw LLM Output</button>
-              <button class="ai-toggle-btn" data-state="defensive">Defensive UX</button>
-            </div>
-          </div>
-          <div class="ai-cards-container" id="aiComparisonContent">
-            <!-- Raw State -->
-            <div class="ai-view-card raw-state" id="aiCardRaw">
-              <span class="card-badge">Raw LLM Output</span>
-              <h4>Hallucinated Verification Link</h4>
-              <p style="margin-bottom: 0.8rem;">
-                "source_url": "https://www.bbc.co.uk/news/world-middle-east-99999999" <span
-                  style="color:var(--coral); font-weight:bold;">(404 Not Found)</span>
-              </p>
-              <h4>Geocoding Coordinates</h4>
-              <p>"lat": 0.0, "lon": 0.0 <span style="color:var(--coral); font-weight:bold;">(Lands in the ocean)</span>
-              </p>
-            </div>
-          </div>
-        </div>
-        <figcaption>
-          <b>Defensive UX:</b> Toggle to see how Conflict Lens intercepts LLM failures (like constructing
-          queries instead of URL paths, and filtering out <code>0,0</code> pins).
-        </figcaption>
-      </div>
-
-      <h3 class="sub">Hardening the AI pipeline</h3>
-      <p class="body">
-        Putting an LLM in the request path also opens failure modes a typical app doesn't have to think about: the
-        model can refuse to answer, get tricked, or become the thing an attacker targets. A few of those had to be
-        treated as real states, not edge cases.
-      </p>
-
-      <div class="decision">
-        <h4>Refusals show a message, not a crash.</h4>
-        <p class="line"><b>Why</b>Gemini blocks responses it judges unsafe, and a naive integration assumes every response holds a
-          usable result. Blocked and empty responses are now handled on purpose.</p>
-        <p class="line"><b>Cost</b>An article the model refuses gets an explanation instead of a briefing.</p>
-      </div>
-
-      <div class="decision">
-        <h4>An unused back door, removed.</h4>
-        <p class="line"><b>Why</b>An early parameter for overriding the system prompt, the model's standing instructions, was
-          still live in the API. It was unauthenticated and never used by the frontend, but anyone reading the
-          public source could have run their own instructions through the app's API key. I removed it rather than
-          locking it down, since nothing needed it.</p>
-        <p class="line"><b>Cost</b>None for readers. A custom-prompt feature would have to be rebuilt later, with access control.</p>
-      </div>
-
-      <div class="decision">
-        <h4>Article text is treated as content, not commands.</h4>
-        <p class="line"><b>Why</b>The app reads scraped pages and uploaded PDFs, so a page could hide instructions hoping the
-          model follows them, known as prompt injection. The app's own instructions now sit in a separate,
-          higher-priority channel, and the article text is clearly marked as material to read.</p>
-        <p class="line"><b>Cost</b>Not a complete fix. No known technique fully stops prompt injection, but this closes the
-          obvious gap of pasting everything into one string.</p>
-      </div>
-
-    </section>
-
     <!-- ============ 9. THE STACK / ARCHITECTURE ============ -->
     <section id="stack">
-      <p class="eyebrow">07 / System Architecture</p>
+      <p class="eyebrow">06 / System Architecture</p>
       <h2 class="section-head">Under the hood</h2>
 
       <p class="body">Conflict Lens is four parts working together.</p>
@@ -4200,13 +4135,13 @@
         </li>
         <li>
           <b>Backend Engine</b>
-          <span>Node and Express run several requests to Google Gemini at once, so each article is broken into
-            structured pieces without a long single wait.</span>
+          <span>Node and Express call Google Gemini three times per article, so results arrive in pieces without a long
+            single wait.</span>
         </li>
         <li>
           <b>Scraper Pipeline</b>
-          <span>Cheerio and Axios pull the text out of a web page, pdf-parse does the same for an uploaded PDF, and a
-            short lived Redis cache remembers recent pages so the same one is never fetched twice.</span>
+          <span>Mozilla Readability, the engine behind Firefox's reader view, pulls the text out of a web page and
+            pdf-parse reads an uploaded PDF. Finished results are saved for 24 hours.</span>
         </li>
         <li>
           <b>Deployment</b>
@@ -4268,7 +4203,7 @@
               <rect x="246" y="176" width="108" height="56" rx="3" class="arc-node" />
               <text x="300" y="200" text-anchor="middle" class="arc-text-title arc-text">Scraper</text>
               <text x="300" y="217" text-anchor="middle" class="arc-text"
-                style="font-size:8px; fill:var(--teal)">Cheerio, pdf-parse</text>
+                style="font-size:8px; fill:var(--teal)">Readability, pdf-parse</text>
             </g>
 
             <!-- Handwritten aside on the return trip -->
@@ -4283,6 +4218,172 @@
           client.
         </figcaption>
       </div>
+
+      <h3 class="sub">Hardening the AI pipeline</h3>
+      <p class="body">
+        Every article is sent to Gemini, the AI model behind the app. That handoff could go wrong in ways ordinary
+        apps don't face. For example, Gemini can refuse to answer, or a web page can try to give it orders (prompt
+        injection). Each case needed to be handled in its own way.
+      </p>
+
+      <div class="decision">
+        <h4>Refusals show a message, not a crash.</h4>
+        <p class="line"><b>Why</b>Gemini blocks responses it judges unsafe, and a basic integration assumes every response is
+          usable. Blocked and empty responses are now handled on purpose.</p>
+        <p class="line"><b>Cost</b>A refused article gets an explanation instead of a briefing.</p>
+      </div>
+
+      <div class="decision">
+        <h4>An unused back door, removed.</h4>
+        <p class="line"><b>Why</b>An early parameter let callers override the model's standing instructions. It was
+          unauthenticated and the frontend never used it, but anyone reading the public source could have run their own
+          instructions on the app's API key. I removed it.</p>
+        <p class="line"><b>Cost</b>A custom-prompt feature would need rebuilding later, with access control.</p>
+      </div>
+
+      <div class="decision">
+        <h4>Article text is treated as content, not commands.</h4>
+        <p class="line"><b>Why</b>A scraped page could hide instructions for the model, known as prompt injection. The app's own
+          instructions now sit in a separate, higher-priority channel, and the article is marked as material to read.</p>
+        <p class="line"><b>Cost</b>Not a complete fix, since no known method fully stops prompt injection. It closes the
+          obvious gap.</p>
+      </div>
+
+    </section>
+
+    <!-- ============ AI + EVAL ============ -->
+    <section id="eval">
+      <p class="eyebrow">07 / AI Eval</p>
+      <h2 class="section-head">Designing and Testing for AI</h2>
+      <p class="body">Language models can look right and be wrong. They invent web addresses and drop map pins in the ocean, so the interface needs safety nets.</p>
+      <p class="body">Some early problems were mine. For example, I told the model never to leave a coordinate or a score empty. Then whenever it was unsure, it made up believable numbers. I wanted to know how often it misled a reader.</p>
+
+      <!-- Micro Prototype 4: Torn Paper comparison sandbox -->
+      <div class="media-container">
+        <div class="ai-comparison">
+          <div class="ai-controls">
+            <span class="ai-controls-title">Compare Interface States</span>
+            <div>
+              <button class="ai-toggle-btn active" data-state="raw">Raw LLM Output</button>
+              <button class="ai-toggle-btn" data-state="defensive">Defensive UX</button>
+            </div>
+          </div>
+          <div class="ai-cards-container" id="aiComparisonContent">
+            <!-- Raw State -->
+            <div class="ai-view-card raw-state" id="aiCardRaw">
+              <span class="card-badge">Raw LLM Output</span>
+              <h4>Hallucinated Verification Link</h4>
+              <p style="margin-bottom: 0.8rem;">
+                "source_url": "https://www.bbc.co.uk/news/world-middle-east-99999999" <span
+                  style="color:var(--coral); font-weight:bold;">(404 Not Found)</span>
+              </p>
+              <h4>Geocoding Coordinates</h4>
+              <p>"lat": 0.0, "lon": 0.0 <span style="color:var(--coral); font-weight:bold;">(Lands in the ocean)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <figcaption>
+          <b>Defensive UX:</b> Toggle to see how Conflict Lens intercepts LLM failures (like constructing
+          queries instead of URL paths, and filtering out <code>0,0</code> pins).
+        </figcaption>
+      </div>
+
+      <h3 class="sub">How I tested it</h3>
+      <p class="body">I ran 38 articles from 23 outlets through four rounds. Each briefing is graded pass or fail on five parts: core details, map pins, timeline, bias read and verification links. A fail means a reader would leave believing something wrong. My standard for the timeline and bias read was universal human rights and international humanitarian law, applied equally to civilians on every side, with no Western outlet treated as the neutral baseline.</p>
+      <p class="body">Claude was my AI assistant. It ran the articles, checked facts, graded and built fixes under my direction. I graded Round 1 and reviewed Claude's pass. Every problem went into a log of about 70 fixes, and each fix was replayed on all the earlier articles before the next round.</p>
+
+      <h3 class="sub">Error analysis</h3>
+      <p class="body">Every way a briefing could mislead a reader was noted and grouped into 13 error types. These taught me the most.</p>
+      <div class="decision">
+        <span class="ev-tag">Round 1</span>
+        <h4>It read the whole page.</h4>
+        <p class="line"><b>Found</b>On a Karachi building collapse, 11 of 19 map pins came from other headlines and videos on the page, including New York, Kyiv and Tokyo.</p>
+        <p class="line"><b>Fix</b>The app now reads only the article. That story went down to 2 pins.</p>
+      </div>
+      <div class="decision">
+        <span class="ev-tag">Round 1</span>
+        <h4>It added a war that wasn't there.</h4>
+        <p class="line"><b>Found</b>My instructions asked every article for a conflict timeline, so a tech story about AI attacks got 17 events, 13 of them Palestine-Israel history.</p>
+        <p class="line"><b>Fix</b>The app now checks whether a story involves conflict first. That article went from passing no sections to all five.</p>
+      </div>
+      <div class="decision">
+        <span class="ev-tag">Rounds 2 and 3</span>
+        <h4>The grader was too lenient.</h4>
+        <p class="line"><b>Found</b>I spot-checked 5 Round 2 grades and often found flaws Claude had passed, mostly on slant and what counts as missing context. In Round 3 I graded 3 articles blind. We agreed on 10 of 15 judgments, and every miss was Claude passing what I failed.</p>
+        <p class="line"><b>Fix</b>I wrote the unstated rules down, including a four-part test for missing context, and re-graded. The score fell from 62% to 44%. The model ignored the test in its prompt, so the app now enforces it in code.</p>
+      </div>
+      <div class="decision">
+        <span class="ev-tag">Round 3</span>
+        <h4>My own fix invented history.</h4>
+        <p class="line"><b>Found</b>My first fixes told the model to add at least 3 background events. When it had none, it made them up. Missile figures from November 2026 were filed as 2023 history.</p>
+      <blockquote class="ev-output"><b>2023-11</b>"Russian forces fired 71 missiles and 10 drones at Ukraine in the
+        week preceding November 26, 2026&hellip;"</blockquote>
+        <p class="line"><b>Fix</b>I removed the quota. History and outlet facts now come from fixed, checked data.</p>
+      </div>
+      <div class="decision">
+        <span class="ev-tag">Round 3</span>
+        <h4>Gaza pins landed in Egypt.</h4>
+        <p class="line"><b>Found</b>The map check compared names letter by letter, so it missed the spelling &ldquo;Dayr al Balah&rdquo; and left a Gaza strike pinned 280 km away.</p>
+      <div class="ev-maps">
+        <figure><img width="1120" height="720" loading="lazy" src="Images/eval-gaza-before.jpg"
+            alt="Map with the Deir al-Balah pin wrongly placed in Egypt's Nile Delta"><figcaption><b>Before:</b> in Egypt</figcaption></figure>
+        <figure><img width="1120" height="720" loading="lazy" src="Images/eval-gaza-after.jpg"
+            alt="Map with the Deir al-Balah pin correctly placed in Gaza"><figcaption><b>After:</b> in Gaza. Both redrawn from saved runs.</figcaption></figure>
+      </div>
+        <p class="line"><b>Fix</b>It now accepts spelling variants within a country and removes any pin outside the country it names.</p>
+      </div>
+      <p class="body">The model often ignored written instructions, so the rules that mattered became checks in code.</p>
+
+      <h3 class="sub">Results</h3>
+      <p class="body">After four rounds, the same 18 articles went from <strong>44% to 63% of sections passed</strong>. Five fresh articles scored 72%.</p>
+      <figure class="ev-chart">
+        <p class="ev-title">Briefings passing each section, same 18 articles</p>
+        <p class="ev-key"><span class="before">Round 3</span><span class="after">Round 4</span></p>
+          <div class="ev-row"><span class="ev-label">Core details</span><div class="ev-bars">
+            <div class="ev-bar before" style="--v:0.389"><i></i><span><span class="sr-only">Before: </span>7</span></div>
+            <div class="ev-bar after" style="--v:0.444"><i></i><span><span class="sr-only">After: </span>8</span></div></div></div>
+          <div class="ev-row"><span class="ev-label">Map pins</span><div class="ev-bars">
+            <div class="ev-bar before" style="--v:0.222"><i></i><span><span class="sr-only">Before: </span>4</span></div>
+            <div class="ev-bar after" style="--v:0.556"><i></i><span><span class="sr-only">After: </span>10</span></div></div></div>
+          <div class="ev-row"><span class="ev-label">Timeline</span><div class="ev-bars">
+            <div class="ev-bar before" style="--v:0.000"><i></i><span><span class="sr-only">Before: </span>0</span></div>
+            <div class="ev-bar after" style="--v:0.333"><i></i><span><span class="sr-only">After: </span>6</span></div></div></div>
+          <div class="ev-row"><span class="ev-label">Bias read</span><div class="ev-bars">
+            <div class="ev-bar before" style="--v:0.611"><i></i><span><span class="sr-only">Before: </span>11</span></div>
+            <div class="ev-bar after" style="--v:1.000"><i></i><span><span class="sr-only">After: </span>18</span></div></div></div>
+          <div class="ev-row"><span class="ev-label">Verification links</span><div class="ev-bars">
+            <div class="ev-bar before" style="--v:1.000"><i></i><span><span class="sr-only">Before: </span>18</span></div>
+            <div class="ev-bar after" style="--v:0.833"><i></i><span><span class="sr-only">After: </span>15</span></div></div></div>
+        <figcaption>Out of 18. Same articles, grading rules and AI grader.</figcaption>
+      </figure>
+
+      <details class="ev-more">
+        <summary>See the 12 hard cases</summary>
+        <p class="body">Some articles were picked to break it, from video pages to opinion pieces. Each score is sections passed out of 5, from the first test to the re-test after fixes.</p>
+      <ul class="ev-cases">
+        <li><span>Wire story republished</span><b>3 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 3</b></li>
+        <li><span>Short live blog</span><b>2 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 3</b></li>
+        <li><span>Live blog saved as PDF</span><b>3 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 4</b></li>
+        <li><span>Opinion piece</span><b>0 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 1</b></li>
+        <li><span>Round-up of many attacks</span><b>2 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 1</b></li>
+        <li><span>Building collapse, no conflict</span><b>1 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 4</b></li>
+        <li><span>Video page</span><b>0 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 1</b></li>
+        <li><span>Article about AI attacks</span><b>0 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 5</b></li>
+        <li><span>Analysis with no single event</span><b>3 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 2</b></li>
+        <li><span>Paywalled analysis PDF</span><b>3 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 4</b></li>
+        <li><span>Free article blocked as paywalled</span><b>1 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 3</b></li>
+        <li><span>Indigenous rights report</span><b>3 <i aria-hidden="true">&rarr;</i><span class="sr-only">to</span> 3</b></li>
+      </ul>
+        <figcaption>Cases were tested in different rounds, so compare within a row. Five more are planned, including pages with hidden instructions for the AI.</figcaption>
+      </details>
+
+      <h3 class="sub">Limits</h3>
+      <ul class="ev-limits">
+        <li>Only 2 of the 18 briefings passed all five sections after fixes, and none of the 5 fresh ones did.</li>
+        <li>The fixes were built from the same 18 articles used to measure them, and the AI graded its own fixes, so the scores are probably generous.</li>
+      </ul>
+      <a class="ev-link" href="https://docs.google.com/spreadsheets/d/1H8f4VNGiHujaivyghPGqg2zlXsMIrZOClR2mxhpltRc/edit?usp=sharing" target="_blank" rel="noopener">Open the full eval sheet &#8599;</a>
     </section>
 
     <!-- ============ 10. REFLECTION ============ -->
@@ -4296,17 +4397,17 @@
 
       <ul class="scorecard">
         <li class="done"><span class="sc-mark" aria-hidden="true">&#10003;</span><strong>From one article</strong>
-          <span>Paste a link, or upload a PDF if it's paywalled.</span><span class="sr-only">Done.</span></li>
+          <span>Paste a link or text, or upload a PDF or screenshot.</span><span class="sr-only">Done.</span></li>
         <li class="done"><span class="sc-mark" aria-hidden="true">&#10003;</span><strong>Map-based</strong>
-          <span>Every event and actor is pinned to the map.</span><span class="sr-only">Done.</span></li>
+          <span>Places in the story and its timeline are pinned to the map.</span><span class="sr-only">Done.</span></li>
         <li class="done"><span class="sc-mark" aria-hidden="true">&#10003;</span><strong>Bias-aware</strong>
           <span>A framing panel, labeled as the model's view.</span><span class="sr-only">Done.</span></li>
         <li class="done"><span class="sc-mark" aria-hidden="true">&#10003;</span><strong>Under a minute</strong>
           <span>Loads in stages. The first run takes up to a minute while the free server wakes up.</span><span class="sr-only">Done.</span></li>
         <li class="testing"><span class="sc-mark" aria-hidden="true">&#9680;</span><strong>Accurate</strong>
-          <span>Testing now: outputs checked against their source articles.</span></li>
+          <span>Better, not solved: 63% of sections passed on re-test, but only 2 of 18 briefings passed all five. <a href="https://docs.google.com/spreadsheets/d/1H8f4VNGiHujaivyghPGqg2zlXsMIrZOClR2mxhpltRc/edit?usp=sharing" target="_blank" rel="noopener">See the sheet &#8599;</a></span></li>
         <li class="testing"><span class="sc-mark" aria-hidden="true">&#9680;</span><strong>Useful to readers</strong>
-          <span>Testing now: usability sessions with target readers.</span></li>
+          <span>Testing next: usability sessions with target readers.</span></li>
       </ul>
 
       <h3 class="sub">What I learned</h3>
@@ -4317,33 +4418,18 @@
         The model's output can't be controlled, so the interface has to filter it: fast loading, honest wait times,
         and a next step when something fails. That is what turns a fragile AI script into a product people can trust.
       </p>
+      <p class="body">Testing added two more lessons. Write the standard down, because graders disagreed until the unstated rules were on paper. And check what readers see first: the summary went ungraded for most of the eval.</p>
 
       <h3 class="sub">What's next</h3>
-      <div class="next-grid">
-        <div>
-          <h4>Trust</h4>
-          <ul>
-            <li>Flag unreliable sources before they're scraped, using a fixed list, not the model's judgment</li>
-            <li>Show how another outlet reported the same event, instead of only linking to a search for it</li>
-            <li>A second model to catch hallucinations, though two models agreeing still doesn't make a claim true</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Interface</h4>
-          <ul>
-            <li>Timeline playback that flies the map to each event</li>
-            <li>Keyboard shortcuts to move between events</li>
-          </ul>
-        </div>
-        <div>
-          <h4>Accessibility</h4>
-          <ul>
-            <li>Adjustable font size</li>
-            <li>High-contrast mode</li>
-            <li>Colorblind-safe pins</li>
-            <li>Screen-reader labels on the map and timeline</li>
-          </ul>
-        </div>
+      <div class="next-card">
+      <table class="next-table">
+        <tbody>
+          <tr><th scope="row">Trust</th><td><p>Flag unreliable outlets before analysing them</p><p>A second model to catch left-out events, though two models agreeing doesn't make a claim true</p></td></tr>
+          <tr><th scope="row">Testing</th><td><p>Re-run the latest fixes live, and test hidden instructions and social posts</p><p>A second grader for a fresh blind check</p></td></tr>
+          <tr><th scope="row">Interface</th><td><p>Timeline playback and keyboard shortcuts</p></td></tr>
+          <tr><th scope="row">Accessibility</th><td><p>Adjustable text, high contrast, colorblind-safe pins and screen-reader labels</p></td></tr>
+        </tbody>
+      </table>
       </div>
     </section>
 
@@ -4497,7 +4583,7 @@
     });
 
     document.addEventListener('mouseover', e => {
-      const hot = e.target.closest('a, button, input, .switcher-tab, .pipeline-stage, [data-clickable]');
+      const hot = e.target.closest('a, button, input, summary, .switcher-tab, .pipeline-stage, [data-clickable]');
       cursorArrow.classList.toggle('hot', !!hot);
     });
 
