@@ -783,6 +783,23 @@
     .meta-link { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
     .meta-link:hover { text-decoration-thickness: 2px; }
 
+    /* Hero info row: aligned columns on tablets and phones */
+    .meta-row { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.2rem 3rem; }
+    @media (max-width: 600px) {
+      .meta-row { grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; }
+      .meta-item:last-child { grid-column: 1 / -1; }
+    }
+    /* Sandbox title bar: keep the title on one line beside the buttons */
+    .dashboard-header .dashboard-title-bar { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    @media (max-width: 480px) {
+      .dashboard-header { gap: .6rem; padding: 0 .7rem; }
+      .dashboard-header .window-dots { display: none; }
+      .dashboard-header .dashboard-title-bar { font-size: 9.5px; }
+    }
+    @media (max-width: 640px) {
+      .flow-pipeline .pipeline-label { font-size: 9.5px; }
+    }
+
     .hero-links {
       display: flex;
       flex-wrap: wrap;
