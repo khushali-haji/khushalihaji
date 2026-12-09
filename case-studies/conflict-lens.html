@@ -809,6 +809,21 @@
       transform: translateY(20px);
     }
 
+    /* Text-link CTA under the screens deck */
+    .sandbox-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      cursor: none;
+    }
+
+    .sandbox-link:hover { text-decoration-thickness: 2px; }
+
     .btn {
       font-family: var(--mono);
       font-size: 10.5px;
@@ -2959,7 +2974,7 @@
       margin-right: calc(50% - 50vw);
       padding: 0 1.5rem;
       margin-top: 0.5rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 4.5rem;
       opacity: 0;
       transform: translateY(20px);
     }
@@ -3284,28 +3299,64 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Small screens: the desktop fan needs far more width than a phone has.
-       Rather than let .o2-deck's own fluid width shrink (which would throw
-       off every card's hand-tuned translate math — "left: 50%" would
-       resolve against a much narrower box), pin it back to its full
-       1040×380 layout size and scale the whole rendered result down as one
-       unit instead. Positions stay internally consistent; only the final
-       pixels get smaller. The overflow this creates is intentional and
-       relies on body's site-wide overflow-x: hidden to clip it quietly. */
+    /* Small screens: the fan needs ~1000px, so shrinking it made every
+       screen tiny. Instead, drop the fan and lay the four screens in a
+       swipeable row at a readable size (scroll-snap, next card peeking in
+       to show there is more). Hover/click lean-in is switched off here. */
     @media (max-width: 760px) {
       .o2-stage {
-        height: 220px;
+        height: auto;
         min-height: 0;
-        padding: 0.75rem 1rem 1rem;
-        overflow: hidden;
+        padding: 1rem 0 0.5rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        justify-content: flex-start; /* centering an overflowing row cuts off its first card */
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        cursor: auto;
       }
 
+      .o2-hint { display: none; }
+
       .o2-deck {
-        width: 1040px;
+        width: max-content;
         max-width: none;
-        flex-shrink: 0;
-        transform: scale(0.36);
-        transform-origin: 50% 100%;
+        height: auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.1rem;
+        padding: 0 1.1rem;
+      }
+
+      .o2-card,
+      .o2-stage:hover .o2-card,
+      .o2-stage.is-fanned .o2-card,
+      .o2-stage:hover .o2-card:hover,
+      .o2-stage.is-fanned .o2-card:hover {
+        --s: 1;
+        position: relative;
+        left: auto;
+        bottom: auto;
+        flex: 0 0 auto;
+        scroll-snap-align: center;
+        transform: none !important;
+        z-index: auto;
+      }
+
+      .o2-card .o2-card-inner,
+      .o2-card .o2-phone-body {
+        transform: none !important;
+      }
+
+      .o2-card.desktop { width: min(78vw, 340px); }
+      .o2-card.phone { width: min(40vw, 170px); }
+
+      .o2-tag {
+        position: static;
+        display: block;
+        transform: none;
+        text-align: center;
+        margin-top: 0.7rem;
       }
     }
   </style>
@@ -3754,7 +3805,7 @@
     </div>
 
     <div class="hero-links" id="heroBtnRow" style="animation: fadeUp 0.8s 1.3s forwards;">
-      <a class="btn primary" href="#dashboardMock" id="ctaDemoBtn">Launch Live Sandbox &darr;</a>
+      <a class="sandbox-link" href="#dashboardMock" id="ctaDemoBtn">Launch Live Sandbox &darr;</a>
     </div>
 
     <!-- Micro Prototype 0: Parchment & Graphite Interactive Dashboard -->
