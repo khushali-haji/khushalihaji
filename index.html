@@ -2020,6 +2020,11 @@
 
     /* quiet project label: a small handwritten note above the title, like the section label */
     .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .55); margin-bottom: .15rem; }
+
+    /* Side by side, every title reserves two lines so descriptions start level */
+    @media (min-width: 561px) {
+      .projects-grid .project-title { line-height: 1.2; min-height: calc(2.4em + 30px); }
+    }
   </style>
 </head>
 
@@ -2162,9 +2167,9 @@
         <h3 class="project-title"><span class="t-num">No. 5</span>Made with Excalidraw</h3>
         <p class="project-desc">Product design and strategy for Excalidraw, an open source whiteboard. A removable credit on shared drawings helps the team measure its reach.</p>
         <div class="project-tags">
-          <span class="tag">Product Design</span>
+          <span class="tag">UX Design</span>
           <span class="tag">Open Source</span>
-          <span class="tag">Marketing KPI</span>
+          <span class="tag">Product Strategy</span>
         </div>
       </a>
       <div class="project-card is-soon is-teaser reveal">

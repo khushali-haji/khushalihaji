@@ -1827,6 +1827,15 @@
         display: none;
       }
     }
+    /* ─── Featured Projects: same cards as the case study pages ─── */
+    .wrap > .section-label { font-size: clamp(26px, 2.6vw, 36px); }
+    #featured .section-label { margin-bottom: 1.4rem; }
+    #featured .project-card { background: #fffdf9; padding: 1.8rem 1.6rem; }
+    #featured .project-media img { top: 0; height: 100%; transform: none; }
+    #featured .project-media.is-whole { display: flex; align-items: center; }
+    #featured .project-media.is-whole img { position: static; height: auto; }
+    #featured .project-title { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.2; margin-bottom: 1.2rem; }
+    #featured .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .55); margin-bottom: .15rem; }
   </style>
   <script src="js/cursor-handoff.js"></script>
 </head>
@@ -2069,19 +2078,17 @@
     <h2 class="section-label" data-reveal>Featured Projects</h2>
     <div class="projects-grid">
       <a class="project-card" data-reveal href="case-studies/conflict-lens.html">
-        <div class="project-media is-whole is-zoomed" style="--media-bg:#1b1e1a"><img src="images/card-conflict-lens.jpg" alt="Conflict Lens home screen: a dark input page with a paste-a-link field and an Analyze Link button" loading="lazy"></div>
-        <span class="project-num">01</span>
-        <h3 class="project-title">Conflict Lens</h3>
+        <div class="project-media"><img src="images/card-conflict-lens-v8.jpg" alt="Conflict Lens briefing dashboard: a map of Baghdad with key details, an incident summary and a lead-up events timeline" loading="lazy"></div>
+        <h3 class="project-title"><span class="t-num">No. 1</span>Conflict Lens</h3>
         <div class="project-tags">
           <span class="tag">Product Design</span>
           <span class="tag">Geospatial</span>
-          <span class="tag">AI</span>
+          <span class="tag">AI Eval &amp; Error Analysis</span>
         </div>
       </a>
       <a class="project-card" data-reveal style="--d:.05s" href="case-studies/fin-lit-ed.html">
-        <div class="project-media"><img src="images/card-fin-lit-ed.jpg" alt="The strain index chart from the Fin-Lit case study: satisfaction lines trending down and vulnerability lines trending up across income groups" loading="lazy"></div>
-        <span class="project-num">02</span>
-        <h3 class="project-title">Fin-Lit Education<span class="pt-sub">(A Data Analysis)</span></h3>
+        <div class="project-media"><img src="images/card-fin-lit-ed-v10.jpg" alt="The interactive 3D map of US states from the Fin-Lit case study, with a Texas tooltip showing vulnerability and financial-strain figures" loading="lazy"></div>
+        <h3 class="project-title"><span class="t-num">No. 3</span>Fin-Lit Education</h3>
         <div class="project-tags">
           <span class="tag">Product Strategy</span>
           <span class="tag">Data Viz</span>
@@ -2090,8 +2097,7 @@
       </a>
       <a class="project-card" data-reveal style="--d:.1s" href="case-studies/st-joes-hoes.html">
         <div class="project-media"><img src="images/card-st-joes-hoes.jpg" alt="The residents of St. Joseph’s gathered around the communal dinner table" loading="lazy"></div>
-        <span class="project-num">03</span>
-        <h3 class="project-title">St. Joe's Hoes</h3>
+        <h3 class="project-title"><span class="t-num">No. 4</span>St. Joe's Hoes</h3>
         <div class="project-tags">
           <span class="tag">Storytelling</span>
           <span class="tag">Documentary Film-making</span>
@@ -2102,12 +2108,11 @@
       <!-- Only shown on iPad mini to iPad Pro 11" portrait, to complete the 2 × 2 grid -->
       <a class="project-card is-tablet-only" data-reveal style="--d:.15s" href="case-studies/excalidraw-attribution.html">
         <div class="project-media is-whole" style="--media-bg:#fff"><img src="images/card-excalidraw.jpg" alt="Annotated before and after of the Excalidraw export dialog, with notes on the added formats, aspect ratios and default attribution mark" loading="lazy"></div>
-        <span class="project-num">04</span>
-        <h3 class="project-title">Made with Excalidraw</h3>
+        <h3 class="project-title"><span class="t-num">No. 5</span>Made with Excalidraw</h3>
         <div class="project-tags">
-          <span class="tag">Product Design</span>
+          <span class="tag">UX Design</span>
           <span class="tag">Open Source</span>
-          <span class="tag">Marketing KPI</span>
+          <span class="tag">Product Strategy</span>
         </div>
       </a>
     </div>
