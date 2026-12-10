@@ -785,6 +785,11 @@
 
     /* Hero info row: aligned columns on tablets and phones */
     .meta-row { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1.2rem 3rem; }
+    /* one line when the column is wide enough */
+    @media (min-width: 900px) {
+      .meta-row { grid-template-columns: repeat(5, auto); justify-content: space-between; column-gap: 1rem; }
+      .meta-item { white-space: nowrap; }
+    }
     @media (max-width: 600px) {
       .meta-row { grid-template-columns: 1fr 1fr; gap: 1.2rem 1.5rem; }
       .meta-item:last-child { grid-column: 1 / -1; }
@@ -946,6 +951,44 @@
       overflow: hidden;
       position: relative;
       background: #faf6ef;
+    }
+
+    .sandbox-start {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      border: 0;
+      background: #1a1e1b;
+      cursor: none;
+    }
+
+    .sandbox-start img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sandbox-start span {
+      position: absolute;
+      left: 50%;
+      bottom: 7%;
+      translate: -50% 0;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 0.6rem 1.1rem;
+      transition: var(--transition);
+    }
+
+    .sandbox-start:hover span {
+      background: var(--teal);
+      color: var(--paper);
     }
 
     .sandbox-iframe {
@@ -2117,6 +2160,34 @@
       font-size: 13.5px;
       line-height: 1.5;
       color: var(--ink);
+    }
+
+    /* Softer comparison box: lifted by fill and shadow, quiet lines */
+    .ai-comparison {
+      background: #fffdf9;
+      border: 1px solid rgba(40, 36, 33, 0.16);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(40, 36, 33, 0.04), 0 14px 36px rgba(40, 36, 33, 0.09);
+    }
+    .ai-controls {
+      background: #f8f5ee;
+      border-bottom: 1px solid rgba(40, 36, 33, 0.1);
+    }
+    .ai-toggle-btn { border-color: rgba(40, 36, 33, 0.28); border-radius: 5px; }
+    .ai-toggle-btn.active { border-color: var(--ink); }
+    .ai-view-card.raw-state {
+      background: #fbefeb;
+      border: 1px solid rgba(204, 90, 67, 0.22);
+      border-radius: 8px;
+      box-shadow: none;
+      transform: none;
+    }
+    .ai-view-card.defensive-state {
+      background: #edf4f2;
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      border-radius: 8px;
+      box-shadow: none;
+      transform: none;
     }
 
     /* Handwritten margin note explaining each fix on the Defensive screen */
@@ -3695,6 +3766,29 @@
     }
   </style>
   <script src="../js/cursor-handoff.js"></script>
+  <style>
+    /* Softer white cards, matching the AI comparison box */
+    .problem-switcher, .flow-pipeline, .architecture-svg-box, .decision {
+      background: #fffdf9;
+      border: 1px solid rgba(40, 36, 33, 0.16);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(40, 36, 33, 0.04), 0 14px 36px rgba(40, 36, 33, 0.09);
+    }
+    .decision:hover {
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(40, 36, 33, 0.05), 0 18px 40px rgba(40, 36, 33, 0.13);
+    }
+    .flow-pipeline.sketch-border {
+      border: 1px solid rgba(40, 36, 33, 0.16) !important;
+      border-radius: 10px !important;
+    }
+    .switcher-tab { border-right-color: rgba(40, 36, 33, 0.1); }
+    .switcher-tabs { background: #f8f5ee; border-bottom: 1px solid rgba(40, 36, 33, 0.1); }
+    .pipeline-input-box, .pipeline-node { border: 1px solid rgba(40, 36, 33, 0.22); border-radius: 8px; box-shadow: none; }
+    table.matrix th, table.matrix td { border: 1px solid rgba(40, 36, 33, 0.16); }
+    table.matrix td { background-color: #fffdf9; }
+    table.matrix thead th { background: #f8f5ee; }
+  </style>
 </head>
 
 <body>
@@ -3720,9 +3814,6 @@
 
   <!-- ============ 0. HERO SECTION ============ -->
   <header class="hero wrap" id="top">
-    <p class="eyebrow" style="opacity: 0; transform: translateY(15px); animation: fadeUp 0.8s 0.2s forwards;">
-      Case Study 01 &middot; Product Design &amp; Build
-    </p>
     <!-- Typewriter title will fill in here -->
     <h1 class="hero-title" id="heroTitle" style="min-height: 1.1em; animation: fadeUp 0.8s 0.4s forwards;"></h1>
     <p class="hero-oneliner" id="heroOneliner" style="animation: fadeUp 0.8s 0.8s forwards;">
@@ -3823,8 +3914,14 @@
             rel="noopener">Open full app &nearr;</a>
         </div>
         <div class="sandbox-viewport">
-          <iframe class="sandbox-iframe" src="https://khushali-haji.github.io/conflict-analyzer/" loading="lazy"
+          <iframe class="sandbox-iframe" data-src="https://khushali-haji.github.io/conflict-analyzer/"
             scrolling="no" title="Conflict Lens live application"></iframe>
+          <!-- The app focuses its input as soon as it loads, which scrolls this page
+               down to it, so it only loads once someone asks for it. -->
+          <button type="button" class="sandbox-start">
+            <img src="Images/hero-deck-input.png" alt="">
+            <span>Click to try the live app</span>
+          </button>
         </div>
       </div>
       <figcaption>
@@ -3839,7 +3936,6 @@
 
     <!-- ============ 1. THE PROBLEM ============ -->
     <section id="problem">
-      <p class="eyebrow">01 / The Problem</p>
       <h2 class="section-head">Your first read on an international conflict shouldn't take 12 browser tabs</h2>
       <p class="body lede">
         A single news report gives you fragments. The main location is named at the top, but who is where, how the
@@ -3911,7 +4007,6 @@
 
     <!-- ============ 2. RESEARCH & INSIGHT ============ -->
     <section id="research">
-      <p class="eyebrow">02 / Research &amp; Insight</p>
       <h2 class="section-head">Research Findings</h2>
 
       <h3 class="sub">Who it's for</h3>
@@ -3983,8 +4078,7 @@
 
     <!-- ============ 3. DEFINING THE PRODUCT ============ -->
     <section id="defining">
-      <p class="eyebrow">03 / Scope</p>
-      <h2 class="section-head">The flow</h2>
+      <h2 class="section-head">Scoping to One Flow</h2>
       <p class="body">
         For the MVP, I kept the scope extremely narrow. No accounts, no saved dashboards, and no feed
         pages. The entire product is optimized for a single 3-step sequence: Input a link, text, PDF or screenshot &rarr; Run processing
@@ -4035,11 +4129,9 @@
 
     <!-- ============ 4. THE INTERFACE (DESKTOP) ============ -->
     <section id="interface">
-      <p class="eyebrow">04 / The Product</p>
-      <h2 class="section-head">Designing for every screen</h2>
+      <h2 class="section-head">Designing for different screens</h2>
 
-      <p class="body">Three screens, one continuous flow. Each is shown as a wireframe, and the recording below is the
-        built product.</p>
+      <p class="body">Designed for three screens, keeping one continuous flow in mind. Each is shown as a wireframe below.</p>
 
       <div class="screen-block">
         <div class="screen-copy">
@@ -4148,8 +4240,7 @@
 
     <!-- ============ 6. KEY DESIGN DECISIONS ============ -->
     <section id="decisions">
-      <p class="eyebrow">05 / Key Design Decisions</p>
-      <h2 class="section-head">Four calls shaped the product</h2>
+      <h2 class="section-head">Key Design Decisions</h2>
 
       <div class="decision">
         <h4>The map leads, the article supports.</h4>
@@ -4184,8 +4275,7 @@
 
     <!-- ============ 9. THE STACK / ARCHITECTURE ============ -->
     <section id="stack">
-      <p class="eyebrow">06 / System Architecture</p>
-      <h2 class="section-head">Under the hood</h2>
+      <h2 class="section-head">The System Architecture</h2>
 
       <p class="body">Conflict Lens is four parts working together.</p>
       <ul class="stack-points">
@@ -4304,8 +4394,7 @@
 
     <!-- ============ AI + EVAL ============ -->
     <section id="eval">
-      <p class="eyebrow">07 / AI Eval</p>
-      <h2 class="section-head">Designing and Testing for AI</h2>
+      <h2 class="section-head">AI Eval and Design</h2>
       <p class="body">Language models can look right and be wrong. They invent web addresses and drop map pins in the ocean, so the interface needs safety nets.</p>
       <p class="body">Some early problems were mine. For example, I told the model never to leave a coordinate or a score empty. Then whenever it was unsure, it made up believable numbers. I wanted to know how often it misled a reader.</p>
 
@@ -4441,8 +4530,7 @@
 
     <!-- ============ 10. REFLECTION ============ -->
     <section id="reflection">
-      <p class="eyebrow">08 / Results</p>
-      <h2 class="section-head">From 12 tabs to one screen</h2>
+      <h2 class="section-head">The Result</h2>
       <p class="body">
         The question was how to take someone from a single article to a map-based, bias-aware understanding of an
         event in under a minute. Where it stands:
@@ -4563,9 +4651,9 @@
         const vStep = 86;
         const bow = 7;
 
-        const minorLine = 'rgba(40,36,33,0.1)';
-        const majorLine = 'rgba(40,36,33,0.06)';
-        const dotColor = 'rgba(40,36,33,0.18)';
+        const minorLine = 'rgba(40,36,33,0.16)';
+        const majorLine = 'rgba(40,36,33,0.11)';
+        const dotColor = 'rgba(40,36,33,0.25)';
 
         mx.clearRect(0, 0, w, h);
 
@@ -4709,6 +4797,7 @@
       if (!ctaDemoBtn || !dashboardMock) return;
       ctaDemoBtn.addEventListener('click', (e) => {
         e.preventDefault();
+        dashboardMock.querySelector('.sandbox-start')?.click();
         dashboardMock.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     })();
@@ -4737,6 +4826,13 @@
 
       fit();
       window.addEventListener('resize', fit);
+
+      const start = frame.querySelector('.sandbox-start');
+      start.addEventListener('click', () => {
+        iframe.src = iframe.dataset.src;
+        iframe.addEventListener('load', () => start.remove(), { once: true });
+        start.querySelector('span').textContent = 'Loading';
+      }, { once: true });
 
       // The embedded app is cross-origin, so its own cursor can't be reached or
       // overridden from here. Rather than fight it, just step our custom cursor
