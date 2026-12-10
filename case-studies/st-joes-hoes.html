@@ -274,7 +274,7 @@
     }
 
     /* The nav slides away on the way down; keyboard focus must bring it back */
-    .topnav:focus-within {
+    .topnav:has(:focus-visible) {
       transform: none;
     }
 
@@ -386,10 +386,6 @@
         clip-path: none !important;
         transition: none !important;
       }
-
-      .marquee__track {
-        animation: none !important;
-      }
     }
 
     /* =========================================================
@@ -440,6 +436,10 @@
       .split__rail {
         position: static;
       }
+
+      .rail-spacer {
+        display: none;
+      }
     }
 
     /* =========================================================
@@ -479,6 +479,16 @@
       letter-spacing: -0.025em;
     }
 
+    h3.subsub {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(22px, 2.2vw, 32px);
+      line-height: 1.3;
+      color: var(--yellow);
+      margin-top: .7rem;
+    }
+
     h3.sub {
       font-family: var(--serif);
       font-weight: 600;
@@ -515,23 +525,16 @@
     }
 
     /* Same eyebrow treatment as the Conflict Lens sections */
+    /* section label: a plain italic note in the margin */
     .rail-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal);
-      padding-top: 0.7rem;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 20px;
+      color: var(--dim);
+      padding-top: 0.6rem;
       border-top: 1px solid var(--rule);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-    }
-
-    .rail-label::before {
-      content: '★';
-      font-size: 8px;
-      color: var(--yellow);
     }
 
     /* =========================================================
@@ -759,27 +762,12 @@
       max-width: 44ch;
     }
 
-    /* Accent emphasis — the logline's "make it". Cormorant sits small next to
-       Inter at the same px, so it takes a step up; each context then pins a
-       line-height that multiplies back to the parent's line box, so bumping
-       the size never opens up the leading. */
+    /* highlighted phrases: same type as the paragraph, one weight up, in yellow */
     .summary p em,
-    .body .accent {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 600;
+    p.body .accent {
+      font-style: normal;
+      font-weight: 400;
       color: var(--yellow);
-      font-size: 1.2em;
-    }
-
-    .summary p em {
-      line-height: 1.35;
-      /* 1.2 × 1.35 = 1.62em */
-    }
-
-    .body .accent {
-      line-height: 1.417;
-      /* 1.2 × 1.417 = 1.7em */
     }
 
     @media (max-width: 860px) {
@@ -888,60 +876,6 @@
       text-transform: uppercase;
     }
 
-    /* =========================================================
-       MARQUEE
-       ========================================================= */
-    .marquee {
-      overflow: hidden;
-      margin-top: clamp(3.5rem, 9vh, 7rem);
-      border-block: 1px solid var(--rule);
-      padding-block: clamp(1.6rem, 4vh, 2.6rem);
-      user-select: none;
-      /* feather both ends so words drift in and out instead of being sliced */
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-      mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-    }
-
-    .marquee__track {
-      display: flex;
-      width: max-content;
-      animation: slide 68s linear infinite;
-    }
-
-    .marquee:hover .marquee__track {
-      animation-play-state: paused;
-    }
-
-    /* Caveat — the same hand the cast roles use */
-    .marquee__track span {
-      font-family: var(--hand);
-      font-weight: 400;
-      font-size: clamp(27px, 3.1vw, 48px);
-      letter-spacing: 0.015em;
-      line-height: 1;
-      padding-inline: clamp(1.4rem, 3vw, 3rem);
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(1.4rem, 3vw, 3rem);
-      color: rgba(242, 239, 233, 0.55);
-      white-space: nowrap;
-    }
-
-    .marquee__track span::after {
-      content: '';
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--yellow);
-      opacity: 0.8;
-      flex: none;
-    }
-
-    @keyframes slide {
-      to {
-        transform: translateX(-50%);
-      }
-    }
 
     .figcap {
       font-family: var(--mono);
@@ -1508,26 +1442,16 @@
     }
 
     /* =========================================================
-       FOOTER — remap the shared include's tokens for a dark page
+       FOOTER — cream, like the other case studies. This page's tokens are
+       set for dark, so the footer needs the light ones back.
        ========================================================= */
     .footer-wrap {
-      --ink: #f2efe9;
-      --rule: rgba(242, 239, 233, 0.16);
-      --teal: #6fb8b8;
-      --yellow: #d8ab34;
-      background: var(--void);
-    }
-
-    .footer-wrap .site-footer .sf-meta {
-      color: rgba(242, 239, 233, 0.55);
-    }
-
-    .footer-wrap .site-footer .sf-btn.on {
-      color: #0b0b0c;
-    }
-
-    .footer-wrap .site-footer .sf-btn.on:hover {
-      color: #fff;
+      --ink: #181512;
+      --paper: #f3f0e8;
+      --rule: rgba(40, 36, 33, 0.14);
+      --teal: #1a6b6b;
+      --yellow: #c9a227;
+      background: #f3f0e8;
     }
   </style>
   <style>
@@ -1546,6 +1470,103 @@
         display: none;
       }
     }
+    /* no margin label: one column, centred */
+    .split:has(> .rail-spacer),
+    .summary__grid:has(> .rail-spacer) {
+      grid-template-columns: minmax(0, 50rem);
+      justify-content: center;
+    }
+
+    .summary__grid:has(> .rail-spacer) { grid-template-columns: minmax(0, 46rem); }
+    /* TLDR, sized like the other case study pages */
+    .summary__grid > p { max-width: none; font-size: clamp(18.5px, 1.55vw, 21px); line-height: 1.76; text-wrap: pretty; }
+    .summary__grid > p strong { font-weight: 600; color: var(--ink); }
+    .rail-spacer { display: none; }
+    /* "View more work": the label matches "Featured Projects" on the home page */
+    .more-label {
+      font-family: var(--hand);
+      font-size: clamp(26px, 2.6vw, 36px);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      color: var(--ink);
+      text-align: left;
+      margin-top: 0;
+      margin-bottom: 1.4rem;
+    }
+    .cta.wrap { padding-top: clamp(4rem, 10vh, 6.5rem); }
+
+    /* the home page cards, without descriptions */
+    .work-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+      text-align: left;
+    }
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      padding: 0 1.6rem 1.8rem;
+      background: #161618;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.4s var(--ease), border-color 0.4s ease, opacity 0.8s ease;
+    }
+    .work-card:hover { transform: translateY(-3px) !important; border-color: rgba(242, 239, 233, 0.38); }
+    .work-card__media {
+      margin: 0 -1.6rem 1.4rem;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: #efe9dc;
+      border-bottom: 1px solid var(--rule);
+    }
+    .work-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* dimmed until hovered, so the thumbnails sit back on the dark page */
+    .work-card__media { position: relative; }
+    .work-card__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 11, 12, 0.26);
+      transition: opacity 0.4s ease;
+    }
+    .work-card:hover .work-card__media::after,
+    .work-card:focus-visible .work-card__media::after { opacity: 0; }
+    .work-card__media.is-whole { background: #fff; }
+    .work-card__media.is-whole img { height: auto; }
+    .work-card h3 {
+      font-family: var(--sans);
+      font-weight: 200;
+      font-size: clamp(22px, 2.1vw, 28px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .work-card .t-num { display: block; font-family: var(--hand); font-size: 17px; letter-spacing: .01em; color: var(--dim); margin-bottom: .15rem; }
+    .work-card__tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .work-card__tags span {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border: 1px solid rgba(79, 163, 163, 0.32);
+      border-radius: 2px;
+      padding: .3rem .55rem;
+    }
+    @media (max-width: 860px) {
+      .work-cards { grid-template-columns: 1fr; }
+    }
+    /* cream bar, matching the footer and the other case studies.
+       Over the hero it stays clear so the photograph shows through. */
+    .topnav.is-solid { background: rgba(243, 240, 232, 0.96); border-bottom: 2px solid #282421; }
+    .topnav.is-solid a { color: #282421; }
+    .topnav.is-solid a:hover { color: #1a6b6b; }
   </style>
   <script src="../js/cursor-handoff.js"></script>
 </head>
@@ -1564,8 +1585,9 @@
       <a href="#premise">Premise</a>
       <a href="#cast">Cast</a>
       <a href="#approach">Approach</a>
-      <a href="#impact">Impact</a>
-      <a href="mailto:khushali.haji@gmail.com">Email</a>
+      <a href="#themes">Themes</a>
+      <a href="#impact">Post-Production</a>
+      <a href="#credits">Team</a>
     </div>
   </nav>
 
@@ -1597,11 +1619,11 @@
           </div>
           <div class="meta-item">
             <dt>Recognition</dt>
-            <dd>Woodstock Film Festival 2025 — Special Jury Mention</dd>
+            <dd>Woodstock Film Festival 2025,<br>Special Jury Mention</dd>
           </div>
           <div class="meta-item">
             <dt>Support</dt>
-            <dd>NYSCA 2026 — Grant Recipient</dd>
+            <dd>NYSCA 2026 Grant Recipient</dd>
           </div>
           <div class="meta-item">
             <dt>Location</dt>
@@ -1618,13 +1640,13 @@
     <!-- ========================= SUMMARY ========================= -->
     <section class="section summary wrap">
       <div class="summary__grid">
-        <span class="rail-label" data-reveal>01 / Logline</span>
+        <span class="rail-spacer" aria-hidden="true"></span>
         <p data-reveal style="--d:.1s">
-          Four women from around the world – a dancer, a painter, a photographer, and a writer – move into a crumbling
+          <strong>TLDR:</strong> Four women from around the world – a dancer, a painter, a photographer, and a writer – move into a crumbling
           Catholic
           nunnery-turned-women's dormitory in Times Square, each with two years of affordable housing to
           <em>make it</em> in New York. I lived there too, and filmed it from the inside over those two years.
-          What emerged is less a story about arriving than about what it costs to stay.
+          The film is about what it costs to stay.
         </p>
       </div>
     </section>
@@ -1641,22 +1663,14 @@
       </button>
     </section>
 
-    <!-- ========================= MARQUEE ========================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Immigration</span><span>Housing Insecurity</span><span>Creative Ambition</span><span>Community</span>
-        <span>Immigration</span><span>Housing Insecurity</span><span>Creative Ambition</span><span>Community</span>
-      </div>
-    </div>
-
     <!-- ========================= PREMISE ========================= -->
     <section class="section wrap" id="premise">
       <div class="split">
-        <span class="rail-label" data-reveal>02 / The Premise</span>
+        <span class="rail-spacer" aria-hidden="true"></span>
         <div>
           <h2 class="display">
             <span class="line-mask"><i>Four strangers,</i></span>
-            <span class="line-mask"><i style="--d:.1s">one address.</i></span>
+            <span class="line-mask"><i style="--d:.1s">one address</i></span>
           </h2>
           <div style="margin-top: clamp(2rem,5vh,3.5rem)">
             <p class="body" data-reveal style="--d:.1s">In a time not far from now, before billions were spent to
@@ -1688,9 +1702,8 @@
     <section class="cast" id="cast">
       <div class="wrap">
         <div class="cast__head">
-          <span class="eyebrow">03 / The Cast</span>
-          <h2 class="display" style="margin-top:1rem">
-            <span class="line-mask"><i>Meet the protagonists.</i></span>
+          <h2 class="display">
+            <span class="line-mask"><i>Meet the protagonists</i></span>
           </h2>
         </div>
       </div>
@@ -1706,7 +1719,6 @@
             <div class="protagonist__scrim"></div>
             <div class="protagonist__panel wrap">
               <div class="protagonist__text">
-                <span class="protagonist__num">01 / 04</span>
                 <h3 class="protagonist__name">Fatema</h3>
                 <p class="protagonist__role">26, painter</p>
                 <p class="body">A painter from Mumbai's Bohra Muslim community who studied at the New York Academy of
@@ -1727,7 +1739,6 @@
             <div class="protagonist__scrim"></div>
             <div class="protagonist__panel wrap">
               <div class="protagonist__text">
-                <span class="protagonist__num">02 / 04</span>
                 <h3 class="protagonist__name">Christine</h3>
                 <p class="protagonist__role">22, writer</p>
                 <p class="body">A Korean-American humor writer from California, studying for her MFA at the New
@@ -1748,7 +1759,6 @@
             <div class="protagonist__scrim"></div>
             <div class="protagonist__panel wrap">
               <div class="protagonist__text">
-                <span class="protagonist__num">03 / 04</span>
                 <h3 class="protagonist__name">Lior</h3>
                 <p class="protagonist__role">20, dancer</p>
                 <p class="body">A French-Gabonese ballet dancer from Paris who came to New York for a fresh start after
@@ -1768,7 +1778,6 @@
             <div class="protagonist__scrim"></div>
             <div class="protagonist__panel wrap">
               <div class="protagonist__text">
-                <span class="protagonist__num">04 / 04</span>
                 <h3 class="protagonist__name">Shreya</h3>
                 <p class="protagonist__role">27, photographer</p>
                 <p class="body">A photographer from Delhi who studied at ICP, and the film's second camera.</p>
@@ -1795,7 +1804,7 @@
         <img src="Images/image16.png" alt="The residents walking into the dormitory together, laughing." loading="lazy">
       </div>
       <div class="bleed-quote wrap">
-        <p data-reveal>Everyone arrives alone. Nobody stays that way.</p>
+        <p data-reveal>Everyone arrives alone, nobody stays that way.</p>
       </div>
     </section>
 
@@ -1805,12 +1814,12 @@
     <section class="section section--flush" id="approach">
       <div class="wrap">
         <div class="split">
-          <span class="rail-label" data-reveal>04 / Artistic Approach</span>
+          <span class="rail-spacer" aria-hidden="true"></span>
           <div>
             <h2 class="display">
-              <span class="line-mask"><i>The fifth</i></span>
-              <span class="line-mask"><i style="--d:.1s">character.</i></span>
+              <span class="line-mask"><i>Artistic Approach</i></span>
             </h2>
+            <h3 class="subsub" data-reveal>The fifth character</h3>
             <div style="margin-top: clamp(2rem,5vh,3.5rem)">
               <p class="body" data-reveal style="--d:.1s">The film is quiet and intimate, shot almost entirely
                 handheld. Four arcs are interwoven, and the nunnery itself becomes the fifth character, with its
@@ -1849,7 +1858,6 @@
     <section class="section wrap" id="note">
       <div class="split">
         <div class="note-rail">
-          <span class="rail-label" data-reveal>05 / Director's Note</span>
           <figure class="note-portrait frame" data-frame>
             <img src="Images/image8.jpg" alt="Khushali Haji filming handheld inside the dormitory's shared dining room."
               loading="lazy">
@@ -1857,8 +1865,8 @@
         </div>
         <div>
           <h2 class="display">
-            <span class="line-mask"><i>I didn't just make</i></span>
-            <span class="line-mask"><i style="--d:.1s">this film. I lived it.</i></span>
+            <span class="line-mask"><i>Why I made</i></span>
+            <span class="line-mask"><i style="--d:.1s">this film</i></span>
           </h2>
           <div style="margin-top: clamp(2rem,5vh,3.5rem)">
             <p class="body" data-reveal style="--d:.1s">St. Joseph's was my first home in the city. I met these women
@@ -1873,9 +1881,9 @@
       <div class="split note-sub">
         <span></span>
         <div>
-          <h3 class="sub" data-reveal>Accountability, maintained.</h3>
-          <p class="body" data-reveal style="--d:.06s">Since the film was shot where I also lived, the particpants were
-            people I already knew. Trust came before footage, and consent was a ongoing question.</p>
+          <h3 class="sub" data-reveal>Accountability</h3>
+          <p class="body" data-reveal style="--d:.06s">Since the film was shot where I also lived, the participants were
+            people I already knew. Trust came before footage, and consent was an ongoing question.</p>
           <ul class="bullets" data-reveal style="--d:.12s">
             <li>Topics shared before every interview, with any question skippable.</li>
             <li>Filming stopped at the first sign of discomfort.</li>
@@ -1889,14 +1897,14 @@
     <section class="section section--flush" id="themes">
       <div class="wrap">
         <div class="split">
-          <span class="rail-label" data-reveal>06 / The Themes</span>
+          <span class="rail-spacer" aria-hidden="true"></span>
           <div>
             <h2 class="display">
-              <span class="line-mask"><i>What "making it"</i></span>
-              <span class="line-mask"><i style="--d:.1s">means after 2024.</i></span>
+              <span class="line-mask"><i>The Themes</i></span>
             </h2>
+            <h3 class="subsub" data-reveal>What "making it" means after 2024</h3>
             <div style="margin-top: clamp(2rem,5vh,3.5rem)">
-              <p class="body" data-reveal style="--d:.1s">It's an old story told many times over — artists trying to
+              <p class="body" data-reveal style="--d:.1s">It's an old story told many times over, artists trying to
                 make it in New York City. But we're living in a tense climate where <strong>immigrant</strong> is a
                 politically heavy word, and the terms of the story have changed underneath it.</p>
               <p class="body" data-reveal style="--d:.16s">These women's stories become a testament to a time before
@@ -1949,10 +1957,10 @@
     <!-- ========================== IMPACT ========================== -->
     <section class="section wrap" id="impact">
       <div class="split">
-        <span class="rail-label" data-reveal>07 / Where It Stands</span>
+        <span class="rail-spacer" aria-hidden="true"></span>
         <div>
           <h2 class="display">
-            <span class="line-mask"><i>In final post.</i></span>
+            <span class="line-mask"><i>Now in post-production</i></span>
           </h2>
           <div style="margin-top: clamp(2rem,5vh,3.5rem)">
             <p class="body" data-reveal style="--d:.1s">The film is in the final re-polish of post-production, with the
@@ -1962,8 +1970,8 @@
           </div>
 
           <ul class="honours" data-reveal style="--d:.22s">
-            <li><span>2025</span> Woodstock Film Festival — Special Jury Mention</li>
-            <li><span>2026</span> NYSCA Grant Recipient — supporting the finish</li>
+            <li><span>2025</span> Woodstock Film Festival, Special Jury Mention</li>
+            <li><span>2026</span> NYSCA Grant Recipient, supporting the finish</li>
           </ul>
         </div>
       </div>
@@ -1981,10 +1989,10 @@
 
       <div class="wrap">
         <div class="split">
-          <span class="rail-label" data-reveal>08 / Credits</span>
+          <span class="rail-spacer" aria-hidden="true"></span>
           <div>
             <h2 class="display">
-              <span class="line-mask"><i>The team.</i></span>
+              <span class="line-mask"><i>The team</i></span>
             </h2>
             <div class="credits">
               <div class="credit" data-reveal>
@@ -2025,34 +2033,22 @@
 
     <!-- ===================== CTA + MORE WORK ===================== -->
     <section class="cta wrap">
-      <h2 class="display">
-        <span class="line-mask"><i>Working on something similar?</i></span>
-      </h2>
-      <a class="cta__link" href="mailto:khushali.haji@gmail.com" data-reveal style="--d:.15s">Get in touch
-        <span aria-hidden="true">&rarr;</span></a>
-
       <p class="more-label" data-reveal>View more work</p>
-      <div class="more" style="text-align:left">
-        <a class="more-card" href="conflict-lens.html" data-reveal>
-          <span class="more-card__num">01</span>
-          <h3>Conflict Lens</h3>
-          <p>Turns a single news article into a geo-referenced, bias-aware conflict briefing in under a minute.</p>
-          <div class="more-tags"><span>Product Design</span><span>Geospatial</span><span>AI</span></div>
-          <span class="more-card__cta">View case <span aria-hidden="true">&rarr;</span></span>
+      <div class="work-cards">
+        <a class="work-card" href="conflict-lens.html" data-reveal>
+          <div class="work-card__media"><img src="../images/card-conflict-lens-v8.jpg" alt="" loading="lazy"></div>
+          <h3><span class="t-num">No. 1</span>Conflict Lens</h3>
+          <div class="work-card__tags"><span>Product Design</span><span>Geospatial</span><span>AI Eval &amp; Error Analysis</span></div>
         </a>
-        <a class="more-card" href="fin-lit-ed.html" data-reveal style="--d:.08s">
-          <span class="more-card__num">02</span>
-          <h3>Fin-Lit Education</h3>
-          <p>Making the case for a financial literacy app that personalizes learning by income, state, and status.</p>
-          <div class="more-tags"><span>Product Strategy</span><span>Data Viz</span><span>Research</span></div>
-          <span class="more-card__cta">View case <span aria-hidden="true">&rarr;</span></span>
+        <a class="work-card" href="fin-lit-ed.html" data-reveal>
+          <div class="work-card__media"><img src="../images/card-fin-lit-ed-v10.jpg" alt="" loading="lazy"></div>
+          <h3><span class="t-num">No. 3</span>Fin-Lit Education</h3>
+          <div class="work-card__tags"><span>Product Strategy</span><span>Data Viz</span><span>Research</span></div>
         </a>
-        <a class="more-card" href="excalidraw-attribution.html" data-reveal style="--d:.16s">
-          <span class="more-card__num">04</span>
-          <h3>Made with Excalidraw</h3>
-          <p>Shipped export and attribution features for Excalidraw, an open source whiteboard, with three other contributors.</p>
-          <div class="more-tags"><span>Product Design</span><span>Open Source</span><span>Marketing KPI</span></div>
-          <span class="more-card__cta">View case <span aria-hidden="true">&rarr;</span></span>
+        <a class="work-card" href="excalidraw-attribution.html" data-reveal>
+          <div class="work-card__media is-whole"><img src="../images/card-excalidraw.jpg" alt="" loading="lazy"></div>
+          <h3><span class="t-num">No. 5</span>Made with Excalidraw</h3>
+          <div class="work-card__tags"><span>UX Design</span><span>Open Source</span><span>Product Strategy</span></div>
         </a>
       </div>
     </section>
@@ -2219,8 +2215,11 @@
 
         if (nav) {
           nav.classList.toggle('is-solid', y > window.innerHeight * 0.6);
-          // Hide going down, reveal going up — but never over the hero.
-          nav.classList.toggle('is-hidden', y > lastY + 4 && y > window.innerHeight * 0.9);
+          // Over the hero it is always there. Below the fold it stays away until
+          // the reader scrolls back up.
+          if (y <= window.innerHeight * 0.9) nav.classList.remove('is-hidden');
+          else if (y > lastY) nav.classList.add('is-hidden');
+          else if (y < lastY - 4) nav.classList.remove('is-hidden');
         }
 
         var vh = window.innerHeight;
