@@ -3914,16 +3914,6 @@
     .decision .dec-media .sv-loop, .decision .dec-media .sv-still { max-width: 560px; }
 
 
-    /* under-construction pop-up */
-    .uc-overlay { position: fixed; inset: 0; z-index: 9990; display: none; align-items: center; justify-content: center; padding: 1.5rem; background: rgba(40, 36, 33, .45); backdrop-filter: blur(3px); }
-    .uc-overlay.is-open { display: flex; animation: ucIn .35s ease both; }
-    .uc-box { max-width: 26rem; width: 100%; background: var(--card-paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 6px 6px 0 var(--rule); padding: 2rem 1.8rem 1.6rem; text-align: center; }
-    .uc-box h2 { font-family: 'Caveat', cursive; font-weight: 600; font-size: 2.1rem; line-height: 1.1; color: var(--teal); margin-bottom: .7rem; }
-    .uc-box p { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; line-height: 1.45; color: rgba(40, 36, 33, .85); margin-bottom: 1.4rem; }
-    .uc-box button { font: 600 14px/1 var(--sans); color: #fff; background: #1a1a1a; border: 0; border-radius: 999px; padding: .8rem 1.4rem; }
-    .uc-box button:hover { background: var(--teal); }
-    .uc-box button:focus, .uc-box button:focus-visible { outline: none; }
-    @keyframes ucIn { from { opacity: 0; } to { opacity: 1; } }
 
     @media (max-width: 760px) {
       .sv-stories { grid-template-columns: 1fr; }
@@ -3989,19 +3979,97 @@
     @media (max-width: 860px) { .work-cards { grid-template-columns: 1fr; } }
     .work-card__media.is-whole { display: flex; align-items: center; background: #fff; }
     .work-card__media.is-whole img { height: auto; }
+    /* Copy and layout pass, matched to the Conflict Lens page */
+    .sv main figure { margin: 0; }
+    .sv main p.body a { color: var(--teal); }
+    .sv-cap { font: 500 15px/1.45 var(--serif); color: rgba(40,36,33,.85); margin-top: .55rem; text-wrap: pretty; }
+    .sv .decision .dec-media { margin-top: 1rem; max-width: 560px; }
+    .sv-solo { max-width: 560px; margin: 1.6rem auto !important; }
+    .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; counter-reset: f; font-family: var(--sv-font); }
+    .flow li { counter-increment: f; background: #fff; border-radius: 12px; border: 1px solid rgba(20,20,20,.08); padding: .9rem; display: flex; flex-direction: column; gap: .35rem; font-size: 12.5px; line-height: 1.4; }
+    .flow li::before { content: counter(f); font-weight: 700; color: #c22d07; }
+    .flow li.opt { border: 1.5px dashed #ff5a2c; }
+    .flow b { font-size: 14px; }
+    .sv-more { margin: 1.4rem 0; }
+    .sv-more summary { font: italic 600 18px/1.4 var(--serif); color: var(--teal); }
+    @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .sv-wide.sv-grid.c2 { grid-template-columns: 1fr; } }
+    /* Cover runs edge to edge */
+    .sv .sv-hero-head { padding: 56px 0 0; }
+    .sv .sv-cover { width: 100%; margin: 0 0 4.5rem; position: relative; isolation: isolate; }
+    .sv .sv-cover img { border-radius: 0; box-shadow: none; }
+    /* Pale peach page; the cover's cream is lifted to match it */
+    :root { --paper: #fcf6f1; }
+    html, body.sv { background: #fcf6f1; }
+    body.sv > .bg-orb { display: none; }
+    .sv .sv-cover img { filter: brightness(1.02); }
+    .sv .meta-val a { color: var(--teal); }
+    @media (max-width: 640px) { .sv .sv-cover { margin-bottom: 2.8rem; } }
+    .sv #walkthrough { scroll-margin-top: 5rem; }
+    .sv .meta-row { margin-bottom: 1.4rem; padding-bottom: 0; }
+    .sv .wrap > .hero-links { margin-top: 0 !important; }
+    .sv .sv-watch { display: inline-block; padding: .65rem 1.2rem; background: var(--card-paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--rule); font: 600 17px/1.4 var(--serif); color: var(--teal); text-decoration: none; }
+    .sv .sv-watch:hover { background: #fff; color: var(--ink); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    /* Personas, styled like the Excalidraw page */
+    .sv .persona-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6rem; margin: 2.4rem 0 3rem; }
+    .sv .persona-col { display: flex; flex-direction: column; align-items: center; }
+    .sv .persona-icon { width: 128px; height: 165px; margin-bottom: 1rem; color: var(--ink); }
+    .sv .persona-icon { opacity: 1; background: none; border: 0; }
+    .sv .persona-icon svg g[stroke="none"] path { stroke: none; }
+    .sv .persona-icon svg { width: 100%; height: 100%; display: block; stroke: #282421; overflow: visible; opacity: 1 !important; }
+    .sv .persona-col h4.persona-role { font: 500 12px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0 0 1rem; color: var(--ink); }
+    .sv .persona-col p.persona-text { font: 400 14.5px/1.65 var(--sans); color: rgba(40,36,33,.85); text-align: left; }
+    .sv .persona-text strong { font-weight: 600; color: var(--ink); }
+    @media (max-width: 760px) { .sv .persona-row { grid-template-columns: 1fr; gap: 3rem; } }
+    /* Home screen versions, two per row, joined by sketched arrows in order */
+    .sv .sv-wide.sv-versions { margin-top: 2.8rem; column-gap: 6rem; row-gap: 3.8rem; margin-bottom: -.6rem; }
+    .sv p.sv-footnote { width: min(1080px, calc(100vw - 2.4rem)); position: relative; left: 50%; transform: translateX(-50%); margin: 0 0 2.8rem; text-align: left; font: italic 500 15px/1.4 var(--serif); color: rgba(40, 36, 33, .65); }
+    .sv .sv-versions figure { position: relative; }
+    .sv .sv-ver { position: relative; aspect-ratio: 16 / 11; min-height: 0; }
+    .sv .sv-ver:not(.is-pair) img { position: absolute; inset: 0; }
+    .sv .sv-ver img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; background: #fff; border: 1px solid rgba(40,36,33,.18); border-radius: 0; box-shadow: 0 10px 26px -18px rgba(40,36,33,.5); }
+    .sv .sv-ver.is-pair img { position: absolute; width: 82%; height: 74%; }
+    .sv .sv-ver.is-pair img:first-child { top: 0; left: 0; }
+    .sv .sv-ver.is-pair img:last-child { right: 0; bottom: 0; box-shadow: -8px -2px 24px -14px rgba(40,36,33,.55), 0 10px 26px -18px rgba(40,36,33,.5); }
+    .sv .sv-versions .sv-cap { margin-top: 1rem; display: flex; align-items: center; gap: .9rem; min-height: 4em; font-size: 17px; }
+    .sv .sv-versions .sv-cap b { flex: none; font: 700 38px/1 'Caveat', cursive; color: var(--teal); margin: 0; }
+    .sv .sv-versions figure:nth-child(odd) .sv-ver::after { content: ''; position: absolute; left: calc(100% + 19px); top: calc(50% - 23px); width: 58px; height: 46px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2044%2024%27%20fill%3D%27none%27%20stroke%3D%27%231a6b6b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2015%20C12%208%2026%208%2039%2012%27/%3E%3Cpath%20d%3D%27M31%205%20C34%209%2037%2011%2041%2012.5%20C37%2014%2034%2016%2032%2020%27/%3E%3C/svg%3E") center / contain no-repeat; }
+    /* The long arrow hangs from the V2 label, so it starts under it and not under the caption */
+    .sv .sv-versions figure:nth-child(2) .sv-cap b { position: relative; }
+    .sv .sv-versions figure:nth-child(2) .sv-cap b::after { content: ''; position: absolute; top: calc(100% + 9px); right: 10px; width: 130px; height: 80px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2078%27%20fill%3D%27none%27%20stroke%3D%27%231a6b6b%27%20stroke-width%3D%271.9%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M96%203%20C80%2040%2050%2064%207%2074%27/%3E%3Cpath%20d%3D%27M17%2064%20C13%2069%2010%2072%206%2074.5%20C11%2075.5%2016%2076%2021%2076.5%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; pointer-events: none; }
+    @media (max-width: 760px) {
+      .sv .sv-wide.sv-versions { grid-template-columns: 1fr; row-gap: 4.8rem; }
+      .sv .sv-versions figure:nth-child(odd) .sv-ver::after { content: none; }
+      .sv .sv-versions figure:nth-child(2) .sv-cap b::after { content: none; }
+      .sv .sv-versions figure:not(:last-child)::after { content: ''; position: absolute; top: calc(100% + .9rem); left: calc(50% - 15px); right: auto; width: 30px; height: 2.9rem; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2040%27%20fill%3D%27none%27%20stroke%3D%27%231a6b6b%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M10%203%20C16%2012%2016%2024%2012%2035%27/%3E%3Cpath%20d%3D%27M5%2028%20C8%2031%2010%2033%2011.5%2037%20C13.5%2033%2016%2031%2020%2030%27/%3E%3C/svg%3E") center / contain no-repeat; }
+    }
+    .sv ul.sv-constraints { list-style: none; padding: 0; margin: 0; font: 500 clamp(16.5px, 1.4vw, 19px)/1.76 var(--serif); color: rgba(40, 36, 33, .85); }
+    .sv ul.sv-constraints li { position: relative; padding-left: 1.9rem; margin-bottom: .7rem; font: inherit; color: inherit; text-wrap: pretty; }
+    .sv ul.sv-constraints li::before { content: ''; position: absolute; left: 0; top: .5em; width: 19px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 18' fill='none' stroke='%231a6b6b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10.5 C6 8.5 11 8.5 19 9'/%3E%3Cpath d='M12.5 3.5 C15 6 17 7.8 20 9 C17.2 10.4 15 12.4 13.5 15'/%3E%3C/svg%3E") center / contain no-repeat; }
+    /* Click a Home screen version to see it larger. A plain layer, not <dialog>, so the custom cursor (z 9999) stays on top */
+    .sv-zoom { position: fixed; inset: 0; z-index: 9000; overflow: auto; overscroll-behavior: contain; display: flex; padding: 4.2rem 1.2rem 2rem; background: rgba(40,36,33,.86); }
+    .sv-zoom[hidden] { display: none; }
+    .sv .sv-zoom img, .sv-zoom img { display: block; width: min(1200px, 100%); height: auto; margin: auto; background: #fff; border-radius: 0; box-shadow: none; }
+    .sv-zoom button { position: fixed; top: 1rem; right: 1.2rem; font: 600 15px/1 var(--serif); color: var(--ink); background: #fcf6f1; border: 2px solid var(--ink); border-radius: 4px; padding: .55rem .9rem; }
+    /* On a phone, fitting the screen would barely enlarge it, so keep it wide and let people pan */
+    @media (max-width: 760px) { .sv .sv-zoom img, .sv-zoom img { flex: none; width: 900px; max-width: none; margin: auto 0; } }
+    .sv .sv-ver img:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+    .sv .sv-dia.is-flat { background: none; border: 0; box-shadow: none; padding: 0; }
+    /* Flow steps joined by sketched teal arrow heads, no line */
+    .sv .path-step .thumb, .sv .path-step .thumb img { border-radius: 0; }
+    .sv .sv-video, .sv .sv-video video { border-radius: 0; }
+    .sv #screens .sv-still, .sv #screens .sv-still img { border-radius: 0; }
+    /* Show each screen whole. The screens differ in shape, so fitting beats cropping */
+    .sv .path-step .thumb { aspect-ratio: 3 / 2; }
+    .sv .path-step .thumb img { object-fit: contain; object-position: center; }
+    .sv .path { gap: 1.6rem; }
+    .sv .path-step:not(:last-child)::after { top: calc(37% - 11px); right: -1.2rem; width: 13px; height: 22px; clip-path: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2013%2022%27%20fill%3D%27none%27%20stroke%3D%27%231a6b6b%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2.5%203C5%206%208%208.5%2011%2010.6C8.5%2013%205.5%2016%203%2019%27/%3E%3C/svg%3E") center / contain no-repeat; }
+    @media (max-width: 760px) { .sv .path-step:not(:last-child)::after { display: none; } }
   </style>
 </head>
 
 <body class="sv">
 
 
-  <div class="uc-overlay" id="ucOverlay" role="dialog" aria-modal="true" aria-labelledby="ucTitle">
-    <div class="uc-box">
-      <h2 id="ucTitle">Pardon the dust</h2>
-      <p>This page is still under construction.</p>
-      <button type="button" id="ucClose">Take a look anyway</button>
-    </div>
-  </div>
 
   <canvas id="mapGrid"></canvas>
   <div class="bg-orb"></div>
@@ -4014,10 +4082,9 @@
     <div class="nav-links">
       <a href="#problem">Problem</a>
       <a href="#research">Research</a>
-      <a href="#product">Product</a>
+      <a href="#screens">Screens</a>
       <a href="#decisions">Decisions</a>
-      <a href="#search">Search</a>
-      <a href="#testing">Testing</a>
+      <a href="#search">AI</a>
       <a href="#results">Results</a>
     </div>
   </nav>
@@ -4034,54 +4101,109 @@
 
   <div class="wrap" style="padding-top:0">
     <p class="hero-oneliner" style="opacity: 0; animation: fadeUp 0.8s 0.5s forwards;">
-      <strong>TLDR</strong> M Moser's teams were rebuilding proposal decks by hunting through old ones. We built
-      SlideVault, a search-first slide library. Describe the slide you need, preview it, collect it into a draft deck
-      and download editable PowerPoint.
+      <strong>TLDR:</strong> M Moser's teams were rebuilding proposal decks by hunting through old ones, sometimes taking hours. We built SlideVault, a search-first slide library, where you describe the slide you need, preview it, collect it into a draft deck and download editable PowerPoint. AI integration is optional and never gets access to the slides themselves. I led UX and product design, as well as the search and AI workflow.
     </p>
 
     <div class="meta-row" style="animation: fadeUp 0.8s 0.7s forwards;">
       <div class="meta-item"><span class="meta-label">Role</span><span class="meta-val">Lead UI/UX Designer &middot; Product Strategy &middot; AI &amp; Search Logic</span></div>
-      <div class="meta-item"><span class="meta-label">Team</span><span class="meta-val">Me, Schiffon (Storyboard, search) and Vince (backend)</span></div>
-      <div class="meta-item"><span class="meta-label">Client</span><span class="meta-val">M Moser</span></div>
+      <div class="meta-item"><span class="meta-label">Team</span><span class="meta-val">Team of 3</span></div>
+      <div class="meta-item"><span class="meta-label">Client</span><span class="meta-val"><a href="https://www.mmoser.com/" target="_blank" rel="noopener">M Moser Associates</a></span></div>
       <div class="meta-item"><span class="meta-label">Timeline</span><span class="meta-val">Oct to Dec 2026</span></div>
-      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val">Responsive web app</span></div>
-      <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-val">Next.js &middot; React &middot; TypeScript &middot; Supabase (Postgres, pgvector) &middot; swappable AI provider</span></div>
+      <div class="meta-item"><span class="meta-label">Type</span><span class="meta-val">Embeddable responsive web app</span></div>
+      <div class="meta-item"><span class="meta-label">Stack</span><span class="meta-val">Next.js (React, Node.js) &middot; TypeScript &middot; Supabase (Postgres, pgvector) &middot; Qwen3 (local AI)</span></div>
     </div>
 
     <div class="hero-links" style="animation: fadeUp 0.8s 0.9s forwards; margin-top:1.6rem">
-      <a class="sv-watch" href="#walkthrough">
-        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg>
-        Watch the 5 minute walkthrough
-      </a>
+      <a class="sv-watch" href="#walkthrough">Watch the walkthrough (5 min)</a>
     </div>
   </div>
 
   <main class="wrap">
-
-    <!-- ============ 01 PROBLEM ============ -->
     <section id="problem">
-      <p class="eyebrow">01 / The Problem</p>
-      <h2 class="section-head">The right slide already exists. Finding it takes the afternoon.</h2>
-      <p class="body lede">
-        Proposal teams at M Moser reuse slides from past decks. Finding one by hand took anywhere from 30 minutes
-        to a few hours. That is an estimate, not a timed result.
-      </p>
-      <p class="body">
-        People remember a slide by what it shows, like "the one that looks like a waterfall". They don't remember its
-        file name.
-      </p>
-
-      <h3 class="sub">User Stories</h3>
-      <div class="sv-stories">
-        <div class="sv-story"><p class="role">Business developer</p><p class="q">"I need proof for this client's sector, fast."</p></div>
-        <div class="sv-story"><p class="role">Director</p><p class="q">"I need our strongest, most recent work."</p></div>
-        <div class="sv-story"><p class="role">BD support</p><p class="q">"I need that one slide someone described to me."</p></div>
+      <h2 class="section-head">Finding one slide shouldn't take an afternoon</h2>
+      <p class="body lede">Imagine it's your first week at M Moser and you've been asked to build a proposal for a bank. Your supervisor is out sick. There are decades of past work to learn from, and you don't know where to start.</p>
+      <p class="body">Now imagine that you've been there for ten years. You know the perfect slide exists and you can picture it, "the one that looks like a waterfall". You just don't know which file it's in. So you open deck after deck, for 30 minutes or a few hours, while the proposal waits. Often the quickest way forward is to make the slide again from scratch.</p>
+      <h3 class="sub">User Personas</h3>
+      <div class="persona-row">
+      <div class="persona-col">
+        <div class="persona-icon">
+          <svg viewBox="0 0 128 165" role="img" aria-label="Sketch portrait of Maya, a business developer" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <filter id="svWash1" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="11" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 .6" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+            <g filter="url(#svWash1)" stroke="none" style="mix-blend-mode:multiply"><path d="M39 84 C28 70 30 36 52 27 C74 18 99 32 97 58 C96 70 102 80 94 88 C86 92 84 74 86 60 C80 55 73 47 70 35 C66 46 55 56 42 60 C42 72 42 80 39 84 Z" fill="#1c1412" opacity="0.62"/><path d="M39 84 C28 70 30 36 52 27 C74 18 99 32 97 58 C96 70 102 80 94 88 C86 92 84 74 86 60 C80 55 73 47 70 35 C66 46 55 56 42 60 C42 72 42 80 39 84 Z" fill="#1c1412" opacity="0.53" transform="translate(1.6 1.2)"/><path d="M43 58 C55 54 66 46 70 35 C73 47 80 55 86 60 C87 80 82 92 72 98 C67 101 62 101 57 98 C47 92 41 80 43 58 Z" fill="#8c4a22" opacity="0.48"/><path d="M43 58 C55 54 66 46 70 35 C73 47 80 55 86 60 C87 80 82 92 72 98 C67 101 62 101 57 98 C47 92 41 80 43 58 Z" fill="#8c4a22" opacity="0.41" transform="translate(1.6 1.2)"/><path d="M56 94 L72 94 L72 112 L64 138 L56 112 Z" fill="#8c4a22" opacity="0.48"/><path d="M56 94 L72 94 L72 112 L64 138 L56 112 Z" fill="#8c4a22" opacity="0.41" transform="translate(1.6 1.2)"/><path d="M56 112 C40 116 26 125 23 158 C34 168 48 161 64 166 C82 160 96 168 105 157 C102 125 88 116 72 112 L64 138 Z" fill="#1a6b6b" opacity=".36"/><path d="M56 112 C40 116 26 125 23 158 C34 168 48 161 64 166 C82 160 96 168 105 157 C102 125 88 116 72 112 L64 138 Z" fill="#1a6b6b" opacity=".3" transform="translate(1.6 1.2)"/></g>
+            <filter id="svWobble1" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+            <g filter="url(#svWobble1)">
+            <path d="M39 84 C28 70 30 36 52 27 C74 18 99 32 97 58 C96 70 102 80 94 88 C90 91 86 89 86 84"/>
+            <path d="M39 84 C39 90 33 92 29 88"/><path d="M42 60 C55 56 66 46 70 35 C73 47 80 55 86 60"/>
+            <path d="M42 60 C41 80 47 92 57 98 C62 100 67 100 72 98 C82 92 87 80 86 60"/>
+            <path d="M42 66 C37 65 36 74 41 78"/><path d="M86 66 C91 65 92 74 87 78"/>
+            <path d="M49 57 q6 -3.5 12 -1"/><path d="M67 56 q6 -2.5 12 1"/>
+            <circle cx="55.5" cy="66" r="1.7" fill="currentColor"/><circle cx="72.5" cy="66" r="1.7" fill="currentColor"/>
+            <path d="M64.5 69 q-3 8 -1 10.5 q2 1.5 5 0"/>
+            <path d="M57 87 q7 5.5 14 0"/>
+            <path d="M56 98 L56 112"/><path d="M72 98 L72 112"/>
+            <path d="M56 112 C40 116 26 125 23 165"/><path d="M72 112 C88 116 102 125 105 165"/>
+            <path d="M56 112 L64 138 L72 112"/>
+            <path d="M64 138 L64 165"/>
+            </g>
+          </svg>
+        </div>
+        <h4 class="persona-role">Business developer</h4>
+        <p class="persona-text"><strong>Maya</strong> meets clients and leads the pursuit. She needs <strong>proof the firm has worked in the client's sector</strong>, without needing to remember what the deck&nbsp;name&nbsp;is.</p>
       </div>
-
-      <p class="pullquote no-quote">
-        How might we help someone find the right slide in seconds and leave with a deck they can still edit?
-      </p>
-
+      <div class="persona-col">
+        <div class="persona-icon">
+          <svg viewBox="0 0 128 165" role="img" aria-label="Sketch portrait of David, a director" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <filter id="svWash2" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="10" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="22" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 .6" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+            <g filter="url(#svWash2)" stroke="none" style="mix-blend-mode:multiply"><path d="M42 60 C38 40 50 29 66 29 C82 29 91 40 86 60 L85 50 C76 50 70 46 64 38 C62 46 54 52 43 52 Z" fill="#9a6531" opacity="0.42"/><path d="M42 60 C38 40 50 29 66 29 C82 29 91 40 86 60 L85 50 C76 50 70 46 64 38 C62 46 54 52 43 52 Z" fill="#9a6531" opacity="0.36" transform="translate(1.6 1.2)"/><path d="M43 52 C54 52 62 46 64 38 C70 46 78 50 86 50 C87 80 82 92 72 98 C67 101 62 101 57 98 C47 92 41 80 43 52 Z" fill="#f2b9a0" opacity="0.3"/><path d="M43 52 C54 52 62 46 64 38 C70 46 78 50 86 50 C87 80 82 92 72 98 C67 101 62 101 57 98 C47 92 41 80 43 52 Z" fill="#f2b9a0" opacity="0.26" transform="translate(1.6 1.2)"/><path d="M56 94 L72 94 L72 112 L64 119 L56 112 Z" fill="#f2b9a0" opacity="0.3"/><path d="M56 94 L72 94 L72 112 L64 119 L56 112 Z" fill="#f2b9a0" opacity="0.26" transform="translate(1.6 1.2)"/><path d="M56 112 C40 116 26 125 23 158 C34 168 48 161 64 166 C82 160 96 168 105 157 C102 125 88 116 72 112 L64 119 Z" fill="#4a6a96" opacity=".36"/><path d="M56 112 C40 116 26 125 23 158 C34 168 48 161 64 166 C82 160 96 168 105 157 C102 125 88 116 72 112 L64 119 Z" fill="#4a6a96" opacity=".3" transform="translate(1.6 1.2)"/><path d="M64 119 L59.5 148 L64 155 L68.5 148 Z" fill="#c9a227" opacity=".36"/><path d="M64 119 L59.5 148 L64 155 L68.5 148 Z" fill="#c9a227" opacity=".3" transform="translate(1.6 1.2)"/></g>
+            <filter id="svWobble2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+            <g filter="url(#svWobble2)">
+            <path d="M42 60 C38 40 50 29 66 29 C82 29 91 40 86 60"/>
+            <path d="M43 52 C54 52 62 46 64 38 C70 46 78 50 86 50"/>
+            <path d="M42 60 C41 80 47 92 57 98 C62 100 67 100 72 98 C82 92 87 80 86 60"/>
+            <path d="M42 66 C37 65 36 74 41 78"/><path d="M86 66 C91 65 92 74 87 78"/>
+            <path d="M49 57 q6 -3.5 12 -1"/><path d="M67 56 q6 -2.5 12 1"/>
+            <circle cx="55.5" cy="66" r="1.7" fill="currentColor"/><circle cx="72.5" cy="66" r="1.7" fill="currentColor"/>
+            <path d="M64.5 69 q-3 8 -1 10.5 q2 1.5 5 0"/>
+            <path d="M57 87 q7 5.5 14 0"/>
+            <path d="M56 98 L56 112"/><path d="M72 98 L72 112"/>
+            <path d="M56 112 C40 116 26 125 23 165"/><path d="M72 112 C88 116 102 125 105 165"/>
+            <path d="M56 112 L52 123 L64 119 L76 123 L72 112"/><path d="M56 112 L64 119 L72 112"/>
+            <path d="M64 119 L59.5 148 L64 155 L68.5 148 Z"/>
+            </g>
+          </svg>
+        </div>
+        <h4 class="persona-role">Director</h4>
+        <p class="persona-text"><strong>David</strong> leads the proposal's story and pricing. He wants to know a slide is <strong>the strongest and most recent version</strong> before a client sees it.</p>
+      </div>
+      <div class="persona-col">
+        <div class="persona-icon">
+          <svg viewBox="0 0 128 165" role="img" aria-label="Sketch portrait of Nina, in business development support" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <filter id="svWash3" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="3" seed="15" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="33" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .7 .6" result="a"/><feComposite in="d" in2="a" operator="in"/></filter>
+            <g filter="url(#svWash3)" stroke="none" style="mix-blend-mode:multiply"><path d="M52 17 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 Z" fill="#0f0c0b" opacity="0.65"/><path d="M52 17 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 Z" fill="#0f0c0b" opacity="0.55" transform="translate(1.6 1.2)"/><path d="M41 66 C34 40 48 28 64 28 C80 28 94 40 87 66 L87 54 C84 51 80 46 78 38 C74 47 56 54 42 56 Z" fill="#0f0c0b" opacity="0.65"/><path d="M41 66 C34 40 48 28 64 28 C80 28 94 40 87 66 L87 54 C84 51 80 46 78 38 C74 47 56 54 42 56 Z" fill="#0f0c0b" opacity="0.55" transform="translate(1.6 1.2)"/><path d="M42 56 C56 54 74 47 78 38 C80 46 84 51 87 54 C87 80 82 92 72 98 C67 101 62 101 57 98 C47 92 41 80 42 56 Z" fill="#e3a862" opacity="0.36"/><path d="M42 56 C56 54 74 47 78 38 C80 46 84 51 87 54 C87 80 82 92 72 98 C67 101 62 101 57 98 C47 92 41 80 42 56 Z" fill="#e3a862" opacity="0.31" transform="translate(1.6 1.2)"/><path d="M56 94 L72 94 L72 112 Q64 121 56 112 L56 112 Z" fill="#e3a862" opacity="0.36"/><path d="M56 94 L72 94 L72 112 Q64 121 56 112 L56 112 Z" fill="#e3a862" opacity="0.31" transform="translate(1.6 1.2)"/><path d="M56 112 C40 116 26 125 23 158 C34 168 48 161 64 166 C82 160 96 168 105 157 C102 125 88 116 72 112 Q64 121 56 112 Z" fill="#ff5a2c" opacity=".36"/><path d="M56 112 C40 116 26 125 23 158 C34 168 48 161 64 166 C82 160 96 168 105 157 C102 125 88 116 72 112 Q64 121 56 112 Z" fill="#ff5a2c" opacity=".3" transform="translate(1.6 1.2)"/></g>
+            <filter id="svWobble3" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+            <g filter="url(#svWobble3)">
+            <circle cx="64" cy="17" r="12"/>
+            <path d="M41 66 C34 40 48 28 64 28 C80 28 94 40 87 66"/>
+            <path d="M42 56 C56 54 74 47 78 38 C80 46 84 51 87 54"/>
+            <path d="M42 60 C41 80 47 92 57 98 C62 100 67 100 72 98 C82 92 87 80 86 60"/>
+            <path d="M42 66 C37 65 36 74 41 78"/><path d="M86 66 C91 65 92 74 87 78"/>
+            <path d="M49 57 q6 -3.5 12 -1"/><path d="M67 56 q6 -2.5 12 1"/>
+            <circle cx="55.5" cy="66" r="1.7" fill="currentColor"/><circle cx="72.5" cy="66" r="1.7" fill="currentColor"/>
+            <path d="M64.5 69 q-3 8 -1 10.5 q2 1.5 5 0"/>
+            <path d="M57 87 q7 5.5 14 0"/>
+            <circle cx="55.5" cy="66" r="7.5"/><circle cx="72.5" cy="66" r="7.5"/><path d="M63 65 q1 -2 2 0 M48 64 L42 62 M80 64 L86 62"/>
+            <circle cx="39.5" cy="83" r="3.5"/><circle cx="88.5" cy="83" r="3.5"/>
+            <path d="M56 98 L56 112"/><path d="M72 98 L72 112"/>
+            <path d="M56 112 C40 116 26 125 23 165"/><path d="M72 112 C88 116 102 125 105 165"/>
+            <path d="M56 112 Q64 121 72 112"/>
+            </g>
+          </svg>
+        </div>
+        <h4 class="persona-role">BD support</h4>
+        <p class="persona-text"><strong>Nina</strong> builds the deck under time pressure, often from someone's rough description. She wants to <strong>find the real slide and edit it her way</strong>, not get AI-written content.</p>
+      </div>
+      </div>
+      <p class="pullquote no-quote">How might we help someone find the right slide in seconds and leave with a deck they can still edit?</p>
       <div class="sv-wide">
         <div class="sv-dia" role="img" aria-label="Before, a pile of folders and open decks. After, one search bar that returns slide cards.">
           <div class="ba">
@@ -4116,49 +4238,40 @@
             </div>
           </div>
         </div>
-        <p class="sv-note"><b style="color:var(--teal)">Before and after.</b> File names are invented. The time estimate has not been tested with users.</p>
       </div>
     </section>
 
-    <!-- ============ 02 RESEARCH ============ -->
     <section id="research">
-      <p class="eyebrow">02 / Research &amp; Insight</p>
-      <h2 class="section-head">We started by building the wrong thing</h2>
-      <p class="body lede">
-        Our first direction was a PowerPoint generator built on M Moser's component library.
-      </p>
-      <p class="body">
-        A survey drew very few responses, so we leaned on interviews with three people on the client's side. They were
-        Alina Pak (AI Engineer), Grant Christofely (Director, Strategy &amp; Transformation) and Gabriela Alegria
-        (Proposal Specialist, Business Dev Team).
-      </p>
-      <p class="body">
-        The turn came quickly. They didn't need more slides made. They needed to find the ones they already had.
-      </p>
-      <p class="pullquote"><span class="ph">An interview line goes here, in the person's own words.</span> <span class="ph-tag">Needs your quote</span></p>
-      <p class="body">
-        From then on every feature had to serve one path, which is search, preview, collect, download. Saved slides,
-        draft decks and personal rows all hang off it.
-      </p>
-
-      <h3 class="sub">The Home screen growing up</h3>
-      <div class="sv-strip" tabindex="0" aria-label="Five versions of the Home screen, scroll sideways">
-        <figure><div class="sv-still"><img src="SlideVault/img/1-v1-home.webp" width="1440" height="920" loading="lazy" alt="Version 1 of the Home screen"></div><figcaption><b>v1</b> Home</figcaption></figure>
-        <figure><div class="sv-still"><img src="SlideVault/img/2-v1-deck.webp" width="1440" height="900" loading="lazy" alt="Version 1 of the deck page"></div><figcaption><b>v1</b> Deck page</figcaption></figure>
-        <figure><div class="sv-still"><img src="SlideVault/img/3-v2-home.webp" width="1440" height="1100" loading="lazy" alt="Version 2 of the Home screen"></div><figcaption><b>v2</b> Home</figcaption></figure>
-        <figure><div class="sv-still"><img src="SlideVault/img/4-v3-home.webp" width="1440" height="2590" loading="lazy" alt="Version 3 of the Home screen"></div><figcaption><b>v3</b> Home</figcaption></figure>
-        <figure><div class="sv-still"><img src="SlideVault/img/5-now-home.webp" width="1440" height="3036" loading="lazy" alt="The current Home screen"></div><figcaption><b>Now</b> Home</figcaption></figure>
+      <h2 class="section-head">Research Findings</h2>
+      <p class="body">We were first asked to build a deck generator. Users would compile slides from past decks and generate a presentation inside the platform, with set cover pages and layouts. Search came second in this flow.</p>
+      <p class="body">However, after the client briefing and the sessions that followed, it was clear that finding the slides in the first place was the more important problem. Past decks sat in SharePoint with no way to search them slide by slide. You didn't know which folder, and even if you did, you could use Ctrl+F, but there was no meaning match or recognition of visual patterns. So we made search the product.</p>
+      <h3 class="sub">Testing every week</h3>
+      <p class="body">We ran weekly rounds of usability testing with Alina Pak (AI Engineer), Grant Christofely (Director, Strategy &amp; Transformation) and Gabriela Alegria (Proposal Specialist, Business Dev Team). We watched how they moved through the flow, what they expected search to do and where it surprised them. Design iterated after each one. An <a href="https://slidevault-questionnaire.vercel.app/?preview" target="_blank" rel="noopener">anonymous survey</a> was also conducted for the larger business dev team.</p>
+      <h3 class="sub">Constraints</h3>
+      <ul class="body sv-constraints">
+        <li><strong>No AI training</strong> on their slides, no letting AI change or edit the content, and guarding against prompt injection.</li>
+        <li><strong>Following M Moser's mockup</strong>, brand orange and existing UI guidelines.</li>
+        <li><strong>Prioritizing search over generation</strong>, to help people find and reuse real slides, not write new ones.</li>
+        <li><strong>Final output as an editable PowerPoint</strong>, so people could change what they downloaded with their own creativity and knowledge, without a rigid final product.</li>
+      </ul>
+      <h3 class="sub">How the Home screen changed</h3>
+      <p class="body">Over 4 weeks of iterative design, the workflow and AI logic changed so people stay in control of their search. By the last round, testers could find their slides in a few seconds. <a href="#decisions">See the key design decisions</a>.</p>
+      <div class="sv-wide sv-grid c2 sv-versions">
+        <figure><div class="sv-ver is-pair"><img src="SlideVault/img/2-v1-deck.webp" width="1440" height="900" loading="lazy" alt="Version 1 of the deck page"><img src="SlideVault/img/1-v1-home.webp" width="1440" height="920" loading="lazy" alt="Version 1 of the Home screen"></div><figcaption class="sv-cap"><b>V1</b>Search and deck generation were separate pages and user flows</figcaption></figure>
+        <figure><div class="sv-ver"><img src="SlideVault/img/3-v2-home.webp" width="1440" height="1100" loading="lazy" alt="Version 2 of the Home screen"></div><figcaption class="sv-cap"><b>V2</b>A pinned bar on top to keep track across screens</figcaption></figure>
+        <figure><div class="sv-ver"><img src="SlideVault/img/4-v3-home.webp" width="1440" height="2590" loading="lazy" alt="Version 3 of the Home screen"></div><figcaption class="sv-cap"><b>V3</b>Filters moved to a side panel, to keep focus on slide search</figcaption></figure>
+        <figure><div class="sv-ver"><img src="SlideVault/img/5-now-home.webp" width="1440" height="3036" loading="lazy" alt="The current Home screen"></div><figcaption class="sv-cap"><b>V4</b>Filters and features compartmentalized for minimalistic UI</figcaption></figure>
       </div>
+      <p class="sv-footnote">(Click to expand each)</p>
     </section>
 
-    <!-- ============ 03 SCOPE ============ -->
     <section id="scope">
-      <p class="eyebrow">03 / Scope &amp; Flow</p>
-      <h2 class="section-head">One path, made short</h2>
-      <p class="body lede">Everything in the product sits on this path. Anything that didn't was cut or pushed back.</p>
-
+      <h2 class="section-head">Designing the Core User Flow</h2>
+      <p class="body">We started with M Moser's guidelines and mockup, but <strong>the screens had no continuity</strong>. There was no logical navigation from one section to another, and no saved state to return to later. As the lead UX designer, I reworked the information architecture around one core flow, with persistent wayfinding and saved drafts, while my partners built the backend and early search.</p>
+      <p class="body">In that flow, <strong>you describe a slide, preview it, collect it into a draft deck and download it.</strong> A slide page and its deck page add context, and filters narrow the results. Anything that didn't serve this path was descoped from phase 1, including comments and slide upvotes. Deep AI research across many slides also moved to the next phase.</p>
+      <h3 class="sub">The core flow</h3>
       <div class="sv-wide">
-        <div class="sv-dia">
+        <div class="sv-dia is-flat">
           <div class="path">
             <div class="path-step">
               <div class="thumb"><div class="mini-search"><span>pricing decks</span><b></b></div></div>
@@ -4182,217 +4295,107 @@
             </div>
           </div>
         </div>
-        <p class="sv-note"><b style="color:var(--teal)">The path.</b> Steps 02 to 04 are crops of the real screens.</p>
       </div>
-
-      <h3 class="sub">Cut or deferred on purpose</h3>
-      <ul class="body" style="padding-left:1.2rem;display:grid;gap:.4rem">
-        <li>Comments on slides, because the client said they weren't needed.</li>
-        <li>Voting totals and approval statuses. We removed everything simulated.</li>
-        <li>Deep AI research across many slides, which is next phase.</li>
-      </ul>
     </section>
 
-    <!-- ============ 04 TEAM ============ -->
-    <section id="team">
-      <p class="eyebrow">04 / How We Worked</p>
-      <h2 class="section-head">Three people, one product</h2>
-
-      <div class="sv-wide">
-        <div class="sv-dia">
-          <h5>Who did what, by week <span class="ph-tag">Sample data</span></h5>
-          <div class="swim-wrap">
-            <div class="swim" role="img" aria-label="Swimlane of work by person across eleven weeks">
-              <span></span>
-              <span class="wk">1</span><span class="wk">2</span><span class="wk">3</span><span class="wk">4</span><span class="wk">5</span><span class="wk">6</span><span class="wk">7</span><span class="wk">8</span><span class="wk">9</span><span class="wk">10</span><span class="wk">11</span>
-
-              <span class="who">Me</span>
-              <span class="bar me" style="grid-column: 2 / 5">Interviews, research</span>
-              <span class="bar me" style="grid-column: 5 / 9">Search rules, UX</span>
-              <span class="bar me" style="grid-column: 9 / 13">Responsive, handoff</span>
-              <span class="rowline"></span>
-
-              <span class="who">Schiffon</span>
-              <span class="bar ln" style="grid-column: 3 / 6">Early prototype</span>
-              <span class="bar ln" style="grid-column: 6 / 10">Storyboard, search engine</span>
-              <span class="rowline"></span>
-
-              <span class="who">Vince</span>
-              <span class="bar ln" style="grid-column: 4 / 8">Backend, database</span>
-              <span class="bar ln" style="grid-column: 8 / 12">Meaning search, tags</span>
-            </div>
-          </div>
-        </div>
-        <p class="sv-note"><b style="color:var(--teal)">Roles over time.</b> The week spans are placeholders until I fill in the real ones.</p>
-      </div>
-
-      <div class="table-scroll">
-        <table class="next-table" style="width:100%">
-          <tbody>
-            <tr><th scope="row">Me</th><td>UI and UX, product logic, search and ranking rules, the AI workflow outside Storyboard, responsive design.</td></tr>
-            <tr><th scope="row">Schiffon</th><td>Storyboard, the early prototype, search engine work.</td></tr>
-            <tr><th scope="row">Vince</th><td>Backend, database, meaning-based search, tag suggestions.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="body">We kept a shared decision log with what we chose, what else we considered, and why. Client check-ins turned into test searches we could re-run. I led the mid-point check-in.</p>
-      <p class="body"><span class="ph">One honest moment of disagreement and how we settled it goes here.</span> <span class="ph-tag">Needs your story</span></p>
+    <section id="screens">
+      <h2 class="section-head">Designing for different screens</h2>
+      <p class="body">Desktop has room to search and build side by side. On tablets and phones the draft deck folds away and controls move within thumb reach.</p>
+      <p class="body">A sideways phone was the hard one. The desktop layout left about half the height for content, so it got a side rail and a split preview.</p>
+      <div class="sv-wide"><figure class="sv-still"><img src="SlideVault/img/7-results-in-five-layouts.webp" width="1800" height="1516" loading="lazy" alt="The same results in five layouts, from desktop to a sideways phone"></figure></div>
     </section>
 
-    <!-- ============ 05 PRODUCT ============ -->
-    <section id="product">
-      <p class="eyebrow">05 / The Product</p>
-      <h2 class="section-head">Designed for every screen and both ways of holding it</h2>
-
-      <div class="sv-wide" id="walkthrough" style="margin-top:1.6rem">
-        <div class="sv-video">
-          <video controls preload="none" playsinline poster="SlideVault/img/walkthrough-poster.jpg" aria-label="SlideVault 5 minute walkthrough, silent with captions on screen">
-            <source src="SlideVault/walkthrough.mp4" type="video/mp4">
-          </video>
-        </div>
-        <p class="sv-note"><b style="color:var(--teal)">Walkthrough, 5:29.</b> Silent. Captions are on the picture.</p>
-      </div>
-
-      <ul class="body" style="padding-left:1.2rem;display:grid;gap:.4rem">
-        <li><b>Home</b> has one search bar, filters, and rows to browse when you don't know what to type.</li>
-        <li><b>Results</b> are cards that say why each slide fits.</li>
-        <li><b>Preview and slide page</b> let you page through results, tag, save and add.</li>
-        <li><b>Draft deck</b> is where you reorder and download.</li>
-      </ul>
-
-      <div class="sv-wide">
-        <figure class="sv-still"><img src="SlideVault/img/1-home-on-three-devices.webp" width="1800" height="1125" loading="lazy" alt="The Home screen on a laptop, a tablet and a phone"></figure>
-      </div>
-
-      <div class="table-scroll">
-        <table class="next-table" style="width:100%">
-          <tbody>
-            <tr><th scope="row">Desktop</th><td>Top tabs, and the draft deck as a side column. There's room to search and build at once.</td></tr>
-            <tr><th scope="row">Tablet sideways</th><td>Close to desktop, with the draft deck collapsible. It's wide enough, but it's touch.</td></tr>
-            <tr><th scope="row">Tablet upright</th><td>A bottom bar, with the draft deck as a sheet. Thumbs reach the bottom.</td></tr>
-            <tr><th scope="row">Phone upright</th><td>A bottom bar, swipeable filters and a filter sheet, for one-handed use.</td></tr>
-            <tr><th scope="row">Phone sideways</th><td>A side rail, three columns and a split preview. A desktop layout left about half the height for content.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="sv-wide sv-grid c2" style="align-items:start">
-        <figure class="sv-still"><img src="SlideVault/img/7-results-in-five-layouts.webp" width="1800" height="1516" loading="lazy" alt="The same results in five layouts, from desktop to a sideways phone"></figure>
-        <figure>
-          <div class="sv-loop"><video src="SlideVault/loops/9-every-screen-and-orientation.mp4" muted loop playsinline preload="metadata" aria-label="Every screen size and orientation"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <figcaption><b>Five layouts.</b> The same results, resized and turned.</figcaption>
-        </figure>
-      </div>
-
-      <h3 class="sub">The main screens</h3>
-      <div class="sv-grid c2">
-        <div class="sv-tile"><div class="sv-still"><img src="SlideVault/img/2-search-results.webp" loading="lazy" alt="Search results"></div><h5>Results</h5><p>Cards that say why each slide fits.</p></div>
-        <div class="sv-tile"><div class="sv-still"><img src="SlideVault/img/4a-preview.webp" loading="lazy" alt="Slide preview"></div><h5>Preview</h5><p>Page through results without losing your place.</p></div>
-        <div class="sv-tile"><div class="sv-still"><img src="SlideVault/img/4b-slide-page.webp" loading="lazy" alt="Slide page"></div><h5>Slide page</h5><p>Tags, saves, and the decks a slide already lives in.</p></div>
-        <div class="sv-tile"><div class="sv-still"><img src="SlideVault/img/5-deck-page-with-draft-deck.webp" loading="lazy" alt="Deck page with a draft deck"></div><h5>Draft deck</h5><p>Reorder, rename and download as PowerPoint.</p></div>
-        <div class="sv-tile"><div class="sv-still"><img src="SlideVault/img/6-upload.webp" loading="lazy" alt="Upload"></div><h5>Upload</h5><p>Add a deck and get tags suggested.</p></div>
-      </div>
-
-      <h3 class="sub">Small details</h3>
-      <div class="sv-grid c3">
-        <figure class="sv-tile">
-          <div class="sv-loop"><video src="SlideVault/loops/4-add-remove-undo.mp4" muted loop playsinline preload="metadata" aria-label="Add, remove and undo a slide"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <h5>Add, remove, undo</h5>
-        </figure>
-        <figure class="sv-tile">
-          <div class="sv-loop"><video src="SlideVault/loops/5-add-a-range-and-reorder.mp4" muted loop playsinline preload="metadata" aria-label="Add a range of slides and reorder"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <h5>Add a range, reorder</h5>
-        </figure>
-        <figure class="sv-tile">
-          <div class="sv-loop"><video src="SlideVault/loops/6-save-name-taken-then-update.mp4" muted loop playsinline preload="metadata" aria-label="Save a deck when the name is taken, then update it"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <h5>Name taken, then update</h5>
-        </figure>
-      </div>
-
-      <p class="sv-note" style="margin-top:1.6rem"><b style="color:var(--teal)">About these recordings.</b> They use invented sample decks, not M Moser's library. They come from a practice copy of the app with no database. The AI results, tag suggestions, saved decks, votes and personal rows are staged in the browser, and the "Why it fits" reading comes from rules, not a live AI call.</p>
-    </section>
-
-    <!-- ============ 06 DECISIONS ============ -->
     <section id="decisions">
-      <p class="eyebrow">06 / Key Design Decisions</p>
-      <h2 class="section-head">Four calls shaped the product</h2>
-
+      <h2 class="section-head">Key Design Decisions</h2>
+      <p class="body">We kept a shared decision log of what we chose, what else we considered and why.</p>
       <div class="decision">
-        <h4>Search first, not generate first.</h4>
-        <p class="line"><b>Why</b>The real pain was finding, not making.</p>
-        <p class="line"><b>Cost</b>We set aside our early generator work.</p>
-        <div class="dec-media"><div class="sv-still"><img src="SlideVault/img/2-search-results.webp" loading="lazy" alt="Search results"></div></div>
+        <h4>The app asks before using AI.</h4>
+        <p class="line"><b>Why</b>Search words reach the AI only when the person agrees, and we spend tokens only where they help.</p>
+        <p class="line"><b>Cost</b>An extra click.</p>
+        <figure class="dec-media">
+<div class="sv-loop"><video src="SlideVault/loops/1-ask-before-using-AI.mp4" poster="SlideVault/img/3-use-AI-pop-up.webp" muted loop playsinline preload="metadata" aria-label="The app asks before using AI"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+        <figcaption class="sv-cap">A longer request gets a prompt first, so the AI runs only after a yes.</figcaption>
+        </figure>
       </div>
-
       <div class="decision">
-        <h4>AI is a choice, and it's off by default.</h4>
-        <p class="line"><b>Why</b>Search words only go to the AI when the person agrees, and tokens are spent only where they help. If a short search has AI on, or a long one has it off, we ask first.</p>
-        <p class="line"><b>Cost</b>One extra click.</p>
-        <div class="dec-media">
-          <div class="sv-loop"><video src="SlideVault/loops/1-ask-before-using-AI.mp4" poster="SlideVault/img/3-use-AI-pop-up.webp" muted loop playsinline preload="metadata" aria-label="The app asks before using AI"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-        </div>
-      </div>
-
-      <div class="decision">
-        <h4>Keep the person's words, and let them undo our reading.</h4>
-        <p class="line"><b>Why</b>The app turns words into filter chips. Crossing one out removes that reading and leaves what they typed.</p>
+        <h4>Your words stay when you remove a filter.</h4>
+        <p class="line"><b>Why</b>The app guesses filters from what you type. If a guess is wrong, you cross it out without retyping.</p>
         <p class="line"><b>Cost</b>More states to design and test.</p>
-        <div class="dec-media">
-          <div class="sv-loop"><video src="SlideVault/loops/2-remove-a-filter-keep-your-words.mp4" muted loop playsinline preload="metadata" aria-label="Removing a filter chip keeps the typed words"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-        </div>
+        <figure class="dec-media">
+<div class="sv-loop"><video src="SlideVault/loops/2-remove-a-filter-keep-your-words.mp4" muted loop playsinline preload="metadata" aria-label="Removing a filter chip keeps the typed words"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+        <figcaption class="sv-cap">Removing the year keeps the typed words and widens 5 results to 31.</figcaption>
+        </figure>
+      </div>
+      <div class="decision">
+        <h4>You can reorder before you download.</h4>
+        <p class="line"><b>Why</b>A proposal is an argument, so order matters.</p>
+        <p class="line"><b>Cost</b>A draft deck panel that needs its own layout on each screen.</p>
+        <figure class="dec-media">
+<div class="sv-loop"><video src="SlideVault/loops/5-add-a-range-and-reorder.mp4" muted loop playsinline preload="metadata" aria-label="Add a range of slides and reorder"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+        <figcaption class="sv-cap">Add slides 4 to 7 in one step, then drag them into order.</figcaption>
+        </figure>
       </div>
 
-      <div class="decision">
-        <h4>Same task, a different layout per screen and orientation.</h4>
-        <p class="line"><b>Why</b>Shrinking the desktop layout hid content, especially on a sideways phone.</p>
-        <p class="line"><b>Cost</b>Many more layouts to check. The five layouts are in <a href="#product" style="color:var(--teal)">The Product</a>.</p>
+      <h3 class="sub">Smaller design decisions</h3>
+      <div class="sv-wide sv-grid c2">
+<figure class="sv-tile">
+<div class="sv-loop"><video src="SlideVault/loops/4-add-remove-undo.mp4" muted loop playsinline preload="metadata" aria-label="Add, remove and undo a slide"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+<figcaption class="sv-cap">Removing a slide offers Undo, so no confirm box slows you down.</figcaption>
+</figure>
+<figure class="sv-tile">
+<div class="sv-loop"><video src="SlideVault/loops/6-save-name-taken-then-update.mp4" muted loop playsinline preload="metadata" aria-label="Save a deck when the name is taken, then update it"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+<figcaption class="sv-cap">Saving again asks to update the deck or save a copy, so nothing is overwritten by accident.</figcaption>
+</figure>
+<figure class="sv-tile">
+<div class="sv-loop"><video src="SlideVault/loops/7-also-in-other-decks.mp4" muted loop playsinline preload="metadata" aria-label="Seeing which other decks a slide is in"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+<figcaption class="sv-cap">A reused slide lists the other decks it appears in, so you can check where it came from.</figcaption>
+</figure>
+<figure class="sv-tile">
+<div class="sv-loop"><video src="SlideVault/loops/8-tag-suggestion-and-removal.mp4" muted loop playsinline preload="metadata" aria-label="A tag suggestion and removing a tag"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+<figcaption class="sv-cap">A suggested tag waits for a click. Removing one asks first, because everyone loses it.</figcaption>
+</figure>
       </div>
     </section>
 
-    <!-- ============ 07 SEARCH & AI ============ -->
     <section id="search">
-      <p class="eyebrow">07 / Search &amp; AI Logic</p>
-      <h2 class="section-head">When to use AI, and when not to</h2>
-
-      <div class="sv-wide">
-        <div class="sv-dia">
-          <h5>Three layers</h5>
-          <div class="layers">
-            <div class="layer sv-card">
-              <span class="num">1</span>
-              <div><b>Word and filter rules</b><span class="d">Fast and predictable. No AI cost.</span></div>
-              <span class="sv-chip chip-col">Always on</span>
-            </div>
-            <div class="layer sv-card">
-              <span class="num">2</span>
-              <div><b>Meaning search</b><span class="d">Finds related slides even when the words differ.</span></div>
-              <span class="sv-chip chip-col">Always on</span>
-            </div>
-            <div class="layer sv-card opt">
-              <span class="num">3</span>
-              <div><b>AI reading</b><span class="d">Turns a long request into filters and labels. It sees the request and menus of labels, never the whole library.</span></div>
-              <span class="sv-chip brand chip-col">Opt-in</span>
-            </div>
-            <p class="fall">If the AI is off, slow or busy, layers 1 and 2 still return results.</p>
-          </div>
-        </div>
-      </div>
-
+      <h2 class="section-head">How the search uses AI</h2>
+      <p class="body">I designed the workflow so the cheap steps run first and the AI only gets what it needs.</p>
+      <div class="sv-wide"><div class="sv-dia">
+        <h5>One search, start to finish</h5>
+        <ol class="flow">
+          <li><b>Press Enter</b><span>Typing alone sends nothing.</span></li>
+          <li><b>Rules and meaning search</b><span>Run on M Moser's systems. No tokens.</span></li>
+          <li class="opt"><b>Ask about AI</b><span>Off by default. The app asks when the length of the request suggests the other choice.</span></li>
+          <li class="opt"><b>AI reads the request</b><span>It picks filters and labels from a fixed menu.</span></li>
+          <li><b>Check and rank</b><span>Anything off the menu is dropped. "Why it fits" comes from the slide's own words.</span></li>
+        </ol>
+      </div></div>
+      <p class="body">The same request is remembered for an hour, so it costs one model call. At most four AI calls run at once, each person has a rate limit, and every call is logged with its token count and never the words. If the AI is off, slow or busy, search still returns results.</p>
+      <h3 class="sub">What the AI gets to see</h3>
+      <p class="body">Search never sends a slide to the AI.</p>
+      <div class="table-scroll"><table class="next-table">
+<tbody>
+<tr><th scope="row">Search with AI</th><td>The typed request, label names, categories and matching client names. No slide text or pictures.</td></tr>
+<tr><th scope="row">Meaning search</th><td>A small local model with pgvector, so nothing leaves M Moser's systems.</td></tr>
+<tr><th scope="row">Slide pictures</th><td>Read once by a local model. No image is sent out.</td></tr>
+<tr><th scope="row">Upload</th><td>Only if you click “Fill the rest with AI”, it gets the file name, slide titles and opening text.</td></tr>
+</tbody>
+</table></div>
+      
+      <p class="body">We tested it with Claude and a local Qwen3, and the client can swap in another provider.</p>
       <h3 class="sub">Fixing the ranking</h3>
-      <p class="body">We found five problems in how votes changed the order, and fixed each one.</p>
-      <div class="table-scroll">
-        <table class="next-table" style="width:100%">
-          <tbody>
-            <tr><th scope="row">Found</th><th scope="row">Fix</th></tr>
-            <tr><td>A "not useful" on one search could drag a slide down in a different one.</td><td>A vote counts in full only for a mostly-same search, and in part for a partly similar one.</td></tr>
-            <tr><td>One "not useful" outweighed one "useful".</td><td>Equal weight, based on the balance of votes.</td></tr>
-            <tr><td>A slide could be buried by a single click.</td><td>It goes last only after repeated, clear "not useful" votes.</td></tr>
-            <tr><td>Useful clicks changed nothing on the real library.</td><td>Learning now applies to database results too.</td></tr>
-            <tr><td>AI search and regular search looked the same.</td><td>Meaning matches now count in the ranking. Vince built this.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
+      <p class="body">People can mark a result useful or not useful, and that changes the order.</p>
+      <div class="table-scroll"><table class="next-table">
+<tbody>
+<tr><th scope="row">Reach</th><td>A vote on one search moved the slide in unrelated ones. Votes now count for similar searches.</td></tr>
+<tr><th scope="row">Weight</th><td>One “not useful” could bury a slide. It now goes last only after repeated votes.</td></tr>
+<tr><th scope="row">Coverage</th><td>“Useful” did nothing on the real library. Votes now apply there too.</td></tr>
+</tbody>
+</table></div>
+      <figure class="sv-tile sv-solo">
+<div class="sv-loop"><video src="SlideVault/loops/3-useful-or-not-useful.mp4" muted loop playsinline preload="metadata" aria-label="Voting a result useful or not useful"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+      <figcaption class="sv-cap">Each vote says what it will do before you click.</figcaption>
+      </figure>
       <div class="sv-wide">
         <div class="sv-dia">
           <h5>One "not useful" in a different search <span class="ph-tag">Sample data</span></h5>
@@ -4423,90 +4426,32 @@
         </div>
         <p class="sv-note"><b style="color:var(--teal)">Ranking.</b> Slide names and positions are invented to show the idea.</p>
       </div>
-
-      <div class="sv-grid c3">
-        <figure class="sv-tile">
-          <div class="sv-loop"><video src="SlideVault/loops/3-useful-or-not-useful.mp4" muted loop playsinline preload="metadata" aria-label="Voting a result useful or not useful"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <h5>The vote</h5>
-        </figure>
-        <figure class="sv-tile">
-          <div class="sv-loop"><video src="SlideVault/loops/7-also-in-other-decks.mp4" muted loop playsinline preload="metadata" aria-label="Seeing which other decks a slide is in"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <h5>Also in other decks</h5>
-        </figure>
-        <figure class="sv-tile">
-          <div class="sv-loop"><video src="SlideVault/loops/8-tag-suggestion-and-removal.mp4" muted loop playsinline preload="metadata" aria-label="A tag suggestion and removing a tag"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-          <h5>Tag suggestions</h5>
-        </figure>
-      </div>
-
-      <div class="decision" style="margin-top:2rem">
-        <h4>The AI sits behind one connector.</h4>
-        <p class="line"><b>Why</b>I tested with Claude, but the client uses other providers. Swapping one is a change in one place.</p>
-        <p class="line"><b>Cost</b>We can only use features every provider offers.</p>
-      </div>
-      <p class="body">The backend adds a few guards. Tags are suggested at upload, every AI call is logged with its token count, each person has a rate limit, and the library stays in the client's own database.</p>
     </section>
 
-    <!-- ============ 08 TESTING ============ -->
-    <section id="testing">
-      <p class="eyebrow">08 / Testing</p>
-      <h2 class="section-head">Testing with the client's own words</h2>
-      <p class="body lede">
-        We turned requests from client meetings into searches, each with a pass rule.
-      </p>
-
+    <section id="results">
+      <h2 class="section-head">The Result</h2>
+      <p class="body">The app searches 23 decks and about 1,900 slides. It's handed off to the client and not in daily use yet.</p>
+      <h3 class="sub" id="walkthrough">Walkthrough of the final product</h3>
       <div class="sv-wide">
-        <div class="sv-dia">
-          <div class="stats">
-            <div class="sv-card stat">
-              <div class="big">7 of 9<small>passed</small></div>
-              <div class="segs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="no"></i><i class="no"></i></div>
-              <p>Client requests on the real library, without AI. The other 2 needed files that had never been loaded.</p>
-            </div>
-            <div class="sv-card stat">
-              <div class="big">199 of 200<small>answered</small></div>
-              <div class="meter" aria-hidden="true"><i></i></div>
-              <p>Load test with 50 simultaneous users and 4 searches each. Median 6.6 seconds, on one laptop.</p>
-            </div>
-            <div class="sv-card stat">
-              <div class="big">72<small>tests pass</small></div>
-              <p>Accessibility and screen-reader browser tests on the current build.</p>
-            </div>
-            <div class="sv-card stat">
-              <div class="big">3<small>device sizes</small></div>
-              <p>Layouts checked across phone, tablet and desktop.</p>
-            </div>
-          </div>
+        <div class="sv-video">
+          <video controls preload="none" playsinline poster="SlideVault/img/2-search-results.webp" aria-label="SlideVault 5 minute walkthrough, silent with captions on screen">
+            <source src="SlideVault/walkthrough.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
-
-      <h3 class="sub">Limits</h3>
-      <ul class="body" style="padding-left:1.2rem;display:grid;gap:.4rem">
-        <li>We revised the pass rules to describe a good answer, not one exact slide.</li>
-        <li>AI-assisted results have no scored test set yet.</li>
-        <li>There is no real usage data yet.</li>
-      </ul>
-    </section>
-
-    <!-- ============ 09 RESULTS ============ -->
-    <section id="results">
-      <p class="eyebrow">09 / Results</p>
-      <h2 class="section-head">From hours of digging to a search that takes seconds</h2>
-      <p class="body">
-        The app works on a library of 23 decks and about 1,900 slides, and it's handed off to the client. Phase 1 is
-        complete. It's not in daily use yet.
-      </p>
-      <p class="body">Finding a slide went from 30 minutes or more to seconds. That is still an estimate, because we haven't timed real users.</p>
-
+      <p class="body">In testing, 7 of 9 client requests passed without AI. The other 2 needed files that were never loaded. We rewrote the pass rules to describe a good answer, since more than one slide can fit.</p>
+      <details class="sv-more">
+        <summary>More detail on testing and ranking</summary>
+        <ul class="body">
+          <li>In a load test with 50 users and 4 searches each, 199 of 200 were answered, with a median of 6.6 seconds on one laptop.</li>
+          <li>72 accessibility and screen reader browser tests pass on the current build.</li>
+          <li>One "not useful" used to outweigh one "useful". They now weigh the same.</li>
+          <li>Meaning matches now count in the ranking. Vince built this.</li>
+          <li>AI assisted results have no scored test set yet, and there is no real usage data.</li>
+        </ul>
+      </details>
       <h3 class="sub">What I learned</h3>
-      <blockquote class="pullquote learned">
-        Designing search is designing what happens when it's wrong.
-      </blockquote>
-      <p class="body">
-        The first problem we were asked to solve wasn't the one people had. And the ranking only got fair once we
-        tested it with votes that disagreed.
-      </p>
-
+      <p class="body">The problem we were asked to solve wasn't the one people had.</p>
       <h3 class="sub">What's next</h3>
       <div class="next-card">
         <table class="next-table">
@@ -4516,12 +4461,8 @@
           </tbody>
         </table>
       </div>
-
-      <div class="sv-wide" style="max-width:560px;margin-top:2.4rem">
-        <figure class="sv-still"><img src="SlideVault/img/hero.webp" loading="lazy" alt="The SlideVault cover"></figure>
-      </div>
+      <p class="sv-note"><b>About the screens and recordings.</b> They use invented sample decks on a practice copy of the app with no database. AI results, tag suggestions, saved decks, votes and personal rows are staged in the browser.</p>
     </section>
-
   </main>
 
   <aside class="more-work" aria-labelledby="mwTitle">
@@ -4738,21 +4679,44 @@
   </script>
 
 
-  <script>
-    (function () {
-      var o = document.getElementById('ucOverlay'), b = document.getElementById('ucClose');
-      function close() { o.classList.remove('is-open'); document.body.style.overflow = ''; document.removeEventListener('keydown', onKey); }
-      function onKey(e) { if (e.key === 'Escape' || e.key === 'Tab') { if (e.key === 'Tab') { e.preventDefault(); b.focus(); } else close(); } }
-      o.classList.add('is-open'); document.body.style.overflow = 'hidden'; b.focus();
-      b.addEventListener('click', close);
-      o.addEventListener('click', function (e) { if (e.target === o) close(); });
-      document.addEventListener('keydown', onKey);
-    })();
-  </script>
 
   <div id="footer-placeholder"></div>
   <script src="../js/include-footer.js?v=10"></script>
 
+  <div class="sv-zoom" id="svZoom" role="dialog" aria-modal="true" aria-label="Larger screenshot" hidden data-clickable>
+    <button type="button">Close</button>
+    <img alt="">
+  </div>
+  <script>
+    (function () {
+      var zoom = document.getElementById('svZoom'), big = zoom.querySelector('img'), close = zoom.querySelector('button'), last;
+      function open(img) {
+        last = img; big.src = img.src; big.alt = img.alt;
+        zoom.hidden = false; zoom.scrollTop = 0;
+        document.documentElement.style.overflow = 'hidden';
+        close.focus({ preventScroll: true });
+      }
+      function shut() {
+        zoom.hidden = true; document.documentElement.style.overflow = '';
+        if (last) last.focus({ preventScroll: true });
+      }
+      document.querySelectorAll('.sv-ver img').forEach(function (img) {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('data-clickable', '');
+        img.addEventListener('click', function () { open(img); });
+        img.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); }
+        });
+      });
+      zoom.addEventListener('click', shut);
+      document.addEventListener('keydown', function (e) {
+        if (zoom.hidden) return;
+        if (e.key === 'Escape') shut();
+        if (e.key === 'Tab') { e.preventDefault(); close.focus(); }
+      });
+    })();
+  </script>
 </body>
 
 </html>
