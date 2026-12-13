@@ -39,19 +39,6 @@
       cursor: none;
     }
 
-    /* Body copy keeps the native I-beam so text stays visibly selectable. Placed
-       before the link rule below so copy inside a link/card still gets the custom
-       pointer. */
-    p,
-    li,
-    blockquote,
-    h1,
-    h2,
-    h3,
-    h4 {
-      cursor: text;
-    }
-
     /* Links, buttons and triggers get a native pointer cursor from the UA
        stylesheet — force it off so only the custom doodle arrow shows. */
     a,
@@ -166,11 +153,6 @@
 
     .cursor-arrow.visible {
       opacity: 1;
-    }
-
-    /* Over selectable text the native I-beam takes over, so hide the doodle arrow */
-    .cursor-arrow.visible.on-text {
-      opacity: 0;
     }
 
     /* Hover (.hot) cursor: no sparkle — the arrow just grows and turns purple.
@@ -2538,17 +2520,6 @@
       document.addEventListener('mouseover', e => {
         const hot = e.target.closest('a, button, .word-trigger, [data-clickable]');
         cursorArrow.classList.toggle('hot', !!hot);
-        const onText = !hot && !!e.target.closest('p, li, blockquote, h1, h2, h3, h4');
-        cursorArrow.classList.toggle('on-text', onText);
-      });
-
-      // Keep the native cursor for the whole drag so a selection never loses its pointer
-      document.addEventListener('mousedown', () => {
-        if (!cursorArrow.classList.contains('on-text')) return;
-        document.documentElement.style.cursor = 'text';
-      });
-      document.addEventListener('mouseup', () => {
-        document.documentElement.style.cursor = '';
       });
     }
 

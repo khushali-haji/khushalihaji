@@ -10,6 +10,100 @@
 (function () {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
+  // Behave like the system pointer: the arrow and glow disappear the moment the
+  // mouse leaves the page (tab bar, address bar, another window) or moves into an
+  // embedded frame, which shows its own cursor. They return when it comes back.
+  // Handled here because every page loads this file.
+  var docEl = document.documentElement;
+  var away = document.createElement('style');
+  away.textContent = 'html.kh-away .cursor-arrow, html.kh-away .cursor-glow, ' +
+    'html.kh-away .kh-ghost { opacity: 0 !important; transition: none !important; }';
+  docEl.appendChild(away);
+  function back() { docEl.classList.remove('kh-away'); }
+  document.addEventListener('mouseout', function (e) {
+    var to = e.relatedTarget;
+    if (!to || to.tagName === 'IFRAME') docEl.classList.add('kh-away');
+  }, { passive: true });
+  document.addEventListener('mouseover', function (e) {
+    if (e.target.tagName !== 'IFRAME') back();
+  }, { passive: true });
+  document.addEventListener('mousemove', back, { passive: true });
+
+  // One cursor at a time, switching shape the way the system one does.
+  //  kh-live: the arrow is showing, so no element may also show the system one.
+  //  kh-text: over selectable text or a text field, show the system I-beam instead.
+  //  kh-menu: the right-click menu is open, so step aside for the system pointer.
+  var modes = document.createElement('style');
+  modes.textContent =
+    'html.kh-live, html.kh-live * { cursor: none !important; }' +
+    'html.kh-text.kh-text, html.kh-text.kh-text * { cursor: text !important; }' +
+    'html.kh-text .cursor-arrow, html.kh-menu .cursor-arrow, html.kh-menu .cursor-glow ' +
+    '{ opacity: 0 !important; transition: none !important; }';
+  docEl.appendChild(modes);
+
+  var TEXT_FIELD = 'textarea, [contenteditable="true"], input:not([type]), input[type="text"], ' +
+    'input[type="search"], input[type="email"], input[type="number"], input[type="url"], ' +
+    'input[type="tel"], input[type="password"]';
+  var NOT_TEXT = 'a, button, nav, label, summary, select, svg, canvas, video, ' +
+    '[role="button"], [role="tab"], [data-clickable], .word-trigger';
+
+  var mx = null, my = null, held = false, pending = false;
+
+  function overText(x, y, arrow) {
+    var el = document.elementFromPoint(x, y);
+    if (!el) return false;
+    if (el.matches(TEXT_FIELD)) return true;
+    if (arrow.classList.contains('hot') || el.closest(NOT_TEXT)) return false;
+    var css = getComputedStyle(el);
+    if ((css.userSelect || css.webkitUserSelect) === 'none') return false;
+    var range = document.createRange();
+    for (var n = el.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      range.selectNodeContents(n);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) {
+        var r = rects[i];
+        // include the leading between lines so the shape does not flicker
+        var pad = Math.max(0, ((parseFloat(css.lineHeight) || r.height) - r.height) / 2);
+        if (x >= r.left && x <= r.right && y >= r.top - pad && y <= r.bottom + pad) return true;
+      }
+    }
+    return false;
+  }
+
+  function sync() {
+    pending = false;
+    var arrow = document.querySelector('.cursor-arrow');
+    if (!arrow || mx === null) return;
+    var live = arrow.classList.contains('visible') && getComputedStyle(arrow).display !== 'none' &&
+      !docEl.classList.contains('force-touch') && !docEl.classList.contains('kh-menu');
+    docEl.classList.toggle('kh-live', live);
+    // While the button is down (selecting text) the shape stays as it was.
+    if (!held) docEl.classList.toggle('kh-text', live && overText(mx, my, arrow));
+  }
+  // Runs a frame later, after each page's own cursor code has updated.
+  function queue() { if (!pending) { pending = true; requestAnimationFrame(sync); } }
+
+  document.addEventListener('mousemove', function (e) {
+    mx = e.clientX; my = e.clientY;
+    docEl.classList.remove('kh-menu');
+    if (!e.buttons) held = false;
+    queue();
+  }, { passive: true });
+  document.addEventListener('mousedown', function (e) {
+    docEl.classList.remove('kh-menu');
+    if (e.button === 0) held = true;
+    queue();
+  }, true);
+  document.addEventListener('mouseup', function () { held = false; queue(); }, true);
+  document.addEventListener('scroll', queue, { capture: true, passive: true });
+  window.addEventListener('contextmenu', function (e) {
+    if (e.defaultPrevented) return;
+    held = false;
+    docEl.classList.add('kh-menu');
+    docEl.classList.remove('kh-live', 'kh-text');
+  });
+
   var KEY = 'khCursorPos';
   var store;
   try { store = window.sessionStorage; } catch (e) { return; }
@@ -55,6 +149,7 @@
 
   var ghost = document.createElement('div');
   ghost.setAttribute('aria-hidden', 'true');
+  ghost.className = 'kh-ghost';
   ghost.style.cssText = 'position:fixed;left:0;top:0;width:22px;height:22px;' +
     'pointer-events:none;z-index:9999;mix-blend-mode:difference;' +
     'background:url("data:image/svg+xml,' + encodeURIComponent(

@@ -2116,9 +2116,6 @@
 
         document.addEventListener('mouseleave', cursorOff);
         document.addEventListener('mouseenter', cursorOn);
-        // Focus moving into the iframe (i.e. the film starts playing) blurs us.
-        window.addEventListener('blur', cursorOff);
-        window.addEventListener('focus', cursorOn);
       })();
 
       /* ---------- Reveal on scroll ----------
