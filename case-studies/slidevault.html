@@ -4089,16 +4089,19 @@
     @media (max-width: 800px) { .sv .sv-grid.c2.sv-turns { width: 100%; } }
     .sv-arch { margin: 2rem 0; padding: 1.5rem; background: #fffdf9; border: 1px solid rgba(40,36,33,.16); border-radius: 4px; }
     .sv-arch h5 { margin: 0 0 1.2rem; font: italic 700 20px/1.3 var(--serif); color: var(--ink); }
-    .arch-grid { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr); grid-template-rows: auto 40px auto; align-items: stretch; }
+    .arch-grid { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr); grid-template-rows: auto 34px auto 34px auto 34px auto; align-items: stretch; }
     .arch-node { display: flex; flex-direction: column; gap: .35rem; padding: .8rem .85rem .9rem; background: var(--card-paper); border: 1.5px solid var(--ink); border-radius: 3px; }
     .arch-node.opt { border-style: dashed; border-color: var(--teal); }
-    .arch-node small { font: 700 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+    .arch-node small { font: 700 11px/1 var(--mono); color: var(--teal); }
     .arch-node b { font: italic 700 16.5px/1.25 var(--serif); color: var(--ink); }
     .arch-node span { font: 400 12.5px/1.5 var(--sans); color: rgba(40,36,33,.8); text-wrap: pretty; }
-    .arch-grid .n1 { grid-area: 1 / 1; } .arch-grid .n2 { grid-area: 1 / 3; } .arch-grid .n3 { grid-area: 1 / 5; }
-    .arch-grid .n4 { grid-area: 3 / 5; } .arch-grid .n5 { grid-area: 3 / 3; }
-    .arch-grid .l1 { grid-area: 1 / 2; } .arch-grid .l2 { grid-area: 1 / 4; } .arch-grid .l3 { grid-area: 2 / 5; }
-    .arch-grid .l4 { grid-area: 3 / 4; } .arch-grid .skip { grid-area: 2 / 3; }
+    .arch-grid .enter { grid-area: 1 / 3; } .arch-grid .d1 { grid-area: 2 / 3; } .arch-grid .ask { grid-area: 3 / 3; }
+    .arch-grid .rules { grid-area: 3 / 1; } .arch-grid .to-rules { grid-area: 3 / 2; } .arch-grid .to-ai { grid-area: 3 / 4; } .arch-grid .ai { grid-area: 3 / 5; }
+    .arch-grid .d-rules { grid-area: 4 / 1; } .arch-grid .d-ai { grid-area: 4 / 5; }
+    .arch-grid .db { grid-area: 5 / 1 / 6 / -1; } .arch-grid .d2 { grid-area: 6 / 3; } .arch-grid .rank { grid-area: 7 / 1 / 8 / -1; }
+    .arch-grid .db, .arch-grid .rank { align-items: center; text-align: center; }
+    .arch-grid .db { border-width: 2px; border-color: var(--teal); }
+    .arch-or { display: none; }
     .arch-line { position: relative; font-style: normal; }
     .arch-line::before { content: ''; position: absolute; }
     .arch-line::after { content: ''; position: absolute; border: 5px solid transparent; }
@@ -4115,7 +4118,9 @@
     @media (max-width: 700px) {
       .arch-grid { display: flex; flex-direction: column; }
       .arch-line, .arch-line.down { height: 30px; flex: none; }
-      .arch-line.skip { display: none; }
+      .arch-grid .to-rules, .arch-grid .d-rules { display: none; }
+      .arch-grid .ask { order: 0; }
+      .arch-or { display: block; text-align: center; font: 400 19px/1 'Caveat', cursive; color: var(--coral); padding: .6rem 0; }
       .arch-line.right::before, .arch-line.left::before { left: calc(50% - .75px); right: auto; top: 3px; bottom: 3px; width: 1.5px; height: auto; background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 10px); animation: archY .9s linear infinite; }
       .arch-line.right::after, .arch-line.left::after { left: calc(50% - 5px); right: auto; top: auto; bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; }
     }
@@ -4427,35 +4432,35 @@
 
     <section id="search">
       <h2 class="section-head">How the search uses AI</h2>
-      <p class="body">I designed the workflow so the cheap steps run first and the AI only gets what it needs.</p>
+      <p class="body">The workflow was designed to run the cheap steps first, so the AI only gets what it needs. The same request is remembered for an hour, so it costs one model call. At most four AI calls run at once, and each person has a rate limit. Every call is logged with its token count, but never the searched words. If the AI is off, slow or busy, search still returns results from a normal search.</p>
       <div class="sv-arch">
         <h5>The AI workflow</h5>
         <div class="arch-grid">
-          <div class="arch-node n1"><small>1</small><b>Press Enter</b><span>Typing alone sends nothing.</span></div>
-          <i class="arch-line right l1" aria-hidden="true"></i>
-          <div class="arch-node n2"><small>2</small><b>Rules and meaning search</b><span>Run on M Moser's systems. No tokens.</span></div>
-          <i class="arch-line right l2" aria-hidden="true"></i>
-          <div class="arch-node n3 opt"><small>3 · optional</small><b>Ask about AI</b><span>Off by default. The app asks when the length of the request suggests the other choice.</span></div>
-          <i class="arch-line down l3" aria-hidden="true"></i>
-          <div class="arch-node n4 opt"><small>4 · optional</small><b>AI reads the request</b><span>It picks filters and labels from a fixed menu.</span></div>
-          <i class="arch-line left l4" aria-hidden="true"></i>
-          <div class="arch-node n5"><small>5</small><b>Check and rank</b><span>Anything off the menu is dropped. "Why it fits" comes from the slide's own words.</span></div>
-          <i class="arch-line down skip" aria-hidden="true"><em>No AI</em></i>
+          <div class="arch-node enter"><b>Search your query</b><span>In exact words or a rambling sentence.</span></div>
+          <i class="arch-line down d1" aria-hidden="true"></i>
+          <div class="arch-node ask opt"><b>Ask about AI</b><small>Optional</small><span>When the length of the request suggests switching AI on or off. It is off by default.</span></div>
+          <i class="arch-line right to-ai" aria-hidden="true"></i>
+          <i class="arch-line left to-rules" aria-hidden="true"></i>
+          <div class="arch-node ai opt"><b>AI reads the request</b><small>AI on</small><span>It turns your words into sharper keywords, filters and labels for the database search.</span></div>
+          <em class="arch-or">or</em>
+          <div class="arch-node rules"><b>Rules read the request</b><small>AI off</small><span>Written rules pick out keywords and filters. No tokens.</span></div>
+          <i class="arch-line down d-rules" aria-hidden="true"></i>
+          <i class="arch-line down d-ai" aria-hidden="true"></i>
+          <div class="arch-node db"><b>Backend search in Postgres</b><small>Both paths</small><span>Supabase Postgres matches the words, and pgvector finds slides close in meaning. This chooses which results surface.</span></div>
+          <i class="arch-line down d2" aria-hidden="true"></i>
+          <div class="arch-node rank"><b>Check and rank</b><span>Results surface in order of the current ranking and labels. Each result gets a "Why it fits" note from the slide's words.</span></div>
         </div>
       </div>
-      <p class="body">The same request is remembered for an hour, so it costs one model call. At most four AI calls run at once, each person has a rate limit, and every call is logged with its token count and never the words. If the AI is off, slow or busy, search still returns results.</p>
       <h3 class="sub">What the AI gets to see</h3>
-      <p class="body">Search never sends a slide to the AI.</p>
+      <p class="body">Search never sends a slide or its contents to the AI. We tested it with Claude and a local Qwen3, and the client can swap in another provider.</p>
       <div class="table-scroll"><table class="next-table">
 <tbody>
-<tr><th scope="row">Search with AI</th><td>The typed request, label names, categories and matching client names. No slide text or pictures.</td></tr>
-<tr><th scope="row">Meaning search</th><td>A small local model with pgvector, so nothing leaves M Moser's systems.</td></tr>
-<tr><th scope="row">Slide pictures</th><td>Read once by a local model. No image is sent out.</td></tr>
-<tr><th scope="row">Upload</th><td>Only if you click “Fill the rest with AI”, it gets the file name, slide titles and opening text.</td></tr>
+<tr><th scope="row">Search with AI</th><td>The AI sees the typed request, label names, categories and matching client names. No slide text or pictures.</td></tr>
+<tr><th scope="row">Meaning search (no outside AI)</th><td>A small local model with pgvector, so nothing leaves M Moser's systems.</td></tr>
+<tr><th scope="row">Slide pictures</th><td>Read once by a local model to create data tags. No image is sent out.</td></tr>
+<tr><th scope="row">Upload</th><td>Only if you click “Fill the rest with AI” for an easier upload, the AI provider gets the file name, slide titles and opening text.</td></tr>
 </tbody>
 </table></div>
-      
-      <p class="body">We tested it with Claude and a local Qwen3, and the client can swap in another provider.</p>
     </section>
 
     <section id="results">
