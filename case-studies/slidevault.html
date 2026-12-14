@@ -4146,6 +4146,17 @@
       .sv .sv-loop-btn { padding: 0; width: 34px; height: 34px; justify-content: center; gap: 0; right: 8px; bottom: 8px; }
       .sv .sv-loop-btn .t { display: none; }
     }
+    .skip-link { position: fixed; left: 8px; top: -80px; z-index: 9500; background: #1a1a1a; color: #fff; padding: .7rem 1rem; border-radius: 6px; font: 600 14px/1 var(--sans); }
+    .skip-link:focus { top: 8px; }
+    #problem:focus { outline: none; }
+    /* a tile with keyboard focus is never dimmed */
+    .sv .sv-turns.has-playing .sv-tile:focus-within .sv-loop { opacity: 1; filter: none; }
+    /* text contrast of at least 4.5:1 */
+    .sv .sv-turns.has-playing .sv-tile:not(.is-playing) .sv-cap { color: rgba(40,36,33,.7); }
+    .arch-or { color: #b04a35; }
+    .thumb .file-chip i { background: #d13400; }
+    .work-card .t-num { color: rgba(24,21,18,.66); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 
@@ -4153,12 +4164,13 @@
 
 
 
-  <canvas id="mapGrid"></canvas>
+  <canvas id="mapGrid" aria-hidden="true"></canvas>
   <div class="bg-orb"></div>
   <div class="cursor-glow" id="cursorGlow"></div>
   <div class="progress-line" id="progressBar"></div>
   <div class="cursor-arrow" id="cursorArrow"></div>
 
+  <a class="skip-link" href="#problem">Skip to content</a>
   <nav class="topnav" id="topNav">
     <a class="nav-back" href="../index.html#featured"><span aria-hidden="true">&larr;</span>&nbsp; Back to work</a>
     <div class="nav-links">
@@ -4177,12 +4189,12 @@
     <h1 class="sr-only">SlideVault</h1>
   </header>
 
-  <figure class="sv-cover">
+  <figure class="sv-cover" role="region" aria-label="Cover">
     <img src="SlideVault/img/hero.webp" width="2400" height="1350"
       alt="SlideVault. Search every slide your teams have ever shipped. The search screen on desktop, in dark mode and on a phone, with a draft deck panel.">
   </figure>
 
-  <div class="wrap" style="padding-top:0">
+  <div class="wrap" role="region" aria-label="Overview" style="padding-top:0">
     <p class="hero-oneliner" style="opacity: 0; animation: fadeUp 0.8s 0.5s forwards;">
       <strong>TLDR:</strong> M Moser's teams spent hours hunting through old decks to build proposals. What started as a deck generator became a <strong>search product</strong> through iterative design sprints. It passed <strong>all 9</strong> of the client's test searches. With SlideVault, you describe the slide you need, collect your picks and download an <strong>editable PowerPoint</strong>. <strong>AI is optional</strong>, and search never sends it your slides. I led <strong>UX and product design</strong>, built the working front end and led the search and AI workflow.</p>
 
@@ -4201,7 +4213,7 @@
   </div>
 
   <main class="wrap">
-    <section id="problem">
+    <section id="problem" tabindex="-1">
       <h2 class="section-head">Finding one slide shouldn't take an afternoon</h2>
       <p class="body lede">Imagine it's your first week at M Moser and you've been asked to build a proposal for a bank. Your supervisor is out sick. There are decades of past work to learn from, and you don't know where to start.</p>
       <p class="body">Now imagine that you've been there for ten years. You know the perfect slide exists and you can picture it, "the one that looks like a waterfall". You just don't know which file it's in. So you open deck after deck, for 30 minutes or a few hours, while the proposal waits. Often the quickest way forward is to make the slide again from scratch.</p>
@@ -4391,7 +4403,7 @@
       <h2 class="section-head">Key Product Decisions</h2>
       <p class="body">We kept a shared decision log of what we chose, what else we considered and why.</p>
       <div class="decision">
-        <h4><b class="dec-num">1.</b>The app asks before using AI.</h4>
+        <h4 aria-level="3"><b class="dec-num">1.</b>The app asks before using AI.</h4>
         <div class="dec-steps">
         <p class="line"><b>Iteration 1</b><span>AI ran on every search, even simple ones, and people couldn't turn it off.</span></p>
         <p class="line"><b>Iteration 2</b><span>Searches of five words or more triggered AI, and shorter ones ran as regular search. It worked, but users still couldn't control when to use AI and when not to.</span></p>
@@ -4403,7 +4415,7 @@
         </figure>
       </div>
       <div class="decision">
-        <h4><b class="dec-num">2.</b>Filters and search bar behavior</h4>
+        <h4 aria-level="3"><b class="dec-num">2.</b>Filters and search bar behavior</h4>
         <div class="dec-steps">
         <p class="line"><b>Iteration 1</b><span>The app guessed filters from what you typed. If you changed the text, the filters changed too.</span></p>
         <p class="line"><b>Iteration 2</b><span>Filters were removable, in case the system picked the wrong ones. The search text changed too.</span></p>
@@ -4415,7 +4427,7 @@
         </figure>
       </div>
       <div class="decision">
-        <h4><b class="dec-num">3.</b>Creating a smart search and ranking system</h4>
+        <h4 aria-level="3"><b class="dec-num">3.</b>Creating a smart search and ranking system</h4>
         <div class="dec-steps">
         <p class="line"><b>Iteration 1</b><span>When a result wasn't useful, it came back the next time someone ran the same search. Search had no way to get smarter.</span></p>
         <p class="line"><b>Iteration 2</b><span>Useful and Not useful were added. Useful gave +2 points, Not useful -4. A vote carried over to any search sharing one word, so a single accidental click could drop a slide from first to last.</span></p>
@@ -4456,7 +4468,7 @@
       <h2 class="section-head">How the search uses AI</h2>
       <p class="body">The workflow was designed to run the cheap steps first, so the AI only gets what it needs. The same request is remembered for an hour, so it costs one model call. At most four AI calls run at once, and each person has a rate limit. Every call is logged with its token count, but never the searched words. If the AI is off, slow or busy, search still returns results from a normal search.</p>
       <div class="sv-arch">
-        <h5>The AI workflow</h5>
+        <h5 aria-level="3">The AI workflow</h5>
         <div class="arch-grid">
           <div class="arch-node enter"><b>Search your query</b><span>In exact words or a rambling sentence.</span></div>
           <i class="arch-line down d1" aria-hidden="true"></i>
@@ -4693,11 +4705,12 @@
         var btn = wrap.querySelector('.sv-loop-btn');
         var label = btn.querySelector('.t');
         var userPaused = reduce;
+        var what = v.getAttribute('aria-label');
         function sync() {
           var paused = v.paused;
           wrap.classList.toggle('is-paused', paused);
           label.textContent = paused ? 'Play' : 'Pause';
-          btn.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+          btn.setAttribute('aria-label', (paused ? 'Play animation: ' : 'Pause animation: ') + what);
         }
         function toggle() {
           if (v.paused) { userPaused = false; v.play().catch(function () {}); }
@@ -4737,7 +4750,7 @@
           tile.classList.toggle('is-playing', i === current && !stopped);
           tile.querySelector('.sv-loop').classList.toggle('is-paused', !on && i === current);
           btn.querySelector('.t').textContent = on ? 'Pause' : 'Play';
-          btn.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation');
+          btn.setAttribute('aria-label', (on ? 'Pause animation: ' : 'Play animation: ') + v.getAttribute('aria-label'));
           btn.querySelector('.i-pause').style.display = on ? 'block' : 'none';
           btn.querySelector('.i-play').style.display = on ? 'none' : 'block';
         });
@@ -4829,6 +4842,7 @@
       document.querySelectorAll('.sv-ver img').forEach(function (img) {
         img.tabIndex = 0;
         img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', 'Enlarge ' + img.alt);
         img.setAttribute('data-clickable', '');
         img.addEventListener('click', function () { open(img); });
         img.addEventListener('keydown', function (e) {
