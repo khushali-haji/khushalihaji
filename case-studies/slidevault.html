@@ -4134,6 +4134,18 @@
     .sv #results .next-table li { font: 500 clamp(16.5px, 1.3vw, 18px)/1.55 var(--serif); color: rgba(40,36,33,.88); margin-bottom: .45rem; text-wrap: pretty; }
     .sv #results .next-table li::marker { color: var(--teal); }
     @media (min-width: 761px) { .sv #results .next-table th { width: 15.5rem; padding-right: 3rem; } }
+    .on-touch { display: none; }
+    @media (hover: none) { .on-mouse { display: none; } .on-touch { display: inline; } }
+    /* a phone held sideways: keep each video within one screen */
+    @media (orientation: landscape) and (max-height: 500px) {
+      .sv .decision .dec-media, .sv .decision .dec-media .sv-loop { max-width: min(100%, calc((100vh - 48px) * 1.6)); }
+      .sv .sv-video video { max-height: calc(100vh - 32px); }
+    }
+    /* narrow screens: the play button shows its icon only, so it covers less of the video */
+    @media (max-width: 600px) {
+      .sv .sv-loop-btn { padding: 0; width: 34px; height: 34px; justify-content: center; gap: 0; right: 8px; bottom: 8px; }
+      .sv .sv-loop-btn .t { display: none; }
+    }
   </style>
 </head>
 
@@ -4332,7 +4344,7 @@
         <figure><div class="sv-ver"><img src="SlideVault/img/4-v3-home.webp" width="1440" height="2590" loading="lazy" alt="Version 3 of the Home screen"></div><figcaption class="sv-cap"><b>V3</b>Filters moved to a side panel, to keep focus on slide search</figcaption></figure>
         <figure><div class="sv-ver"><img src="SlideVault/img/5-now-home.webp" width="1440" height="3036" loading="lazy" alt="The current Home screen"></div><figcaption class="sv-cap"><b>V4</b>Filters and features compartmentalized for minimalistic UI</figcaption></figure>
       </div>
-      <p class="sv-footnote">(Click to expand each)</p>
+      <p class="sv-footnote">(<span class="on-mouse">Click</span><span class="on-touch">Tap</span> to expand each)</p>
     </section>
 
     <section id="scope">
