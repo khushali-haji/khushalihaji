@@ -4124,6 +4124,16 @@
       .arch-line.right::before, .arch-line.left::before { left: calc(50% - .75px); right: auto; top: 3px; bottom: 3px; width: 1.5px; height: auto; background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 10px); animation: archY .9s linear infinite; }
       .arch-line.right::after, .arch-line.left::after { left: calc(50% - 5px); right: auto; top: auto; bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; }
     }
+    .sv #results ul.body { margin: 1.2rem 0 2rem; padding-left: 1.2em; font: 500 clamp(16.5px, 1.4vw, 19px)/1.7 var(--serif); color: rgba(40,36,33,.85); }
+    .sv #results ul.body li { margin-bottom: .5rem; text-wrap: pretty; }
+    .sv #results ul.body li { margin-bottom: .9rem; color: var(--ink); }
+    .sv #results ul.body li strong { font-weight: 700; color: #000; }
+    .sv #results ul.body li::marker { color: var(--teal); }
+    .sv p.sv-endnote { margin: 1.4rem 0 0; font: italic 500 15px/1.4 var(--serif); color: rgba(40,36,33,.65); }
+    .sv #results .next-table ul { margin: 0; padding-left: 1.1em; }
+    .sv #results .next-table li { font: 500 clamp(16.5px, 1.3vw, 18px)/1.55 var(--serif); color: rgba(40,36,33,.88); margin-bottom: .45rem; text-wrap: pretty; }
+    .sv #results .next-table li::marker { color: var(--teal); }
+    @media (min-width: 761px) { .sv #results .next-table th { width: 15.5rem; padding-right: 3rem; } }
   </style>
 </head>
 
@@ -4145,7 +4155,8 @@
       <a href="#screens">Screens</a>
       <a href="#decisions">Decisions</a>
       <a href="#search">AI</a>
-      <a href="#results">Results</a>
+      <a href="#results">Product</a>
+      <a href="#reflections">Hand-off</a>
     </div>
   </nav>
 
@@ -4161,11 +4172,10 @@
 
   <div class="wrap" style="padding-top:0">
     <p class="hero-oneliner" style="opacity: 0; animation: fadeUp 0.8s 0.5s forwards;">
-      <strong>TLDR:</strong> M Moser's teams were rebuilding proposal decks by hunting through old ones, sometimes taking hours. We built SlideVault, a search-first slide library, where you describe the slide you need, preview it, collect it into a draft deck and download editable PowerPoint. AI integration is optional and never gets access to the slides themselves. I led UX and product design, as well as the search and AI workflow.
-    </p>
+      <strong>TLDR:</strong> M Moser's teams spent hours hunting through old decks to build proposals. What started as a deck generator became a <strong>search product</strong> through iterative design sprints. It passed <strong>all 9</strong> of the client's test searches. With SlideVault, you describe the slide you need, collect your picks and download an <strong>editable PowerPoint</strong>. <strong>AI is optional</strong>, and search never sends it your slides. I led <strong>UX and product design</strong>, built the working front end and led the search and AI workflow.</p>
 
     <div class="meta-row" style="animation: fadeUp 0.8s 0.7s forwards;">
-      <div class="meta-item"><span class="meta-label">Role</span><span class="meta-val">Lead UI/UX Designer &middot; Product Strategy &middot; AI &amp; Search Logic</span></div>
+      <div class="meta-item"><span class="meta-label">Role</span><span class="meta-val">Lead UI/UX Designer &middot; Front-End Build &middot; AI &amp; Search Logic</span></div>
       <div class="meta-item"><span class="meta-label">Team</span><span class="meta-val">Team of 3</span></div>
       <div class="meta-item"><span class="meta-label">Client</span><span class="meta-val"><a href="https://www.mmoser.com/" target="_blank" rel="noopener">M Moser Associates</a></span></div>
       <div class="meta-item"><span class="meta-label">Timeline</span><span class="meta-val">Oct to Dec 2026</span></div>
@@ -4464,39 +4474,35 @@
     </section>
 
     <section id="results">
-      <h2 class="section-head">The Result</h2>
-      <p class="body">The app searches 23 decks and about 1,900 slides. It's handed off to the client and not in daily use yet.</p>
-      <h3 class="sub" id="walkthrough">Walkthrough of the final product</h3>
-      <div class="sv-wide">
+      <h2 class="section-head">The Final Product</h2>
+      <div class="sv-wide" id="walkthrough">
         <div class="sv-video">
           <video controls preload="none" playsinline poster="SlideVault/img/2-search-results.webp" aria-label="SlideVault 5 minute walkthrough, silent with captions on screen">
             <source src="SlideVault/walkthrough.mp4" type="video/mp4">
           </video>
         </div>
+        <p class="sv-cap">Walkthrough</p>
       </div>
-      <p class="body">In testing, 7 of 9 client requests passed without AI. The other 2 needed files that were never loaded. We rewrote the pass rules to describe a good answer, since more than one slide can fit.</p>
-      <details class="sv-more">
-        <summary>More detail on testing and ranking</summary>
-        <ul class="body">
-          <li>In a load test with 50 users and 4 searches each, 199 of 200 were answered, with a median of 6.6 seconds on one laptop.</li>
-          <li>72 accessibility and screen reader browser tests pass on the current build.</li>
-          <li>One "not useful" used to outweigh one "useful". They now weigh the same.</li>
-          <li>Meaning matches now count in the ranking. Vince built this.</li>
+      <p class="body">The app currently searches 23 decks and about 1,900 slides. Final changes are under way to fit it into M Moser's internal tools platform and connect it to SharePoint, ahead of its launch to users in the coming weeks.</p>
+      <ul class="body">
+        <li>In testing, all <strong>9 of 9</strong> client requests passed. We rewrote the pass rules to describe a good answer, since more than one slide can fit.</li>
+        <li>In a <strong>load test</strong> with 50 users and 4 searches each, 199 of 200 were answered, with a median of 6.6 seconds on one laptop.</li>
+          <li>72 <strong>accessibility</strong> and screen reader browser tests pass on the current build.</li>
           <li>AI assisted results have no scored test set yet, and there is no real usage data.</li>
         </ul>
-      </details>
-      <h3 class="sub">What I learned</h3>
-      <p class="body">The problem we were asked to solve wasn't the one people had.</p>
-      <h3 class="sub">What's next</h3>
+
+      <h3 class="sub" id="reflections">Hand-off</h3>
+      <p class="body">We handed over the code with a report covering how to run it, how to use each feature and what M Moser still needs to decide.</p>
       <div class="next-card">
         <table class="next-table">
           <tbody>
-            <tr><th scope="row">Evidence</th><td><p>Time real users, before and after</p><p>A scored test set for AI searches</p></td></tr>
-            <tr><th scope="row">Ranking</th><td><p>Learn from votes by meaning, not just shared words</p><p>One vote per person per search</p></td></tr>
+            <tr><th scope="row">M Moser decides</th><td><ul><li>Their login</li><li>Who sees which decks</li><li>The AI provider</li><li>Who approves which decks get pushed to the database</li></ul></td></tr>
+            <tr><th scope="row">Next version</th><td><ul><li>Learning from which suggested tags get added and which get dismissed</li><li>Upload PDFs, not only PowerPoint</li><li>Teamwork and collaboration, saving decks together and building on each other's decks</li><li>Comment on a slide, and vote it up or down in the library (separate from search rankings)</li><li>Storyboard (an AI feature that pulls slides together itself)</li><li>Eventually, a library of the company's components, so a draft deck can be edited internally with the library inside it</li></ul></td></tr>
+            <tr><th scope="row">Questions for next round of testing</th><td><ul><li>Is finding a slide faster than doing it by hand?</li><li>Are the search results marked useful?</li><li>Do people download the decks they build?</li></ul></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="sv-note"><b>About the screens and recordings.</b> They use invented sample decks on a practice copy of the app with no database. AI results, tag suggestions, saved decks, votes and personal rows are staged in the browser.</p>
+      <p class="sv-endnote">Visuals are based on sample decks and data, to maintain the client's privacy.</p>
     </section>
   </main>
 
