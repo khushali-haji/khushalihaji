@@ -4064,6 +4064,61 @@
     .sv .path { gap: 1.6rem; }
     .sv .path-step:not(:last-child)::after { top: calc(37% - 11px); right: -1.2rem; width: 13px; height: 22px; clip-path: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2013%2022%27%20fill%3D%27none%27%20stroke%3D%27%231a6b6b%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M2.5%203C5%206%208%208.5%2011%2010.6C8.5%2013%205.5%2016%203%2019%27/%3E%3C/svg%3E") center / contain no-repeat; }
     @media (max-width: 760px) { .sv .path-step:not(:last-child)::after { display: none; } }
+    .sv .decision, .sv .decision:hover { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; transform: none; margin-bottom: 3.6rem; }
+    .sv .sv-loop, .sv .decision .dec-media .sv-still, .sv .decision .dec-media .sv-still img { border-radius: 0; }
+    .sv .decision h4 .dec-num { font: 700 38px/1 'Caveat', cursive; color: var(--teal); margin-right: .5rem; }
+    .sv .decision .dec-media { margin-left: auto; margin-right: auto; }
+    .sv .decision .line { font-size: clamp(16.5px, 1.4vw, 19px); line-height: 1.76; }
+    .sv .decision .dec-media, .sv .decision .dec-media .sv-loop, .sv .decision .dec-media .sv-still { max-width: 100%; }
+    .sv .decision .dec-media { margin-top: 1.6rem; }
+    .sv .decision { margin-bottom: 5rem; }
+    .sv .decision .dec-steps .line { display: grid; grid-template-columns: 5.6em minmax(0,1fr); column-gap: .6rem; align-items: baseline; margin-bottom: .55rem; }
+    .sv .decision .dec-steps .line b { margin: 0; }
+    @media (max-width: 600px) { .sv .decision .dec-steps .line { grid-template-columns: 1fr; margin-bottom: .9rem; } }
+    .sv section { transform: none; transition: opacity .6s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: none; } to { opacity: 1; transform: none; } }
+    .sv .sv-turns .sv-loop { border-radius: 0; transition: opacity .35s ease, filter .35s ease; }
+    .sv .sv-turns.has-playing .sv-tile:not(.is-playing) .sv-loop { opacity: .5; filter: grayscale(.6); }
+    .sv .sv-turns.has-playing .sv-tile:not(.is-playing) .sv-cap { color: rgba(40,36,33,.55); }
+    .sv .sv-turns .sv-cap { font-family: var(--sans); font-weight: 400; font-size: 14.5px; line-height: 1.6; margin-top: .8rem; transition: color .25s; }
+    .sv .sv-turns .is-playing .sv-cap { color: #000; -webkit-text-stroke: .5px #000; }
+    .sv .sv-grid.c2.sv-turns { column-gap: 4rem; row-gap: 3.6rem; }
+    .sv .sv-turns .sv-cap { text-wrap: wrap; }
+    @media (max-width: 760px) { .sv .sv-grid.c2.sv-turns { row-gap: 2.8rem; } }
+    .sv .sv-grid.c2.sv-turns { width: min(880px, calc(100vw - 48px)); column-gap: 3rem; }
+    @media (max-width: 800px) { .sv .sv-grid.c2.sv-turns { width: 100%; } }
+    .sv-arch { margin: 2rem 0; padding: 1.5rem; background: #fffdf9; border: 1px solid rgba(40,36,33,.16); border-radius: 4px; }
+    .sv-arch h5 { margin: 0 0 1.2rem; font: italic 700 20px/1.3 var(--serif); color: var(--ink); }
+    .arch-grid { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr); grid-template-rows: auto 40px auto; align-items: stretch; }
+    .arch-node { display: flex; flex-direction: column; gap: .35rem; padding: .8rem .85rem .9rem; background: var(--card-paper); border: 1.5px solid var(--ink); border-radius: 3px; }
+    .arch-node.opt { border-style: dashed; border-color: var(--teal); }
+    .arch-node small { font: 700 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+    .arch-node b { font: italic 700 16.5px/1.25 var(--serif); color: var(--ink); }
+    .arch-node span { font: 400 12.5px/1.5 var(--sans); color: rgba(40,36,33,.8); text-wrap: pretty; }
+    .arch-grid .n1 { grid-area: 1 / 1; } .arch-grid .n2 { grid-area: 1 / 3; } .arch-grid .n3 { grid-area: 1 / 5; }
+    .arch-grid .n4 { grid-area: 3 / 5; } .arch-grid .n5 { grid-area: 3 / 3; }
+    .arch-grid .l1 { grid-area: 1 / 2; } .arch-grid .l2 { grid-area: 1 / 4; } .arch-grid .l3 { grid-area: 2 / 5; }
+    .arch-grid .l4 { grid-area: 3 / 4; } .arch-grid .skip { grid-area: 2 / 3; }
+    .arch-line { position: relative; font-style: normal; }
+    .arch-line::before { content: ''; position: absolute; }
+    .arch-line::after { content: ''; position: absolute; border: 5px solid transparent; }
+    .arch-line.right::before, .arch-line.left::before { left: 3px; right: 3px; top: calc(50% - .75px); height: 1.5px; background: repeating-linear-gradient(90deg, var(--ink) 0 5px, transparent 5px 10px); animation: archX .9s linear infinite; }
+    .arch-line.left::before { animation-direction: reverse; }
+    .arch-line.down::before { top: 3px; bottom: 3px; left: calc(50% - .75px); width: 1.5px; background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 10px); animation: archY .9s linear infinite; }
+    .arch-line.right::after { right: 0; top: calc(50% - 5px); border-left: 7px solid var(--ink); border-right: 0; }
+    .arch-line.left::after { left: 0; top: calc(50% - 5px); border-right: 7px solid var(--ink); border-left: 0; }
+    .arch-line.down::after { bottom: 0; left: calc(50% - 5px); border-top: 7px solid var(--ink); border-bottom: 0; }
+    .arch-line em { position: absolute; left: calc(50% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; font: 400 17px/1 'Caveat', cursive; color: var(--coral); }
+    @keyframes archX { to { background-position: 20px 0; } }
+    @keyframes archY { to { background-position: 0 20px; } }
+    @media (prefers-reduced-motion: reduce) { .arch-line::before { animation: none !important; } }
+    @media (max-width: 700px) {
+      .arch-grid { display: flex; flex-direction: column; }
+      .arch-line, .arch-line.down { height: 30px; flex: none; }
+      .arch-line.skip { display: none; }
+      .arch-line.right::before, .arch-line.left::before { left: calc(50% - .75px); right: auto; top: 3px; bottom: 3px; width: 1.5px; height: auto; background: repeating-linear-gradient(180deg, var(--ink) 0 5px, transparent 5px 10px); animation: archY .9s linear infinite; }
+      .arch-line.right::after, .arch-line.left::after { left: calc(50% - 5px); right: auto; top: auto; bottom: 0; border: 5px solid transparent; border-top: 7px solid var(--ink); border-bottom: 0; }
+    }
   </style>
 </head>
 
@@ -4299,60 +4354,73 @@
     </section>
 
     <section id="screens">
-      <h2 class="section-head">Designing for different screens</h2>
-      <p class="body">Desktop has room to search and build side by side. On tablets and phones the draft deck folds away and controls move within thumb reach.</p>
-      <p class="body">A sideways phone was the hard one. The desktop layout left about half the height for content, so it got a side rail and a split preview.</p>
+      <h2 class="section-head">Adapting to screens</h2>
+      <p class="body">On desktop there was space for both search and the deck tray, so they sit side by side. On tablets and phones, the draft deck folds away and controls move within thumb reach.</p>
+      <p class="body">A sideways phone, without a desktop's height to show content, got a side rail and a split preview. Many smaller features were tucked away, depending on what each screen could hold and what users needed within one click.</p>
       <div class="sv-wide"><figure class="sv-still"><img src="SlideVault/img/7-results-in-five-layouts.webp" width="1800" height="1516" loading="lazy" alt="The same results in five layouts, from desktop to a sideways phone"></figure></div>
     </section>
 
     <section id="decisions">
-      <h2 class="section-head">Key Design Decisions</h2>
+      <h2 class="section-head">Key Product Decisions</h2>
       <p class="body">We kept a shared decision log of what we chose, what else we considered and why.</p>
       <div class="decision">
-        <h4>The app asks before using AI.</h4>
-        <p class="line"><b>Why</b>Search words reach the AI only when the person agrees, and we spend tokens only where they help.</p>
-        <p class="line"><b>Cost</b>An extra click.</p>
+        <h4><b class="dec-num">1.</b>The app asks before using AI.</h4>
+        <div class="dec-steps">
+        <p class="line"><b>Iteration 1</b><span>AI ran on every search, even simple ones, and people couldn't turn it off.</span></p>
+        <p class="line"><b>Iteration 2</b><span>Searches of five words or more triggered AI, and shorter ones ran as regular search. It worked, but users still couldn't control when to use AI and when not to.</span></p>
+        <p class="line"><b>Final</b><span>A long search with AI turned off prompts them to use it. A short search with AI on asks if they really need it. Users stay in control.</span></p>
+        <p class="line"><b>Cost</b><span>An extra click.</span></p>
+        </div>
         <figure class="dec-media">
 <div class="sv-loop"><video src="SlideVault/loops/1-ask-before-using-AI.mp4" poster="SlideVault/img/3-use-AI-pop-up.webp" muted loop playsinline preload="metadata" aria-label="The app asks before using AI"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-        <figcaption class="sv-cap">A longer request gets a prompt first, so the AI runs only after a yes.</figcaption>
         </figure>
       </div>
       <div class="decision">
-        <h4>Your words stay when you remove a filter.</h4>
-        <p class="line"><b>Why</b>The app guesses filters from what you type. If a guess is wrong, you cross it out without retyping.</p>
-        <p class="line"><b>Cost</b>More states to design and test.</p>
+        <h4><b class="dec-num">2.</b>Filters and search bar behavior</h4>
+        <div class="dec-steps">
+        <p class="line"><b>Iteration 1</b><span>The app guessed filters from what you typed. If you changed the text, the filters changed too.</span></p>
+        <p class="line"><b>Iteration 2</b><span>Filters were removable, in case the system picked the wrong ones. The search text changed too.</span></p>
+        <p class="line"><b>Final</b><span>The search text stays as typed, for a consistent experience, even when filters are removed from or added to the results. The chosen filters override what you wrote in the search bar, without having to retype.</span></p>
+        <p class="line"><b>Cost</b><span>More states to design and test.</span></p>
+        </div>
         <figure class="dec-media">
 <div class="sv-loop"><video src="SlideVault/loops/2-remove-a-filter-keep-your-words.mp4" muted loop playsinline preload="metadata" aria-label="Removing a filter chip keeps the typed words"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-        <figcaption class="sv-cap">Removing the year keeps the typed words and widens 5 results to 31.</figcaption>
         </figure>
       </div>
       <div class="decision">
-        <h4>You can reorder before you download.</h4>
-        <p class="line"><b>Why</b>A proposal is an argument, so order matters.</p>
-        <p class="line"><b>Cost</b>A draft deck panel that needs its own layout on each screen.</p>
+        <h4><b class="dec-num">3.</b>Creating a smart search and ranking system</h4>
+        <div class="dec-steps">
+        <p class="line"><b>Iteration 1</b><span>When a result wasn't useful, it came back the next time someone ran the same search. Search had no way to get smarter.</span></p>
+        <p class="line"><b>Iteration 2</b><span>Useful and Not useful were added. Useful gave +2 points, Not useful -4. A vote carried over to any search sharing one word, so a single accidental click could drop a slide from first to last.</span></p>
+        <p class="line"><b>Final</b><span>Both votes now weigh 2 points equally, and a slide can move 6 points at most. Your browser remembers your votes, so repeat clicks don't count. Votes count most when searches share half their words. A slide goes last only after two or more Not useful votes, and twice as many as Useful ones.</span></p>
+        <p class="line"><b>Cost</b><span>A bad slide takes a little longer to move down. Matching is by words, so "hotels" and "hospitality" don't connect (next phase).</span></p>
+        </div>
         <figure class="dec-media">
-<div class="sv-loop"><video src="SlideVault/loops/5-add-a-range-and-reorder.mp4" muted loop playsinline preload="metadata" aria-label="Add a range of slides and reorder"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-        <figcaption class="sv-cap">Add slides 4 to 7 in one step, then drag them into order.</figcaption>
+<div class="sv-loop"><video src="SlideVault/loops/3-useful-or-not-useful.mp4" muted loop playsinline preload="metadata" aria-label="Voting a result useful or not useful"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
         </figure>
       </div>
 
-      <h3 class="sub">Smaller design decisions</h3>
-      <div class="sv-wide sv-grid c2">
+      <h3 class="sub">Other UX decisions</h3>
+      <div class="sv-wide sv-grid c2 sv-small sv-turns">
+<figure class="sv-tile">
+<div class="sv-loop"><video src="SlideVault/loops/5-add-a-range-and-reorder.mp4" muted loop playsinline preload="metadata" aria-label="Add a range of slides and reorder"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
+<figcaption class="sv-cap">On the deck page, you can add a range of slides instead of clicking each one, then drag them into order before you&nbsp;download.</figcaption>
+</figure>
 <figure class="sv-tile">
 <div class="sv-loop"><video src="SlideVault/loops/4-add-remove-undo.mp4" muted loop playsinline preload="metadata" aria-label="Add, remove and undo a slide"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-<figcaption class="sv-cap">Removing a slide offers Undo, so no confirm box slows you down.</figcaption>
+<figcaption class="sv-cap">Removing a slide offers an Undo toast, so you don't delete it by&nbsp;accident.</figcaption>
 </figure>
 <figure class="sv-tile">
 <div class="sv-loop"><video src="SlideVault/loops/6-save-name-taken-then-update.mp4" muted loop playsinline preload="metadata" aria-label="Save a deck when the name is taken, then update it"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-<figcaption class="sv-cap">Saving again asks to update the deck or save a copy, so nothing is overwritten by accident.</figcaption>
+<figcaption class="sv-cap">Your saved deck is remembered. When you save again, it asks whether to update the deck or save a copy, so nothing is overwritten by&nbsp;accident.</figcaption>
 </figure>
 <figure class="sv-tile">
 <div class="sv-loop"><video src="SlideVault/loops/7-also-in-other-decks.mp4" muted loop playsinline preload="metadata" aria-label="Seeing which other decks a slide is in"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-<figcaption class="sv-cap">A reused slide lists the other decks it appears in, so you can check where it came from.</figcaption>
+<figcaption class="sv-cap">Some slides repeat across decks, so you can see where else one appears and open that&nbsp;deck.</figcaption>
 </figure>
 <figure class="sv-tile">
 <div class="sv-loop"><video src="SlideVault/loops/8-tag-suggestion-and-removal.mp4" muted loop playsinline preload="metadata" aria-label="A tag suggestion and removing a tag"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-<figcaption class="sv-cap">A suggested tag waits for a click. Removing one asks first, because everyone loses it.</figcaption>
+<figcaption class="sv-cap">Suggested tags can be added to a slide, so it's easier to find next time. You can also delete a tag that isn't relevant. This improves search for&nbsp;everyone.</figcaption>
 </figure>
       </div>
     </section>
@@ -4360,16 +4428,21 @@
     <section id="search">
       <h2 class="section-head">How the search uses AI</h2>
       <p class="body">I designed the workflow so the cheap steps run first and the AI only gets what it needs.</p>
-      <div class="sv-wide"><div class="sv-dia">
-        <h5>One search, start to finish</h5>
-        <ol class="flow">
-          <li><b>Press Enter</b><span>Typing alone sends nothing.</span></li>
-          <li><b>Rules and meaning search</b><span>Run on M Moser's systems. No tokens.</span></li>
-          <li class="opt"><b>Ask about AI</b><span>Off by default. The app asks when the length of the request suggests the other choice.</span></li>
-          <li class="opt"><b>AI reads the request</b><span>It picks filters and labels from a fixed menu.</span></li>
-          <li><b>Check and rank</b><span>Anything off the menu is dropped. "Why it fits" comes from the slide's own words.</span></li>
-        </ol>
-      </div></div>
+      <div class="sv-arch">
+        <h5>The AI workflow</h5>
+        <div class="arch-grid">
+          <div class="arch-node n1"><small>1</small><b>Press Enter</b><span>Typing alone sends nothing.</span></div>
+          <i class="arch-line right l1" aria-hidden="true"></i>
+          <div class="arch-node n2"><small>2</small><b>Rules and meaning search</b><span>Run on M Moser's systems. No tokens.</span></div>
+          <i class="arch-line right l2" aria-hidden="true"></i>
+          <div class="arch-node n3 opt"><small>3 · optional</small><b>Ask about AI</b><span>Off by default. The app asks when the length of the request suggests the other choice.</span></div>
+          <i class="arch-line down l3" aria-hidden="true"></i>
+          <div class="arch-node n4 opt"><small>4 · optional</small><b>AI reads the request</b><span>It picks filters and labels from a fixed menu.</span></div>
+          <i class="arch-line left l4" aria-hidden="true"></i>
+          <div class="arch-node n5"><small>5</small><b>Check and rank</b><span>Anything off the menu is dropped. "Why it fits" comes from the slide's own words.</span></div>
+          <i class="arch-line down skip" aria-hidden="true"><em>No AI</em></i>
+        </div>
+      </div>
       <p class="body">The same request is remembered for an hour, so it costs one model call. At most four AI calls run at once, each person has a rate limit, and every call is logged with its token count and never the words. If the AI is off, slow or busy, search still returns results.</p>
       <h3 class="sub">What the AI gets to see</h3>
       <p class="body">Search never sends a slide to the AI.</p>
@@ -4383,49 +4456,6 @@
 </table></div>
       
       <p class="body">We tested it with Claude and a local Qwen3, and the client can swap in another provider.</p>
-      <h3 class="sub">Fixing the ranking</h3>
-      <p class="body">People can mark a result useful or not useful, and that changes the order.</p>
-      <div class="table-scroll"><table class="next-table">
-<tbody>
-<tr><th scope="row">Reach</th><td>A vote on one search moved the slide in unrelated ones. Votes now count for similar searches.</td></tr>
-<tr><th scope="row">Weight</th><td>One “not useful” could bury a slide. It now goes last only after repeated votes.</td></tr>
-<tr><th scope="row">Coverage</th><td>“Useful” did nothing on the real library. Votes now apply there too.</td></tr>
-</tbody>
-</table></div>
-      <figure class="sv-tile sv-solo">
-<div class="sv-loop"><video src="SlideVault/loops/3-useful-or-not-useful.mp4" muted loop playsinline preload="metadata" aria-label="Voting a result useful or not useful"></video><button class="sv-loop-btn" type="button" aria-label="Pause animation"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg><span class="t">Pause</span></button></div>
-      <figcaption class="sv-cap">Each vote says what it will do before you click.</figcaption>
-      </figure>
-      <div class="sv-wide">
-        <div class="sv-dia">
-          <h5>One "not useful" in a different search <span class="ph-tag">Sample data</span></h5>
-          <div class="rank">
-            <div class="sv-card">
-              <p class="cap">Before the fix</p>
-              <ol>
-                <li><span class="r">1</span>Team intro</li>
-                <li><span class="r">2</span>Our approach</li>
-                <li><span class="r">3</span>Case study</li>
-                <li><span class="r">4</span>Cost and fees</li>
-                <li><span class="r">5</span>Timeline</li>
-                <li class="hit"><span class="r">6</span>Pricing table, dropped from 2</li>
-              </ol>
-            </div>
-            <div class="sv-card">
-              <p class="cap">After the fix</p>
-              <ol>
-                <li><span class="r">1</span>Team intro</li>
-                <li class="hit"><span class="r">2</span>Pricing table, stays put</li>
-                <li><span class="r">3</span>Our approach</li>
-                <li><span class="r">4</span>Case study</li>
-                <li><span class="r">5</span>Cost and fees</li>
-                <li><span class="r">6</span>Timeline</li>
-              </ol>
-            </div>
-          </div>
-        </div>
-        <p class="sv-note"><b style="color:var(--teal)">Ranking.</b> Slide names and positions are invented to show the idea.</p>
-      </div>
     </section>
 
     <section id="results">
@@ -4635,6 +4665,7 @@
     (function () {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.querySelectorAll('.sv-loop').forEach(function (wrap) {
+        if (wrap.closest('.sv-turns')) return;
         var v = wrap.querySelector('video');
         var btn = wrap.querySelector('.sv-loop-btn');
         var label = btn.querySelector('.t');
@@ -4663,6 +4694,78 @@
         } else if (!userPaused) { v.play().catch(function () {}); }
         sync();
       });
+    })();
+  </script>
+
+  <script>
+    // one video at a time: they take turns, and hovering or clicking one gives it the turn
+    (function () {
+      var tiles = [].slice.call(document.querySelectorAll('.sv-turns .sv-tile'));
+      if (!tiles.length) return;
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var seen = tiles.map(function () { return false; });
+      var current = -1, hovered = -1, stopped = false;
+
+      function paint() {
+        tiles[0].parentNode.classList.toggle('has-playing', current >= 0 && !stopped);
+        tiles.forEach(function (tile, i) {
+          var v = tile.querySelector('video'), btn = tile.querySelector('.sv-loop-btn');
+          var on = i === current && !v.paused;
+          tile.classList.toggle('is-playing', i === current && !stopped);
+          tile.querySelector('.sv-loop').classList.toggle('is-paused', !on && i === current);
+          btn.querySelector('.t').textContent = on ? 'Pause' : 'Play';
+          btn.setAttribute('aria-label', on ? 'Pause animation' : 'Play animation');
+          btn.querySelector('.i-pause').style.display = on ? 'block' : 'none';
+          btn.querySelector('.i-play').style.display = on ? 'none' : 'block';
+        });
+      }
+      function play(i) {
+        tiles.forEach(function (tile, n) { if (n !== i) tile.querySelector('video').pause(); });
+        var v = tiles[i].querySelector('video');
+        if (i !== current || v.ended) v.currentTime = 0;
+        current = i;
+        v.play().catch(function () {});
+        paint();
+      }
+      function next(from) {
+        for (var k = 1; k <= tiles.length; k++) {
+          var n = (from + k) % tiles.length;
+          if (seen[n]) return n;
+        }
+        return -1;
+      }
+      function check() {
+        if (still || stopped) return;
+        if (current >= 0 && seen[current]) { if (tiles[current].querySelector('video').paused) play(current); return; }
+        var n = seen.indexOf(true);
+        if (n >= 0) play(n);
+        else if (current >= 0) tiles[current].querySelector('video').pause();
+      }
+      tiles.forEach(function (tile, i) {
+        var wrap = tile.querySelector('.sv-loop'), v = wrap.querySelector('video'), btn = wrap.querySelector('.sv-loop-btn');
+        v.removeAttribute('loop');
+        v.addEventListener('ended', function () {
+          var n = hovered === i ? i : next(i);
+          if (n >= 0) { if (n === i) v.currentTime = 0; play(n); }
+        });
+        v.addEventListener('play', paint);
+        v.addEventListener('pause', paint);
+        tile.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hovered = i; stopped = false; play(i); } });
+        tile.addEventListener('pointerleave', function () { if (hovered === i) hovered = -1; });
+        wrap.addEventListener('click', function (e) { if (!btn.contains(e.target)) { stopped = false; play(i); } });
+        btn.addEventListener('click', function () {
+          if (i === current && !v.paused) { stopped = true; v.pause(); paint(); }
+          else { stopped = false; play(i); }
+        });
+      });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { seen[tiles.indexOf(en.target.parentNode)] = en.intersectionRatio >= .6; });
+          check();
+        }, { threshold: [0, .6] });
+        tiles.forEach(function (tile) { io.observe(tile.querySelector('.sv-loop')); });
+      }
+      paint();
     })();
   </script>
 
