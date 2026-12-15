@@ -231,116 +231,8 @@
     }
 
     /* Collapsible Controls Panel - Vintage Kraft Paper Aesthetic */
-    .fontpanel {
-      position: fixed;
-      left: 1.5rem;
-      bottom: 1.5rem;
-      z-index: 100;
-      background: #efebe2;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      padding: 1.2rem;
-      font-family: var(--mono);
-      box-shadow: 4px 4px 0 var(--rule);
-      max-width: 280px;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
 
     /* Sketch style border-radius */
-    .sketch-border {
-      border: 2px solid var(--ink) !important;
-      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px !important;
-    }
-
-    .fontpanel.collapsed {
-      transform: translateY(calc(100% - 2.5rem)) scale(0.95);
-      opacity: 0.9;
-    }
-
-    .fontpanel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.8rem;
-      border-bottom: 1px dashed var(--ink);
-      padding-bottom: 0.4rem;
-      cursor: none;
-    }
-
-    .fontpanel-header h3 {
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .fontpanel-toggle {
-      font-size: 9px;
-      color: var(--teal);
-      background: none;
-      border: none;
-      cursor: none;
-      font-weight: bold;
-    }
-
-    .fontpanel-content {
-      overflow: hidden;
-    }
-
-    .fontpanel h4 {
-      font-size: 8.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 0.8rem 0 0.4rem;
-      font-weight: bold;
-    }
-
-    .fontpanel h4:first-of-type {
-      margin-top: 0;
-    }
-
-    .fontpanel .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .fontpanel button {
-      font-family: var(--mono);
-      font-size: 9px;
-      padding: 3px 6px;
-      border: 1px solid var(--ink);
-      border-radius: 2px;
-      background: #faf8f5;
-      color: var(--ink);
-      cursor: none;
-      transition: var(--transition);
-    }
-
-    .fontpanel button:hover {
-      background: var(--paper);
-    }
-
-    .fontpanel button.on {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .fontpanel input[type="range"] {
-      width: 100%;
-      height: 4px;
-      margin: 4px 0;
-      accent-color: var(--ink);
-      cursor: none;
-      background: var(--rule);
-    }
-
-    .fontpanel .val {
-      text-transform: none;
-      color: rgba(40, 36, 33, 0.6);
-      margin-left: 2px;
-    }
 
     /* Layout Shell */
     .wrap {
@@ -359,33 +251,11 @@
       transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    section.in-view {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     section:last-of-type {
       border-bottom: none;
     }
 
     /* Editorial Typography with Drop Caps */
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .eyebrow::before {
-      content: '★';
-      font-size: 8px;
-      color: var(--yellow);
-    }
 
     h2.section-head {
       font-family: var(--serif);
@@ -447,37 +317,6 @@
       line-height: 1.68;
       color: var(--ink);
       margin-bottom: 1.8rem;
-    }
-
-    .pullquote {
-      font-family: 'Caveat', cursive;
-      font-style: normal;
-      font-weight: 400;
-      font-size: clamp(22px, 2.8vw, 31px);
-      line-height: 1.3;
-      letter-spacing: 0;
-      color: var(--teal);
-      margin: 2.8rem 0 4.5rem;
-      padding: 1.6rem 2.8rem;
-      border: 1.5px solid var(--ink);
-      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
-      background: rgba(201, 162, 39, 0.04);
-      position: relative;
-    }
-
-    .pullquote::before {
-      content: '“';
-      font-size: 4rem;
-      position: absolute;
-      top: -1.2rem;
-      left: 1rem;
-      font-family: var(--serif);
-      color: var(--yellow);
-      opacity: 0.6;
-    }
-
-    .pullquote.no-quote::before {
-      content: none;
     }
 
     mark {
@@ -567,9 +406,7 @@
     .stat,
     .card,
     .persona,
-    .rcard,
-    .step,
-    .exttag {
+    .step {
       background: var(--card-paper);
       border: 2px solid var(--ink);
       border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
@@ -581,7 +418,6 @@
     .stat:hover,
     .card:hover,
     .persona:hover,
-    .rcard:hover,
     .step:hover {
       transform: translateY(-4px) rotate(0deg) !important;
       box-shadow: 6px 6px 0 rgba(40, 36, 33, 0.15);
@@ -630,60 +466,7 @@
       margin-top: 8px;
     }
 
-    .scorecard {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px 18px;
-      margin-bottom: 24px;
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--ink);
-      background: rgba(26, 107, 107, 0.05);
-      padding: 12px 18px;
-      border: 1px dashed var(--rule);
-      border-radius: 4px;
-    }
-
-    .scorecard .sc-h {
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 10px;
-      color: var(--teal);
-      font-weight: bold;
-      width: 100%;
-      margin-bottom: 4px;
-    }
-
-    .scorecard b {
-      color: var(--coral);
-      font-weight: bold;
-    }
-
-    .exttag {
-      margin-top: 24px;
-      background: #faf8f5;
-      border-style: dashed;
-    }
-
-    .exttag-h {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--slate);
-      margin-bottom: 8px;
-      font-weight: bold;
-    }
-
     /* Cormorant's default leading is tight for a full paragraph of body copy. */
-    .exttag p {
-      line-height: 1.55;
-    }
-
-    .exttag p + p {
-      margin-top: 12px;
-    }
 
     /* Cards 3 */
     .cards3 {
@@ -799,25 +582,7 @@
       height: 20px;
     }
 
-    .persona .ptag {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-weight: bold;
-      padding: 3px 8px;
-      border: 1px solid var(--ink);
-      border-radius: 2px;
-      margin-bottom: 12px;
-    }
-
     .p-teal .picon {
-      background: #f0f6f6;
-      color: var(--teal);
-    }
-
-    .p-teal .ptag {
       background: #f0f6f6;
       color: var(--teal);
     }
@@ -827,27 +592,12 @@
       color: var(--yellow);
     }
 
-    .p-gold .ptag {
-      background: #fcf9ee;
-      color: var(--yellow);
-    }
-
     .p-rust .picon {
       background: #fdf5f3;
       color: var(--coral);
     }
 
-    .p-rust .ptag {
-      background: #fdf5f3;
-      color: var(--coral);
-    }
-
     .p-plum .picon {
-      background: #f8f5fa;
-      color: #7a4f6d;
-    }
-
-    .p-plum .ptag {
       background: #f8f5fa;
       color: #7a4f6d;
     }
@@ -1076,50 +826,8 @@
 
     /* Core MVP — a title, two plain-language paragraphs on what the first release
        is scoped to prove, and a bulleted scope list (not an inline sentence). */
-    .mvp-statement {
-      margin-top: 28px;
-    }
-
-    .mvp-statement-title {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(24px, 3vw, 32px);
-      color: var(--teal);
-      margin-bottom: 1rem;
-    }
-
-    .mvp-statement-body {
-      font-family: var(--serif);
-      font-size: clamp(18px, 1.5vw, 21px);
-      line-height: 1.68;
-      color: var(--ink);
-      margin-bottom: 16px;
-    }
-
-    .mvp-statement-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-width: 74ch;
-    }
-
-    .mvp-statement-list li {
-      font-family: var(--sans);
-      font-size: 14.5px;
-      color: rgba(40, 36, 33, 0.85);
-      padding: 7px 0 7px 24px;
-      position: relative;
-    }
 
     /* Same yellow arrowhead as the sub-group and roadmap lists. */
-    .mvp-statement-list li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      color: var(--yellow);
-      font-weight: bold;
-    }
 
     /* Roadmap */
     .roadmap {
@@ -1127,39 +835,6 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 22px;
       margin-top: 32px;
-    }
-
-    .rcard h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 26px;
-      color: var(--ink);
-      margin-bottom: 16px;
-      border-bottom: 1.5px dashed var(--rule);
-      padding-bottom: 12px;
-    }
-
-    .rcard ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .rcard li {
-      font-family: var(--sans);
-      font-size: 14.5px;
-      color: rgba(40, 36, 33, 0.85);
-      padding: 8px 0 8px 24px;
-      position: relative;
-    }
-
-    .rcard li::before {
-      content: '→';
-      position: absolute;
-      left: 0;
-      top: 8px;
-      font-family: var(--mono);
-      color: var(--teal);
-      font-weight: bold;
     }
 
     /* Map & Charts wrappers */
@@ -1571,84 +1246,8 @@
       scroll-margin-top: 90px;
     }
 
-    .coarse-demo {
-      margin: 22px 0 6px;
-    }
-
     /* Static breakdown: each broad label, then the communities it flattens.
        Same yellow arrowhead as the roadmap list in the walkthrough below. */
-    .coarse-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      max-width: 74ch;
-    }
-
-    .coarse-list li {
-      display: grid;
-      grid-template-columns: 22px minmax(78px, auto) 1fr;
-      align-items: baseline;
-      column-gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .coarse-list li:last-child {
-      border-bottom: none;
-    }
-
-    .coarse-list li::before {
-      content: '→';
-      color: var(--yellow);
-      font-weight: bold;
-    }
-
-    .coarse-group {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .coarse-subs {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 17px;
-      line-height: 1.5;
-      color: rgba(40, 36, 33, 0.82);
-    }
-
-    @media (max-width: 620px) {
-      .coarse-list li {
-        grid-template-columns: 22px 1fr;
-        row-gap: 3px;
-      }
-
-      .coarse-subs {
-        grid-column: 2;
-      }
-    }
-
-    .nextlist {
-      max-width: 72ch;
-      margin: 16px 0;
-      padding-left: 24px;
-    }
-
-    .nextlist li {
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.6;
-      color: rgba(40, 36, 33, 0.85);
-      margin: 12px 0;
-    }
-
-    .nextlist b {
-      color: var(--ink);
-      font-weight: 600;
-    }
 
     .hl {
       background: rgba(201, 162, 39, 0.25);
@@ -1675,58 +1274,7 @@
       margin-bottom: 16px;
     }
 
-    .secnum {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-      font-weight: bold;
-    }
-
-    .secnum::before {
-      content: '★';
-      font-size: 8px;
-      color: var(--yellow);
-    }
-
     /* Annotations & Prompts */
-    .post-it {
-      font-family: 'Caveat', cursive;
-      font-size: 20px;
-      line-height: 1.3;
-      color: var(--ink);
-      background: #fdfaf2;
-      border: 1px solid var(--rule);
-      box-shadow: 3px 3px 6px rgba(40, 36, 33, 0.08);
-      padding: 12px 18px;
-      margin: 16px 0;
-      max-width: 380px;
-      border-radius: 2px 2px 25px 2px / 2px 2px 2px 25px;
-      position: relative;
-      transform: rotate(-1.5deg);
-    }
-
-    .post-it::before {
-      content: '';
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      width: 40px;
-      height: 16px;
-      background: rgba(201, 162, 39, 0.4);
-      transform: translateX(-50%) rotate(2deg);
-      box-shadow: 1px 1px 2px rgba(40, 36, 33, 0.1);
-    }
-
-    .post-it.tilt-right {
-      transform: rotate(2deg);
-      align-self: flex-end;
-    }
 
     /* Insight callouts — sit outside the visual, connected to it by a hand-drawn arrow */
     /* Side annotation beside a viz (plain text, no card). The map itself keeps its full
@@ -1837,164 +1385,7 @@
       color: var(--ink);
     }
 
-    .more-work__title {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(28px, 3.8vw, 40px);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      text-align: center;
-      text-wrap: balance;
-      margin-bottom: 1.8rem;
-    }
-
-    .more-work__cta {
-      text-align: center;
-    }
-
-    .mw-btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      background: transparent;
-      border: 1.5px solid var(--ink);
-      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      padding: 0.8rem 1.6rem;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    .mw-btn:hover {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: #0b0b0c;
-      transform: translateY(-2px) rotate(-1deg);
-      box-shadow: 4px 4px 0 var(--rule);
-    }
-
-    .mw-btn span {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-btn:hover span {
-      transform: translateX(5px);
-    }
-
-    .mw-label {
-      font-family: var(--mono);
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--mw-dim);
-      text-align: left;
-      margin: clamp(3rem, 8vh, 4.5rem) 0 1rem;
-    }
-
-    .mw-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .mw-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      padding: 1.5rem;
-      text-decoration: none;
-      color: inherit;
-      text-align: left;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      transition: border-color 0.4s ease, background 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-card:hover {
-      border-color: rgba(198, 153, 38, 0.7);
-      background: rgba(198, 153, 38, 0.08);
-      transform: translateY(-4px);
-    }
-
-    .mw-body {
-      flex: 1;
-    }
-
-    .mw-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--teal);
-    }
-
-    .mw-card h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(24px, 3vw, 30px);
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .mw-card p {
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--mw-dim);
-      margin-bottom: 0.9rem;
-    }
-
-    .mw-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .mw-tags span {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal);
-      padding: 0.3em 0.7em;
-      border: 1px solid rgba(26, 107, 107, 0.3);
-      border-radius: 2px;
-    }
-
-    .mw-go {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: inline-flex;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-
-    .mw-go span {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-card:hover .mw-go span {
-      transform: translateX(5px);
-    }
-
     /* One row of three once there is room, like St. Joe's Hoes; stacked below that */
-    @media (min-width: 820px) {
-      .mw-list {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.4rem;
-      }
-
-      .mw-card {
-        padding: 1.8rem;
-      }
-    }
 
     /* The page draws its own arrow, so hide the browser's link pointer to avoid two cursors */
     .more-work a {
@@ -2024,16 +1415,6 @@
         opacity: 1;
         translate: none;
         transition: none;
-      }
-
-      .mw-card,
-      .mw-btn {
-        transition: none;
-      }
-
-      .mw-card:hover,
-      .mw-btn:hover {
-        transform: none;
       }
     }
   </style>
@@ -2341,14 +1722,6 @@
       box-shadow: 4px 4px 0 var(--rule);
     }
     /* box labels in the handwritten font */
-    .exttag .exttag-h {
-      font-family: 'Caveat', cursive;
-      font-size: 24px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      text-transform: none;
-      color: var(--teal);
-    }
     /* doodles sit centred on the problem and segment cards */
     .card .ic { margin-left: auto; margin-right: auto; justify-content: center; }
     .card .ic::before { left: 6px; right: 6px; }
@@ -2389,7 +1762,7 @@
     /* key phrase in yellow text, no highlighter */
     .hl { background: none; color: var(--yellow); font-weight: 600; padding: 0; box-shadow: none; }
     .hl::before, .hl::after { content: none; }
-    .nsec .note, .nsec .lede, .mvp-statement-body { text-wrap: pretty; }
+    .nsec .note, .nsec .lede { text-wrap: pretty; }
     /* MVP scope: same dashed card and table as "What's next" on Conflict Lens */
     .next-card { margin-top: 1.4rem; padding: .7rem 2.1rem; background: var(--card-paper); border: 2px dashed rgba(40, 36, 33, .55); border-radius: 2px; box-shadow: 3px 3px 0 var(--rule); }
     .next-table { width: 100%; border-collapse: collapse; }

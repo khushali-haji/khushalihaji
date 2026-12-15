@@ -1259,7 +1259,7 @@
     /* Homepage's footer heading keeps its own hand-written Caveat sizing
        (matching the old contact-heading) instead of the shared footer's
        default Inter treatment. #sfHeading.home-h beats .sf-h's specificity
-       regardless of stylesheet order, since footer.html's <style> is injected
+       regardless of stylesheet order, since footer.html's \3c style> is injected
        later in the DOM. */
     #sfHeading.home-h {
       font-family: 'Caveat', cursive;
@@ -1762,28 +1762,6 @@
 
 
     /* ─── Construction notice modal ────────────────────────────────────────── */
-    .construction-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background: rgba(24, 21, 18, 0.2);
-      -webkit-backdrop-filter: blur(4px) saturate(1.1);
-      backdrop-filter: blur(4px) saturate(1.1);
-      opacity: 0;
-      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .construction-overlay.visible {
-      opacity: 1;
-    }
-
-    .construction-overlay.closing {
-      opacity: 0;
-    }
 
     body.modal-open {
       overflow: hidden;
@@ -1794,91 +1772,6 @@
        instead of finishing unseen behind the overlay. */
     body.modal-open :not(.construction-overlay):not(.construction-overlay *) {
       animation-play-state: paused !important;
-    }
-
-    .construction-card {
-      position: relative;
-      max-width: 420px;
-      width: 100%;
-      background: rgba(250, 248, 244, 0.98);
-      border: 1px solid rgba(40, 36, 33, 0.28);
-      border-radius: 3px;
-      box-shadow: 5px 5px 0 rgba(40, 36, 33, 0.08);
-      padding: 2.4rem 2.2rem 2rem;
-      text-align: center;
-      transform: translateY(14px) scale(0.98);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .construction-overlay.visible .construction-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .construction-icon {
-      width: 46px;
-      height: 46px;
-      display: inline-block;
-      margin-bottom: 0.6rem;
-      color: var(--teal);
-      opacity: 0.75;
-      animation: breathe 3s ease-in-out infinite;
-    }
-
-    .construction-title {
-      font-family: 'Caveat', cursive;
-      font-weight: 400;
-      font-size: clamp(28px, 4vw, 34px);
-      color: var(--teal);
-      line-height: 1.15;
-      margin-bottom: 0.9rem;
-    }
-
-    .construction-body {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 15.5px;
-      line-height: 1.7;
-      color: rgba(24, 21, 18, 0.9);
-      margin-bottom: 1.9rem;
-    }
-
-    .construction-body strong {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .construction-btn {
-      font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-      background: rgba(250, 248, 244, 0.9);
-      padding: 0.85rem 1.9rem;
-      border: 1.5px solid var(--ink);
-      border-radius: 0;
-      box-shadow: 3px 3px 0 rgba(40, 36, 33, 0.1);
-      cursor: none;
-      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, transform 0.2s ease;
-    }
-
-    .construction-btn:hover {
-      background: rgba(201, 162, 39, 0.14);
-      color: var(--teal);
-      border-color: var(--yellow);
-      box-shadow: 5px 5px 0 rgba(201, 162, 39, 0.18);
-    }
-
-    .construction-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 2px 2px 0 rgba(40, 36, 33, 0.1);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .construction-icon {
-        animation: none;
-      }
     }
 
     /* Same compounding-padding problem as the hero→Featured gap: each section's

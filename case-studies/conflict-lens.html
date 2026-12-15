@@ -239,115 +239,11 @@
     }
 
     /* Collapsible Controls Panel - Vintage Kraft Paper Aesthetic */
-    .fontpanel {
-      position: fixed;
-      left: 1.5rem;
-      bottom: 1.5rem;
-      z-index: 100;
-      background: #efebe2;
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      padding: 1.2rem;
-      font-family: var(--mono);
-      box-shadow: 4px 4px 0 var(--rule);
-      max-width: 280px;
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    }
 
     /* Sketch style border-radius */
     .sketch-border {
       border: 2px solid var(--ink) !important;
       border-radius: 255px 15px 225px 15px/15px 225px 15px 255px !important;
-    }
-
-    .fontpanel.collapsed {
-      transform: translateY(calc(100% - 2.5rem)) scale(0.95);
-      opacity: 0.9;
-    }
-
-    .fontpanel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.8rem;
-      border-bottom: 1px dashed var(--ink);
-      padding-bottom: 0.4rem;
-      cursor: none;
-    }
-
-    .fontpanel-header h3 {
-      font-size: 9.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .fontpanel-toggle {
-      font-size: 9px;
-      color: var(--teal);
-      background: none;
-      border: none;
-      cursor: none;
-      font-weight: bold;
-    }
-
-    .fontpanel-content {
-      overflow: hidden;
-    }
-
-    .fontpanel h4 {
-      font-size: 8.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 0.8rem 0 0.4rem;
-      font-weight: bold;
-    }
-
-    .fontpanel h4:first-of-type {
-      margin-top: 0;
-    }
-
-    .fontpanel .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .fontpanel button {
-      font-family: var(--mono);
-      font-size: 9px;
-      padding: 3px 6px;
-      border: 1px solid var(--ink);
-      border-radius: 2px;
-      background: #faf8f5;
-      color: var(--ink);
-      cursor: none;
-      transition: var(--transition);
-    }
-
-    .fontpanel button:hover {
-      background: var(--paper);
-    }
-
-    .fontpanel button.on {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .fontpanel input[type="range"] {
-      width: 100%;
-      height: 4px;
-      margin: 4px 0;
-      accent-color: var(--ink);
-      cursor: none;
-      background: var(--rule);
-    }
-
-    .fontpanel .val {
-      text-transform: none;
-      color: rgba(40, 36, 33, 0.6);
-      margin-left: 2px;
     }
 
     /* Layout Shell */
@@ -377,23 +273,6 @@
     }
 
     /* Editorial Typography with Drop Caps */
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .eyebrow::before {
-      content: '★';
-      font-size: 8px;
-      color: var(--yellow);
-    }
 
     h2.section-head {
       font-family: var(--serif);
@@ -836,22 +715,10 @@
       box-shadow: 2px 2px 0 var(--ink);
     }
 
-    .btn.primary {
-      background: var(--ink);
-      color: var(--paper);
-      box-shadow: 2px 2px 0 rgba(40, 36, 33, 0.3);
-    }
-
     .btn:hover {
       background: var(--paper);
       transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 var(--ink);
-    }
-
-    .btn.primary:hover {
-      background: var(--teal);
-      color: var(--paper);
-      border-color: var(--teal);
     }
 
     figcaption {
@@ -879,19 +746,6 @@
     }
 
     /* 0. Blueprint Interactive Dashboard (Parchment & Graphite Blueprint look) */
-    .dashboard-mockup {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: #ebdcc3;
-      /* Cardboard backing color */
-      border: 2px solid var(--ink);
-      border-radius: 6px;
-      box-shadow: 6px 6px 0 var(--rule);
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      overflow: hidden;
-    }
 
     .dashboard-header {
       height: 38px;
@@ -1008,181 +862,9 @@
       font-weight: bold;
     }
 
-    .dashboard-body {
-      flex: 1;
-      display: flex;
-      position: relative;
-      background: var(--paper);
-    }
-
     /* Mock Map - Parchment Graph paper */
-    .mock-map {
-      flex: 1;
-      background-color: #faf6ef;
-      background-image:
-        radial-gradient(var(--rule) 1px, transparent 0),
-        linear-gradient(var(--rule) 0.5px, transparent 0.5px);
-      background-size: 18px 18px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      border-right: 2px solid var(--ink);
-    }
-
-    .mock-map-topo {
-      position: absolute;
-      inset: -50%;
-      width: 200%;
-      height: 200%;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000' viewBox='0 0 1000 1000'%3E%3Cpath d='M100 200 C300 400 200 600 600 500 C800 400 900 800 1000 900' fill='none' stroke='rgba(40,36,33,0.06)' stroke-width='2'/%3E%3Cpath d='M50 150 C250 350 150 550 550 450 C750 350 850 750 950 850' fill='none' stroke='rgba(40,36,33,0.04)' stroke-width='1.5'/%3E%3Cpath d='M200 400 C400 500 350 700 700 600 C850 500 920 900 980 950' fill='none' stroke='rgba(40,36,33,0.05)' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat center/cover;
-      opacity: 0.85;
-    }
-
-    .mock-pin {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      cursor: none;
-      z-index: 10;
-      transition: transform 0.3s ease;
-      background: #fff;
-      border: 2px solid var(--ink);
-    }
-
-    .mock-pin::before {
-      content: '';
-      position: absolute;
-      inset: -5px;
-      border-radius: 50%;
-      border: 1px dashed currentColor;
-      animation: pinPulse 2.5s infinite ease-out;
-      opacity: 0.8;
-    }
-
-    .mock-pin::after {
-      content: '';
-      position: absolute;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      left: 3px;
-      top: 3px;
-    }
-
-    .mock-pin.pin-red {
-      color: var(--coral);
-    }
-
-    .mock-pin.pin-blue {
-      color: var(--slate);
-    }
-
-    .mock-pin.pin-green {
-      color: var(--teal);
-    }
-
-    .mock-pin.pin-yellow {
-      color: var(--yellow);
-    }
-
-    .mock-pin:hover,
-    .mock-pin.active {
-      transform: translate(-50%, -50%) scale(1.3);
-      box-shadow: 3px 3px 0 var(--ink);
-    }
 
     /* Index Card style floating panel */
-    .mock-panel {
-      position: absolute;
-      right: 1.2rem;
-      top: 1.2rem;
-      bottom: 1.2rem;
-      width: 270px;
-      background: var(--card-paper);
-      border: 2px solid var(--ink);
-      border-radius: 4px;
-      padding: 1.2rem;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      z-index: 20;
-      pointer-events: auto;
-      box-shadow: 5px 5px 0 var(--rule);
-      overflow-y: auto;
-    }
-
-    .mock-panel::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: repeating-linear-gradient(to right, var(--yellow), var(--yellow) 10px, var(--teal) 10px, var(--teal) 20px);
-    }
-
-    .mock-panel-meta {
-      font-family: var(--mono);
-      font-size: 8.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal);
-      font-weight: bold;
-      margin-bottom: 0.4rem;
-      margin-top: 0.4rem;
-    }
-
-    .mock-panel-title {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: bold;
-      font-size: 17px;
-      margin-bottom: 0.6rem;
-      border-bottom: 1px dashed var(--ink);
-      padding-bottom: 0.4rem;
-    }
-
-    .mock-panel-section {
-      margin-bottom: 0.8rem;
-    }
-
-    .mock-panel-label {
-      font-family: var(--mono);
-      font-size: 8px;
-      text-transform: uppercase;
-      color: rgba(40, 36, 33, 0.5);
-      margin-bottom: 0.2rem;
-    }
-
-    .mock-panel-val {
-      font-size: 11.5px;
-      font-family: var(--sans);
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .mock-panel-desc {
-      font-family: var(--serif);
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: rgba(40, 36, 33, 0.9);
-    }
-
-    .mock-map-hint {
-      position: absolute;
-      left: 1.2rem;
-      bottom: 1.2rem;
-      font-family: var(--mono);
-      font-size: 8.5px;
-      color: var(--paper);
-      background: var(--ink);
-      padding: 4px 8px;
-      border-radius: 2px;
-      pointer-events: none;
-    }
 
     /* 1. Problem Switcher (Sketchbook Tabs look) */
     .problem-switcher {
@@ -1240,139 +922,8 @@
     }
 
     /* V1 Status Quo wireframe cards style */
-    .tab-status-quo {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 0.8rem;
-      position: relative;
-    }
-
-    .mock-tab {
-      background: #fff;
-      border: 1.5px solid var(--ink);
-      border-radius: 3px;
-      padding: 0.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      opacity: 0.9;
-      transition: var(--transition);
-      box-shadow: 2px 2px 0 var(--rule);
-    }
-
-    .mock-tab:hover {
-      transform: translateY(-2px);
-      border-color: var(--coral);
-      box-shadow: 4px 4px 0 rgba(204, 90, 67, 0.2);
-    }
-
-    .mock-tab-icon {
-      font-size: 14px;
-    }
-
-    .mock-tab-title {
-      font-family: var(--mono);
-      font-size: 8.5px;
-      text-transform: uppercase;
-      color: rgba(40, 36, 33, 0.5);
-    }
-
-    .mock-tab-body {
-      font-family: var(--serif);
-      font-weight: bold;
-      font-size: 12.5px;
-      color: var(--ink);
-    }
 
     /* V2 Blueprint vision card */
-    .tab-unified-vision {
-      width: 100%;
-      max-width: 540px;
-      background: var(--blueprint);
-      border: 2px solid var(--ink);
-      box-shadow: 5px 5px 0 var(--rule);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transform: rotate(0.5deg);
-    }
-
-    .unified-mock-header {
-      background: rgba(40, 36, 33, 0.05);
-      border-bottom: 2px solid var(--ink);
-      padding: 0.5rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .unified-mock-title {
-      font-family: var(--mono);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      font-weight: bold;
-    }
-
-    .unified-mock-layout {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      height: 180px;
-    }
-
-    .unified-mock-map {
-      background: #d0dad5;
-      background-image: radial-gradient(rgba(40, 36, 33, 0.06) 1px, transparent 1px);
-      background-size: 12px 12px;
-      border-right: 2px solid var(--ink);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .unified-mock-map::after {
-      content: '📐 MAP CANVAS';
-      font-family: var(--mono);
-      font-size: 9px;
-      color: rgba(40, 36, 33, 0.6);
-      font-weight: bold;
-    }
-
-    .unified-mock-text {
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: #faf8f5;
-    }
-
-    .unified-mock-snippet {
-      font-family: var(--serif);
-      font-size: 12.5px;
-      line-height: 1.4;
-      color: var(--ink);
-    }
-
-    .unified-mock-footer {
-      border-top: 1px dashed var(--ink);
-      padding-top: 0.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .unified-mock-badge {
-      font-family: var(--mono);
-      font-size: 8px;
-      text-transform: uppercase;
-      color: #fff;
-      background: var(--teal);
-      padding: 2px 6px;
-      border-radius: 2px;
-    }
 
     /* Problem comparison: real screenshot (nightmare) + Conflict Lens wireframe */
     .tab-shot {
@@ -1819,204 +1370,8 @@
     }
 
     /* 3. Cardboard Smartphone Frame (Section 5 Mockup) */
-    .mobile-mockup-wrapper {
-      display: flex;
-      justify-content: center;
-      width: 100%;
-    }
-
-    .iphone-frame {
-      width: 250px;
-      height: 480px;
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      background: #ebdcc3;
-      /* Cardboard frame backing */
-      box-shadow: 6px 6px 0 var(--rule);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transform: rotate(-0.5deg);
-    }
-
-    .iphone-notch {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100px;
-      height: 14px;
-      background: var(--ink);
-      border-bottom-left-radius: 8px;
-      border-bottom-right-radius: 8px;
-      z-index: 30;
-    }
-
-    .iphone-screen {
-      flex: 1;
-      margin: 8px;
-      border: 2px solid var(--ink);
-      border-radius: 12px;
-      background: #faf6ef;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      padding-top: 10px;
-    }
-
-    .iphone-header {
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 0.6rem;
-      border-bottom: 2px solid var(--ink);
-      z-index: 20;
-      background: var(--card-paper);
-    }
-
-    .iphone-header-title {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: bold;
-      font-size: 11px;
-      color: var(--ink);
-    }
-
-    .iphone-header-btn {
-      font-family: var(--mono);
-      font-size: 7px;
-      background: var(--paper);
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      padding: 1px 4px;
-      border-radius: 2px;
-      cursor: none;
-    }
-
-    .iphone-map-bg {
-      flex: 1;
-      background-color: #faf6ef;
-      background-image: radial-gradient(var(--rule) 1px, transparent 1px);
-      background-size: 14px 14px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.6s ease;
-    }
-
-    .iphone-pin {
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      background: #fff;
-      border: 1.5px solid var(--ink);
-    }
-
-    .iphone-pin::after {
-      content: '';
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: currentColor;
-      border-radius: 50%;
-      left: 2.5px;
-      top: 2.5px;
-    }
-
-    .iphone-pin::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border: 1px dashed currentColor;
-      border-radius: 50%;
-      animation: pinPulse 2s infinite ease-out;
-    }
-
-    .iphone-bottom-nav {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 40px;
-      background: #efebe2;
-      border-top: 2px solid var(--ink);
-      display: flex;
-      z-index: 25;
-    }
-
-    .iphone-nav-tab {
-      flex: 1;
-      border: none;
-      border-right: 1px dashed var(--ink);
-      background: transparent;
-      font-family: var(--mono);
-      font-size: 7.5px;
-      font-weight: bold;
-      color: rgba(40, 36, 33, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: none;
-    }
-
-    .iphone-nav-tab:last-child {
-      border-right: none;
-    }
-
-    .iphone-nav-tab.active {
-      color: var(--teal);
-      background: #fff;
-    }
 
     /* Slidable Cardboard Bottom Sheet */
-    .iphone-sheet {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 40px;
-      background: var(--card-paper);
-      border-top: 2px solid var(--ink);
-      border-top-left-radius: 8px;
-      border-top-right-radius: 8px;
-      padding: 0.8rem;
-      transform: translateY(105%);
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 22;
-      color: var(--ink);
-      box-shadow: 0 -3px 10px var(--rule);
-    }
-
-    .iphone-sheet.open {
-      transform: translateY(0);
-    }
-
-    .iphone-sheet-handle {
-      width: 25px;
-      height: 3px;
-      background: var(--ink);
-      border-radius: 2px;
-      margin: 0 auto 0.5rem;
-    }
-
-    .iphone-sheet-title {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 12px;
-      font-weight: bold;
-      color: var(--teal);
-      margin-bottom: 0.2rem;
-    }
-
-    .iphone-sheet-body {
-      font-family: var(--serif);
-      font-size: 11px;
-      line-height: 1.35;
-      color: var(--ink);
-    }
 
     /* 4. AI Defensive UI comparison sandbox (Scrap paper style) */
     .ai-comparison {
@@ -2742,12 +2097,6 @@
     }
 
     /* Stack Technology Grid */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      margin: 1.8rem 0;
-    }
 
     /* Stack as plain-language bullets */
     .stack-points {
@@ -2797,38 +2146,6 @@
       color: var(--ink);
     }
 
-    .stack-item {
-      padding: 1.2rem;
-      background: var(--card-paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 4px;
-      box-shadow: 3px 3px 0 var(--rule);
-      transition: var(--transition);
-    }
-
-    .stack-item:hover {
-      background: #fff;
-      transform: translateY(-2px);
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    .stack-item .k {
-      font-family: var(--mono);
-      font-size: 9.5px;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 0.4rem;
-      font-weight: bold;
-    }
-
-    .stack-item .v {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 14.5px;
-      line-height: 1.45;
-      color: rgba(40, 36, 33, 0.85);
-    }
-
     /* Footer Styles */
     footer {
       position: relative;
@@ -2864,93 +2181,15 @@
       line-height: 1.5;
     }
 
-    footer .foot-cta {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 600;
-      font-size: clamp(30px, 4.4vw, 48px);
-      line-height: 1.05;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-    }
-
-    footer .foot-sub {
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 14px;
-      color: rgba(40, 36, 33, 0.65);
-      margin-bottom: 1.7rem;
-    }
-
-    footer .foot-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      justify-content: center;
-      margin-bottom: 1.7rem;
-    }
-
-    footer .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.5rem 1.2rem;
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: rgba(40, 36, 33, 0.5);
-      margin-top: 0.4rem;
-    }
-
-    footer .footer-meta a {
-      color: rgba(40, 36, 33, 0.6);
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(40, 36, 33, 0.35);
-    }
-
-    footer .footer-meta a:hover {
-      color: var(--teal);
-      border-color: var(--teal);
-    }
-
     /* Icon links, matching the landing page social icons */
     footer .links {
       gap: 1.4rem;
     }
 
-    footer .social-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 46px;
-      height: 46px;
-      border-radius: 2px;
-      color: var(--ink);
-      border: 1.5px solid rgba(40, 36, 33, 0.28);
-      box-shadow: 2px 2px 0 rgba(40, 36, 33, 0.08);
-      transition: color 0.35s ease, border-color 0.35s ease, background 0.35s ease,
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-    }
-
-    footer .social-link svg {
-      width: 21px;
-      height: 21px;
-      display: block;
-    }
-
-    footer .social-link:hover {
-      color: var(--teal);
-      border-color: var(--yellow);
-      background: rgba(198, 153, 38, 0.14);
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0 rgba(40, 36, 33, 0.12);
-    }
-
     /* Responsive adjustments */
     @media (max-width: 720px) {
 
-      .cards,
-      .stack-grid {
+      .cards {
         grid-template-columns: 1fr;
       }
 
@@ -3146,48 +2385,7 @@
       background: #fff;
     }
 
-    .o2-mini-body {
-      aspect-ratio: 16/9.4;
-      background: var(--card-paper);
-    }
-
     /* empty / coming-soon placeholder filling */
-    .o2-empty {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .o2-empty-inner {
-      width: calc(100% - 18px);
-      height: calc(100% - 18px);
-      border: 1.5px dashed rgba(40, 36, 33, 0.32);
-      border-radius: 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-align: center;
-      padding: 0.6rem;
-    }
-
-    .o2-empty-inner svg {
-      width: 26px;
-      height: 26px;
-      color: rgba(40, 36, 33, 0.3);
-    }
-
-    .o2-empty-label {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: rgba(40, 36, 33, 0.4);
-      line-height: 1.6;
-    }
 
     /* mobile phone frame */
     .o2-card.phone {
@@ -3439,164 +2637,7 @@
       color: var(--ink);
     }
 
-    .more-work__title {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(28px, 3.8vw, 40px);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      text-align: center;
-      text-wrap: balance;
-      margin-bottom: 1.8rem;
-    }
-
-    .more-work__cta {
-      text-align: center;
-    }
-
-    .mw-btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      background: transparent;
-      border: 1.5px solid var(--ink);
-      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      padding: 0.8rem 1.6rem;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    .mw-btn:hover {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: #0b0b0c;
-      transform: translateY(-2px) rotate(-1deg);
-      box-shadow: 4px 4px 0 var(--rule);
-    }
-
-    .mw-btn span {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-btn:hover span {
-      transform: translateX(5px);
-    }
-
-    .mw-label {
-      font-family: var(--mono);
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--mw-dim);
-      text-align: left;
-      margin: clamp(3rem, 8vh, 4.5rem) 0 1rem;
-    }
-
-    .mw-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .mw-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      padding: 1.5rem;
-      text-decoration: none;
-      color: inherit;
-      text-align: left;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      transition: border-color 0.4s ease, background 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-card:hover {
-      border-color: rgba(198, 153, 38, 0.7);
-      background: rgba(198, 153, 38, 0.08);
-      transform: translateY(-4px);
-    }
-
-    .mw-body {
-      flex: 1;
-    }
-
-    .mw-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--teal);
-    }
-
-    .mw-card h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(24px, 3vw, 30px);
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .mw-card p {
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--mw-dim);
-      margin-bottom: 0.9rem;
-    }
-
-    .mw-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .mw-tags span {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal);
-      padding: 0.3em 0.7em;
-      border: 1px solid rgba(26, 107, 107, 0.3);
-      border-radius: 2px;
-    }
-
-    .mw-go {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: inline-flex;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-
-    .mw-go span {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-card:hover .mw-go span {
-      transform: translateX(5px);
-    }
-
     /* One row of three once there is room, like St. Joe's Hoes; stacked below that */
-    @media (min-width: 820px) {
-      .mw-list {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.4rem;
-      }
-
-      .mw-card {
-        padding: 1.8rem;
-      }
-    }
 
     /* The page draws its own arrow, so hide the browser's link pointer to avoid two cursors */
     @media (min-width: 721px) {
@@ -3628,16 +2669,6 @@
         opacity: 1;
         translate: none;
         transition: none;
-      }
-
-      .mw-card,
-      .mw-btn {
-        transition: none;
-      }
-
-      .mw-card:hover,
-      .mw-btn:hover {
-        transform: none;
       }
     }
   </style>

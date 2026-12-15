@@ -276,24 +276,6 @@
       border-bottom: none;
     }
 
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .eyebrow::before {
-      content: '★';
-      font-size: 8px;
-      color: var(--yellow);
-    }
-
     h2.section-head {
       font-family: var(--serif);
       font-weight: 600;
@@ -952,164 +934,7 @@
       color: var(--ink);
     }
 
-    .more-work__title {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(28px, 3.8vw, 40px);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      text-align: center;
-      text-wrap: balance;
-      margin-bottom: 1.8rem;
-    }
-
-    .more-work__cta {
-      text-align: center;
-    }
-
-    .mw-btn {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      background: transparent;
-      border: 1.5px solid var(--ink);
-      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      padding: 0.8rem 1.6rem;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    .mw-btn:hover {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: #0b0b0c;
-      transform: translateY(-2px) rotate(-1deg);
-      box-shadow: 4px 4px 0 var(--rule);
-    }
-
-    .mw-btn span {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-btn:hover span {
-      transform: translateX(5px);
-    }
-
-    .mw-label {
-      font-family: var(--mono);
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--mw-dim);
-      text-align: left;
-      margin: clamp(3rem, 8vh, 4.5rem) 0 1rem;
-    }
-
-    .mw-list {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .mw-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
-      padding: 1.5rem;
-      text-decoration: none;
-      color: inherit;
-      text-align: left;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      transition: border-color 0.4s ease, background 0.4s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-card:hover {
-      border-color: rgba(198, 153, 38, 0.7);
-      background: rgba(198, 153, 38, 0.08);
-      transform: translateY(-4px);
-    }
-
-    .mw-body {
-      flex: 1;
-    }
-
-    .mw-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--teal);
-    }
-
-    .mw-card h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(24px, 3vw, 30px);
-      line-height: 1.1;
-      margin-bottom: 0.5rem;
-    }
-
-    .mw-card p {
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.6;
-      color: var(--mw-dim);
-      margin-bottom: 0.9rem;
-    }
-
-    .mw-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .mw-tags span {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal);
-      padding: 0.3em 0.7em;
-      border: 1px solid rgba(26, 107, 107, 0.3);
-      border-radius: 2px;
-    }
-
-    .mw-go {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: inline-flex;
-      gap: 0.5rem;
-      white-space: nowrap;
-    }
-
-    .mw-go span {
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .mw-card:hover .mw-go span {
-      transform: translateX(5px);
-    }
-
     /* One row of three once there is room, like St. Joe's Hoes; stacked below that */
-    @media (min-width: 820px) {
-      .mw-list {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.4rem;
-      }
-
-      .mw-card {
-        padding: 1.8rem;
-      }
-    }
 
     .more-work a:focus-visible {
       outline: 2px solid var(--yellow);
@@ -1134,16 +959,6 @@
         opacity: 1;
         translate: none;
         transition: none;
-      }
-
-      .mw-card,
-      .mw-btn {
-        transition: none;
-      }
-
-      .mw-card:hover,
-      .mw-btn:hover {
-        transform: none;
       }
     }
   </style>

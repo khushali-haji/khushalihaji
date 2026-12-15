@@ -422,19 +422,10 @@
       align-items: start;
     }
 
-    .split__rail {
-      position: sticky;
-      top: 22vh;
-    }
-
     @media (max-width: 860px) {
       .split {
         grid-template-columns: 1fr;
         gap: 1.5rem;
-      }
-
-      .split__rail {
-        position: static;
       }
 
       .rail-spacer {
@@ -445,22 +436,6 @@
     /* =========================================================
        TYPE
        ========================================================= */
-    .eyebrow {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--teal);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .eyebrow::before {
-      content: '★';
-      font-size: 8px;
-      color: var(--yellow);
-    }
 
     h1.hero-title {
       font-family: var(--serif);
@@ -497,15 +472,6 @@
       letter-spacing: -0.015em;
     }
 
-    .lede {
-      font-family: var(--sans);
-      font-weight: 200;
-      font-size: clamp(22px, 2.9vw, 44px);
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      max-width: 22ch;
-    }
-
     p.body {
       font-family: var(--sans);
       font-weight: 300;
@@ -526,16 +492,6 @@
 
     /* Same eyebrow treatment as the Conflict Lens sections */
     /* section label: a plain italic note in the margin */
-    .rail-label {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 20px;
-      color: var(--dim);
-      padding-top: 0.6rem;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      align-items: center;
-    }
 
     /* =========================================================
        HERO
@@ -582,7 +538,6 @@
     }
 
     /* With a lighter scrim the copy carries its own contrast */
-    .hero .eyebrow,
     .hero-title,
     .hero__sub,
     .hero__meta,
@@ -591,9 +546,6 @@
     }
 
     /* teal reads thin against a photograph — lift it on the hero only */
-    .hero .eyebrow {
-      color: #83d2d2;
-    }
 
     /* On a phone the copy spans the full width, so a left-weighted scrim leaves
        the right-hand ends of lines sitting on bare photo. Even it out. */
@@ -635,10 +587,6 @@
       .hero__caption-row {
         text-align: left;
       }
-    }
-
-    .hero__eyebrow {
-      margin-bottom: clamp(1.2rem, 3vh, 2.4rem);
     }
 
     .hero__sub {
@@ -876,16 +824,6 @@
       text-transform: uppercase;
     }
 
-
-    .figcap {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(242, 239, 233, 0.66);
-      margin-top: 0.7rem;
-    }
-
     /* =========================================================
        CAST — sticky heading + scrolling panels
        ========================================================= */
@@ -905,19 +843,6 @@
 
     .cast__head {
       padding-block: clamp(4rem, 10vh, 8rem) clamp(3.5rem, 9vh, 7rem);
-    }
-
-    .cast__counter {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--teal);
-      margin-top: 0.8rem;
-    }
-
-    .cast__counter b {
-      color: var(--yellow);
-      font-weight: 500;
     }
 
     /* ---------------------------------------------------------
@@ -1017,15 +942,6 @@
     .protagonist.text-in .protagonist__text {
       opacity: 1;
       transform: none;
-    }
-
-    .protagonist__num {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--yellow);
-      display: block;
-      margin-bottom: 1rem;
     }
 
     .protagonist__name {
@@ -1293,7 +1209,6 @@
       background: linear-gradient(to bottom, rgba(11, 11, 12, 0.74) 0%, rgba(11, 11, 12, 0.58) 30%, rgba(11, 11, 12, 0.7) 70%, rgba(11, 11, 12, 0.82) 100%);
     }
 
-    #credits .rail-label,
     #credits .display,
     #credits .credit__role,
     #credits .credit__name,
@@ -1314,39 +1229,6 @@
       margin-bottom: 2.4rem;
     }
 
-    .cta__link {
-      font-family: var(--mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      background: transparent;
-      border: 1.5px solid var(--ink);
-      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
-      padding: 0.8rem 1.6rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s, border-color 0.2s, color 0.2s;
-    }
-
-    .cta__link:hover {
-      background: var(--yellow);
-      border-color: var(--yellow);
-      color: #0b0b0c;
-      transform: translateY(-2px) rotate(-1deg);
-      box-shadow: 4px 4px 0 var(--rule);
-    }
-
-    .cta__link span {
-      transition: transform 0.35s var(--ease);
-    }
-
-    .cta__link:hover span {
-      transform: translateX(5px);
-    }
-
     .more-label {
       font-family: var(--mono);
       font-size: 14px;
@@ -1362,83 +1244,6 @@
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: clamp(1rem, 2vw, 2rem);
       margin-top: 1rem;
-    }
-
-    .more-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
-      padding: clamp(1.6rem, 2.4vw, 2.4rem);
-      transition: border-color 0.4s ease, background 0.4s ease, transform 0.5s var(--ease);
-      text-align: left;
-    }
-
-    .more-card:hover {
-      border-color: rgba(198, 153, 38, 0.55);
-      background: rgba(198, 153, 38, 0.05);
-      transform: translateY(-5px);
-    }
-
-    .more-card__num {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      color: var(--teal);
-    }
-
-    .more-card h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: clamp(26px, 2.6vw, 36px);
-      line-height: 1.08;
-      margin: 1.2rem 0 0.8rem;
-    }
-
-    .more-card p {
-      font-family: var(--sans);
-      font-weight: 300;
-      font-size: 15px;
-      line-height: 1.65;
-      color: var(--dim);
-      margin-bottom: 1rem;
-    }
-
-    .more-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.4rem;
-    }
-
-    .more-tags span {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal);
-      padding: 0.3em 0.7em;
-      border: 1px solid var(--rule);
-      border-radius: 2px;
-    }
-
-    .more-card__cta {
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--yellow);
-      display: inline-flex;
-      gap: 0.5rem;
-    }
-
-    .more-card__cta span {
-      transition: transform 0.35s var(--ease);
-    }
-
-    .more-card:hover .more-card__cta span {
-      transform: translateX(5px);
     }
 
     /* =========================================================
