@@ -16,3 +16,7 @@
 /case-studies/excalidraw-attribution-vision.md
 /tools/ipad-editor.html
 /tools/ipad-layout.json
+
+# Ghar Se is published only as an encrypted page (ghar-se.html). Readable source and assets stay local.
+/case-studies/GharSe/
+/case-studies/ghar-se.source.html
