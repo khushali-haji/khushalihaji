@@ -1117,17 +1117,8 @@
       transform: translate3d(0, calc(-50% + var(--card-shift, 0px)), 0);
     }
 
-    /* Double-line inset frame, as on the Ghar Se hero */
-    .project-media.has-frame::after {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      z-index: 2;
-      pointer-events: none;
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      outline: 1px solid rgba(255, 255, 255, 0.95);
-      outline-offset: -5px;
-    }
+    /* Artwork with a baked-in frame stays put so the frame is never cropped */
+    .project-media.no-drift img { transform: translate3d(0, -50%, 0); }
 
     /* Zoomed out: the image is inset on all sides. Its own edges match the
        matte colour, so the dark band blends in and it can drift fully. */
@@ -2025,7 +2016,7 @@
         </div>
       </a>
       <a class="project-card reveal" href="case-studies/ghar-se.html">
-        <div class="project-media has-frame"><img src="images/card-ghar-se.jpg" alt="A woman arranging stacks of khakhra on home shelves" loading="lazy"></div>
+        <div class="project-media is-whole no-drift" style="--media-bg:#1a1410"><img src="images/card-ghar-se-v2.jpg" alt="Ghar Se logo in white over shelves of khakhra and snacks in a home in Ahmedabad" loading="lazy"></div>
 
         <h3 class="project-title"><span class="t-num">No. 3</span>Ghar Se</h3>
         <p class="project-desc">A chat assistant that helps women in India who sell homemade food create professional marketing content.</p>
