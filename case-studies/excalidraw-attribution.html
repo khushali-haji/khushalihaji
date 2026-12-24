@@ -1210,6 +1210,12 @@
     .topnav:has(:focus-visible) { transform: none; }
   </style>
   <script src="../js/cursor-handoff.js"></script>
+  <style>
+    /* Core section link in the nav */
+    .nav-links a[href="#design"] { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+    .nav-links a[href="#design"]:hover { color: var(--ink); }
+    @media (max-width: 720px) { .nav-links { display: flex; } .nav-links a[href="#design"] { display: inline-block; } }
+  </style>
 </head>
 
 <body>

@@ -1580,6 +1580,12 @@
       .sv .sv-versions figure:not(:last-child)::after { top: calc(100% + .35rem); }
     }
   </style>
+  <style>
+    /* Core section link in the nav */
+    .nav-links a[href="#decisions"] { color: var(--teal); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+    .nav-links a[href="#decisions"]:hover { color: var(--ink); }
+    @media (max-width: 720px) { .nav-links a[href="#decisions"] { display: inline-block; } }
+  </style>
 </head>
 
 <body class="sv">
