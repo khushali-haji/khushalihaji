@@ -591,6 +591,35 @@
       border-bottom: 2px solid var(--ink);
     }
 
+
+    /* Cover runs edge to edge, TLDR and details sit below it (as on SlideVault) */
+    .cl-hero-head { padding: 56px 0 0; }
+    .cl-cover { position: relative; width: 100%; margin: 0 0 3.5rem; container-type: inline-size; min-height: 41.667vw; opacity: 0; animation: fadeUp 0.9s 0.3s forwards; }
+    @media (min-width: 900px) and (min-aspect-ratio: 1/1) { .cl-cover { min-height: max(41.667vw, calc(100svh - 56px)); } }
+    .cl-band { position: absolute; inset: 0; overflow: hidden; }
+    .cl-band img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cl-stage { position: absolute; left: 0; right: 0; height: 41.667cqw; top: max(0px, calc((100% - 41.667cqw) / 2)); }
+    .cl-l { position: absolute; translate: 0 calc(var(--cl-y, 0px) * var(--sp, 0) * -1); will-change: translate; }
+    .cl-title { color: #f3f1e8; text-shadow: 0 1px 14px rgba(0,0,0,.25); }
+    .cl-title b { display: block; font: 600 5.2cqw/1 var(--serif, 'Cormorant Garamond', serif); letter-spacing: -.01em; }
+    .cl-title span { display: block; margin-top: .6cqw; font: italic 600 1.7cqw/1.2 var(--serif, 'Cormorant Garamond', serif); color: #cfe3da; }
+    .cl-sc { display: flex; flex-direction: column; border-radius: .7cqw; overflow: hidden; background: #111614; box-shadow: 0 1.6cqw 3.3cqw -1.2cqw rgba(5,30,30,.65); }
+    .cl-sc.cl-in { border-radius: 0 .7cqw .7cqw 0; }
+    .cl-bar { flex: none; height: 1.42cqw; background: #111614; display: flex; align-items: center; gap: .33cqw; padding-left: .66cqw; }
+    .cl-bar i { width: .42cqw; height: .42cqw; border-radius: 50%; background: #6f7a74; }
+    .cl-sc img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+    .cl-phone { background: #0f1514; border-radius: 1.9cqw; padding: .42cqw; box-shadow: 0 1.6cqw 3.3cqw -1.2cqw rgba(5,30,30,.7), 0 0 0 .08cqw rgba(255,255,255,.2); }
+    .cl-phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1.5cqw; }
+    .cl-eval { box-sizing: border-box; padding: 1.1cqw 1.35cqw 1cqw; background: #0e3a38; border: .08cqw solid rgba(233,239,227,.35); border-radius: .6cqw; box-shadow: 0 1.2cqw 2.5cqw -1cqw rgba(5,30,30,.8); color: #f3f1e8; font-family: 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    .cl-eval p { margin: 0 0 .5cqw; font-size: 1.15cqw; font-weight: 600; color: #f0d9a0; }
+    .cl-eval div { display: flex; align-items: center; gap: .7cqw; margin-top: .5cqw; font-size: 1.1cqw; }
+    .cl-eval span { width: 3.4cqw; color: rgba(243,241,232,.8); }
+    .cl-eval i { display: block; height: .5cqw; border-radius: .1cqw; background: rgba(243,241,232,.3); }
+    .cl-eval i.hi { background: #f3f1e8; }
+    .cl-eval b { font-weight: 600; font-size: 1.3cqw; }
+    @media (prefers-reduced-motion: reduce) { .cl-l { translate: none; } }
+    .hero.cl-hero-body { padding-top: 0; }
+
     .hero-title {
       font-family: var(--serif);
       font-weight: 600;
@@ -2891,9 +2920,23 @@
   </nav>
 
   <!-- ============ 0. HERO SECTION ============ -->
-  <header class="hero wrap" id="top">
-    <!-- Typewriter title will fill in here -->
-    <h1 class="hero-title" id="heroTitle" style="min-height: 1.1em; animation: fadeUp 0.8s 0.4s forwards;"></h1>
+  <header class="cl-hero-head" id="top">
+    <h1 class="sr-only">Conflict Lens</h1>
+  </header>
+
+  <figure class="cl-cover" role="img" aria-label="Conflict Lens. A map-first briefing from a single news article. The input, analyzing and briefing screens on desktop and the briefing on a phone, over a topographic map. AI eval on 38 articles: sections passed rose from 44% to 63%.">
+    <div class="cl-band" aria-hidden="true"><img src="Images/hero-conflict-lens-bg.webp" alt="" width="2400" height="1000"></div>
+    <div class="cl-stage" aria-hidden="true">
+      <div class="cl-l cl-title" data-p="0.10" style="left:5.333cqw;top:2.167cqw"><b>Conflict Lens</b><span>A map-first briefing from a single news article</span></div>
+      <div class="cl-l cl-sc" data-p="0.05" style="left:5.000cqw;top:13.958cqw;width:32.500cqw;height:19.708cqw;z-index:1"><div class="cl-bar"><i></i><i></i><i></i></div><img src="Images/hero-deck-input.png" alt="" loading="eager"></div>
+      <div class="cl-l cl-sc " data-p="0.04" style="left:40.833cqw;top:6.667cqw;width:46.667cqw;height:23.333cqw;z-index:3"><div class="cl-bar"><i></i><i></i><i></i></div><img src="Images/hero-deck-briefing.png" alt="" loading="eager"></div>
+      <div class="cl-l cl-sc " data-p="0.16" style="left:23.333cqw;top:22.083cqw;width:25.833cqw;height:16.000cqw;z-index:2"><div class="cl-bar"><i></i><i></i><i></i></div><img src="Images/hero-deck-loading.png" alt="" loading="eager"></div>
+      <div class="cl-l cl-eval" data-p="0.20" style="left:52.083cqw;top:25.833cqw;width:17.917cqw;z-index:4"><p>AI eval, 38 articles</p><div><span>Before</span><i style="width:35%"></i><b>44%</b></div><div><span>After</span><i class="hi" style="width:50%"></i><b>63%</b></div></div>
+      <div class="cl-l cl-phone" data-p="0.26" style="left:82.500cqw;top:12.917cqw;width:12.500cqw;height:27.083cqw;z-index:5"><img src="Images/hero-deck-mobile.png" alt="" loading="eager"></div>
+    </div>
+  </figure>
+
+  <div class="hero wrap cl-hero-body" role="region" aria-label="Overview">
     <p class="hero-oneliner" id="heroOneliner" style="animation: fadeUp 0.8s 0.8s forwards;">
       <strong>TLDR:</strong> When an international conflict breaks, a single news article leaves out the map, the
       history and the outlet's slant, so readers piece it together across a dozen tabs. Designed and built Conflict
@@ -2921,55 +2964,6 @@
       <div class="meta-item">
         <span class="meta-label">AI eval</span>
         <a class="meta-val meta-link" href="#eval">38 articles<br>(44% to 63% passed)</a>
-      </div>
-    </div>
-
-    <!-- Screens deck: home screen, loading screen, and two coming-soon
-         placeholders (Briefing screen, mobile). Fanned at rest; hover/click
-         grows and lifts the whole hand; hovering one card grows just that
-         card further. See .o2-* rules above. -->
-    <div class="o2-breakout" style="animation: fadeUp 0.8s 1.15s forwards;">
-      <div class="o2-stage" id="o2Stage">
-        <span class="o2-hint">Hover or click to lean in</span>
-        <div class="o2-deck">
-
-          <div class="o2-card phone c-mobile">
-            <div class="o2-phone-body">
-              <div class="o2-phone-notch"></div>
-              <div class="o2-phone-screen">
-                <img width="986" height="1346" src="Images/hero-deck-mobile.png"
-                  alt="Conflict Lens on mobile, the lead-up events timeline sheet slid up over the map" loading="lazy">
-              </div>
-            </div>
-            <span class="o2-tag">Mobile</span>
-          </div>
-
-          <div class="o2-card desktop c-home">
-            <div class="o2-card-inner">
-              <div class="o2-mini-chrome"><span></span><span></span><span></span></div>
-              <img src="Images/hero-deck-input.png" alt="Conflict Lens home screen" loading="lazy">
-            </div>
-            <span class="o2-tag">01 &mdash; Input</span>
-          </div>
-
-          <div class="o2-card desktop c-loading">
-            <div class="o2-card-inner">
-              <div class="o2-mini-chrome"><span></span><span></span><span></span></div>
-              <img src="Images/hero-deck-loading.png" alt="Conflict Lens loading screen" loading="lazy">
-            </div>
-            <span class="o2-tag">02 &mdash; Analyzing</span>
-          </div>
-
-          <div class="o2-card desktop c-placeholder">
-            <div class="o2-card-inner">
-              <div class="o2-mini-chrome"><span></span><span></span><span></span></div>
-              <img width="2859" height="1335" src="Images/hero-deck-briefing.png"
-                alt="Conflict Lens briefing dashboard, showing the map, key details, incident summary, and lead-up events timeline">
-            </div>
-            <span class="o2-tag">03 &mdash; Briefing</span>
-          </div>
-
-        </div>
       </div>
     </div>
 
@@ -3003,7 +2997,7 @@
         </div>
       </div>
     </div>
-  </header>
+  </div>
 
   <!-- ============ MAIN CONTENT ============ -->
   <main class="wrap">
@@ -3834,6 +3828,7 @@
     (function typewriter() {
       const titleText = "Conflict Lens";
       const titleEl = document.getElementById('heroTitle');
+      if (!titleEl) return;
       let i = 0;
 
       function tick() {
@@ -4139,6 +4134,24 @@
         window.addEventListener('resize', sync);
         sync();
       });
+    })();
+  
+    // Cover parallax: each layer drifts at its own speed as the page scrolls
+    (function () {
+      var cover = document.querySelector('.cl-cover');
+      if (!cover || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var layers = cover.querySelectorAll('.cl-l');
+      layers.forEach(function (l) { l.style.setProperty('--sp', l.dataset.p); });
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var y = Math.min(window.scrollY, window.innerHeight * 1.2);
+        cover.style.setProperty('--cl-y', y + 'px');
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
     })();
   </script>
 </body>
