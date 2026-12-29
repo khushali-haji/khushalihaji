@@ -6,14 +6,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Khushali Haji, AI Product Design &amp; UX Research</title>
   <meta name="description"
-    content="Researcher by heart, designer by consequence. Building AI-native products that make complex systems legible. Former journalist and urban designer, based in New York.">
+    content="Khushali Haji is a product designer and UX researcher in New York, designing AI-native and civic products.">
+
+  <link rel="canonical" href="https://khushali-haji.github.io/khushalihaji/">
 
   <!-- Open Graph / link previews (iMessage, Slack, LinkedIn, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://khushali-haji.github.io/khushalihaji/">
   <meta property="og:title" content="Khushali Haji, AI Product Design &amp; UX Research">
   <meta property="og:description"
-    content="Researcher by heart, designer by consequence. Building AI-native products that make complex systems legible. Former journalist and urban designer, based in New York.">
+    content="Khushali Haji is a product designer and UX researcher in New York, designing AI-native and civic products.">
   <meta property="og:image" content="https://khushali-haji.github.io/khushalihaji/images/KH_About.jpg">
   <meta property="og:image:width" content="1500">
   <meta property="og:image:height" content="1300">
@@ -21,10 +23,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Khushali Haji, AI Product Design &amp; UX Research">
   <meta name="twitter:description"
-    content="Researcher by heart, designer by consequence. Building AI-native products that make complex systems legible. Former journalist and urban designer, based in New York.">
+    content="Khushali Haji is a product designer and UX researcher in New York, designing AI-native and civic products.">
   <meta name="twitter:image" content="https://khushali-haji.github.io/khushalihaji/images/KH_About.jpg">
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,700;1,900&family=Space+Grotesk:wght@700&family=Bebas+Neue&family=Inter:wght@200;300;400;600&family=Caveat:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Libre+Franklin:wght@400;500;600&family=Playfair+Display:ital,wght@1,700;1,900&family=Space+Grotesk:wght@700&family=Bebas+Neue&family=Inter:wght@200;300;400;600&family=Caveat:wght@400;600&display=swap"
     rel="stylesheet">
   <style>
     *,
@@ -84,7 +86,7 @@
       /* darker gold for small text on paper (the bright yellow is ~2.3:1) */
       --yellow-text: #735900;
       --serif: 'Cormorant Garamond', Georgia, serif;
-      --mono: 'DM Mono', monospace;
+      --mono: 'Libre Franklin', sans-serif;
     }
 
     html,
@@ -266,7 +268,7 @@
       color: var(--yellow);
     }
 
-    /* Right-side parent links — DM Mono, uppercase */
+    /* Right-side parent links — Libre Franklin, uppercase */
     .nav-menu {
       display: flex;
       align-items: center;
@@ -903,6 +905,28 @@
       margin-bottom: 0;
     }
 
+    .hero-body a {
+      color: inherit;
+      text-decoration: none;
+      background: linear-gradient(rgba(24, 21, 18, .28), rgba(24, 21, 18, .28)) 0 100% / 100% 1px no-repeat;
+      padding-bottom: 2px;
+    }
+    .hero-body a:hover, .hero-body a:focus-visible {
+      background: linear-gradient(#181512, #181512) 0 100% / 100% 2px no-repeat;
+      animation: wp-draw .45s ease;
+    }
+    @keyframes wp-draw {
+      from { background-size: 0 2px; }
+      to { background-size: 100% 2px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-body a:hover, .hero-body a:focus-visible { animation: none; } }
+    .hero-body .hero-ask {
+      background: linear-gradient(transparent 30%, rgba(201, 162, 39, .38) 30%, rgba(201, 162, 39, .38) 72%, transparent 72%);
+      padding: 0 .12em;
+      margin: 0 -.12em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
     /* Faint yellow highlight on key phrases */
     .hero-body mark {
       background: rgba(201, 162, 39, 0.22);
@@ -1190,6 +1214,19 @@
       letter-spacing: 0;
       margin-top: 0.5rem;
     }
+
+    .project-title .pt-private {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.42em;
+      letter-spacing: 0;
+      color: #a8452f;
+      margin-top: 0.45rem;
+    }
+
+    .project-title .pt-lock { display: inline-block; vertical-align: -0.12em; margin-right: .2em; }
 
     .project-desc {
       font-family: var(--serif);
@@ -1764,6 +1801,15 @@
     }
 
 
+    /* Narrow desktop windows and mouse-driven tablets: hug the tagline so the invite hangs off
+       Storyteller, like it does on phones, instead of off the far edge of a wide column. */
+    @media (pointer: fine) and (min-width: 761px) and (max-width: 1280px) {
+      .words-row {
+        width: fit-content;
+      }
+    }
+
+
     /* ─── Construction notice modal ────────────────────────────────────────── */
 
     body.modal-open {
@@ -1897,13 +1943,37 @@
   <style>
 
     /* quiet project label: a small handwritten note above the title, like the section label */
-    .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .55); margin-bottom: .15rem; }
+    .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .66); margin-bottom: .15rem; }
 
     /* Side by side, every title reserves two lines so descriptions start level */
     @media (min-width: 561px) {
       .projects-grid .project-title { line-height: 1.2; min-height: calc(2.4em + 30px); }
     }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://khushali-haji.github.io/khushalihaji/#person",
+        "name": "Khushali Haji",
+        "jobTitle": "Product Designer and UX Researcher",
+        "description": "Product designer and UX researcher in New York, designing AI-native and civic products.",
+        "address": { "@type": "PostalAddress", "addressLocality": "New York", "addressRegion": "NY", "addressCountry": "US" },
+        "url": "https://khushali-haji.github.io/khushalihaji/",
+        "sameAs": ["https://linkedin.com/in/khushali-haji", "https://github.com/khushali-haji"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Khushali Haji",
+        "url": "https://khushali-haji.github.io/khushalihaji/",
+        "author": { "@id": "https://khushali-haji.github.io/khushalihaji/#person" }
+      }
+    ]
+  }
+  </script>
+  <noscript><style>.hero-name { opacity: 1; }</style></noscript>
 </head>
 
 <body>
@@ -1955,7 +2025,7 @@
         aria-label="Pause animation"><img src="pics.gif" alt=""></span>
       <span class="gif-ring" aria-hidden="true"></span>
       <div class="hero-words-col">
-        <p class="hero-name" id="heroName" role="heading" aria-level="1" aria-label="Hi, I'm Khushali"></p>
+        <p class="hero-name" id="heroName" role="heading" aria-level="1"><strong>Hi,</strong> I'm Khushali.<span class="sr-only"> Product designer and UX researcher in New York City.</span></p>
         <div class="words-row">
           <span class="word-trigger" data-key="research" role="button" tabindex="0" aria-expanded="false" aria-label="Researcher: show what this means to me">Researcher.</span>
           <span class="word-trigger" data-key="design" role="button" tabindex="0" aria-expanded="false" aria-label="Designer: show what this means to me">Designer.</span>
@@ -1971,13 +2041,15 @@
         </div>
       </div>
       <div class="hero-body">
-        <p>I am a <strong>researcher</strong> by heart, and a <strong>designer</strong> by consequence of finding ways
-          to fill those gaps. Based in <strong>New York City</strong>, I research, design, and build
-          <strong>AI-native</strong> products that make complex systems legible, especially for people underserved by
-          existing technology.</p>
-        <p>My work has taken me from informal settlements in India to forests marked for carbon credits in Liberia, and
+        <p>A <strong>researcher</strong> by heart, and a <strong>designer</strong> by consequence of filling
+          the gaps I find. Based in <strong>New York City</strong>, I'm seeking <strong class="hero-ask">product design and UX
+          roles</strong> where I research, design, and use AI-native workflows to build digital products. I bring
+          systems thinking to complex design challenges and
+          <a href="https://en.wikipedia.org/wiki/Wicked_problem" target="_blank" rel="noopener"><strong>wicked problems</strong><span class="sr-only"> (opens in a new tab)</span></a>,
+          always working within business goals and constraints.</p>
+        <p>My work has taken me from informal settlements in India to forests marked for carbon credits in Liberia,
           from policy reporting in New York to AI products for conflict researchers. Trained as an <strong>urban
-            designer</strong> and retrained as a <strong>journalist</strong>, I now bring those instincts into
+            designer</strong>, retrained as a <strong>journalist</strong>, I bring a fact-checker's eye for accuracy and close understanding of the user's context to
           <strong>UX, product design, and public-interest technology</strong>.
         </p>
       </div>
@@ -1993,68 +2065,68 @@
   <section class="featured" id="featured" aria-labelledby="featuredLabel">
     <p class="section-label reveal" id="featuredLabel" role="heading" aria-level="2">Featured Projects</p>
     <div class="projects-grid">
-      <a class="project-card reveal" href="case-studies/conflict-lens.html">
+      <a class="project-card reveal" href="case-studies/conflict-lens.html" aria-labelledby="pt-conflict-lens" aria-describedby="pd-conflict-lens">
         <div class="project-media"><img src="images/card-conflict-lens-v8.jpg" alt="Conflict Lens briefing dashboard: a map of Baghdad with key details, an incident summary and a lead-up events timeline" loading="lazy"></div>
         
-        <h3 class="project-title"><span class="t-num">No. 1</span>Conflict Lens</h3>
-        <p class="project-desc">Turns a single news article into a geo-referenced, bias-aware conflict briefing that synthesizes location, actors, history, and source slant in one view.</p>
+        <h3 class="project-title"><span class="t-num">No. 1</span><span id="pt-conflict-lens">Conflict Lens</span></h3>
+        <p class="project-desc" id="pd-conflict-lens">An AI tool that turns a conflict article into a mapped, bias-aware, historically contextualized briefing, lifting eval scores from 44% to 63% via error analysis.</p>
         <div class="project-tags">
           <span class="tag">Product Design</span>
           <span class="tag">Geospatial</span>
           <span class="tag">AI Eval &amp; Error Analysis</span>
         </div>
       </a>
-      <a class="project-card reveal" href="case-studies/slidevault.html">
+      <a class="project-card reveal" href="case-studies/slidevault.html" aria-labelledby="pt-slidevault" aria-describedby="pd-slidevault">
         <div class="project-media"><img src="images/card-slidevault-v10.jpg" alt="SlideVault cover: the search screen on desktop, in dark mode and on a phone, with a draft deck panel" loading="lazy"></div>
         
-        <h3 class="project-title"><span class="t-num">No. 2</span>SlideVault</h3>
-        <p class="project-desc">A platform where M Moser's proposal team uses AI and smart search to find slides from 45 years of presentations and assemble new decks.</p>
+        <h3 class="project-title"><span class="t-num">No. 2</span><span id="pt-slidevault">SlideVault</span></h3>
+        <p class="project-desc" id="pd-slidevault">A search platform that surfaces slides buried in 45 years of M Moser presentations, using AI and smart search, ready to assemble into new decks.</p>
         <div class="project-tags">
           <span class="tag">Product Building</span>
           <span class="tag">UX Design</span>
           <span class="tag">Agentic Search &amp; Workflows</span>
         </div>
       </a>
-      <a class="project-card reveal" href="case-studies/ghar-se.html">
+      <a class="project-card reveal" href="case-studies/ghar-se.html" aria-labelledby="pt-ghar-se" aria-describedby="pn-ghar-se pd-ghar-se">
         <div class="project-media is-whole no-drift" style="--media-bg:#1a1410"><img src="images/card-ghar-se-v2.jpg" alt="Ghar Se logo in white over shelves of khakhra and snacks in a home in Ahmedabad" loading="lazy"></div>
 
-        <h3 class="project-title"><span class="t-num">No. 3</span>Ghar Se</h3>
-        <p class="project-desc">A chat assistant that helps women in India who sell homemade food create professional marketing content.</p>
+        <h3 class="project-title"><span class="t-num">No. 3</span><span id="pt-ghar-se">Ghar Se</span><span class="pt-private" id="pn-ghar-se"><svg class="pt-lock" viewBox="0 0 18 20" width="1.05em" height="1.15em" aria-hidden="true"><g transform="rotate(-7 9 11)"><path d="M5.1 8.6C4.9 6.2 5 3.1 8.6 2.5c3.6-.5 4.5 2.4 4.3 5.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.4 9.3c3.8-.5 8.9-.6 13.2-.1.4 2.7.5 5.5.1 8.4-4.1.6-8.8.5-13 .1-.5-2.8-.5-5.6-.3-8.4z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M9.1 11.9c-1.1.1-1.5 1.5-.6 2.2.3.3.3.9.2 1.6.4.2.9.1 1.1-.1-.1-.7-.1-1.2.2-1.5.9-.8.4-2.1-.9-2.2z" fill="#faf8f3"/></g></svg>Email for access</span></h3>
+        <p class="project-desc" id="pd-ghar-se">A platform for Indian women selling homemade food, whose chat assistant designs marketing assets in their own language. Shaped by 6 interviews and usability tests.</p>
         <div class="project-tags">
           <span class="tag">Product Design &amp; Strategy</span>
           <span class="tag">UX Research</span>
           <span class="tag">Image Gen</span>
         </div>
       </a>
-      <a class="project-card reveal" href="case-studies/fin-lit-ed.html">
+      <a class="project-card reveal" href="case-studies/fin-lit-ed.html" aria-labelledby="pt-fin-lit" aria-describedby="pd-fin-lit">
         <div class="project-media"><img src="images/card-fin-lit-ed-v10.jpg" alt="The interactive 3D map of US states from the Fin-Lit case study, with a Texas tooltip showing vulnerability and financial-strain figures" loading="lazy"></div>
         
-        <h3 class="project-title"><span class="t-num">No. 4</span>Fin-Lit Education<span class="pt-sub">
+        <h3 class="project-title"><span class="t-num">No. 4</span><span id="pt-fin-lit">Fin-Lit Education</span><span class="pt-sub">
             <p>(A Data Analysis)</p>
           </span></h3>
-        <p class="project-desc">A data-backed case for a financial literacy education app that personalizes learning by income group, state, immigration status, age and community.</p>
+        <p class="project-desc" id="pd-fin-lit">A case for a micro-learning app that adapts to each learner, built on 50,000+ survey responses showing why one-size-fits-all financial literacy fails.</p>
         <div class="project-tags">
           <span class="tag">Product Strategy</span>
           <span class="tag">Data Viz</span>
           <span class="tag">Research</span>
         </div>
       </a>
-      <a class="project-card reveal" href="case-studies/excalidraw-attribution.html">
+      <a class="project-card reveal" href="case-studies/excalidraw-attribution.html" aria-labelledby="pt-excalidraw" aria-describedby="pd-excalidraw">
         <div class="project-media is-whole" style="--media-bg:#fff"><img src="images/card-excalidraw.jpg" alt="Annotated before and after of the Excalidraw export dialog, with notes on the added formats, aspect ratios and default attribution mark" loading="lazy"></div>
         
-        <h3 class="project-title"><span class="t-num">No. 5</span>Made with Excalidraw</h3>
-        <p class="project-desc">Product design and strategy for Excalidraw, an open source whiteboard. A removable credit on shared drawings helps the team measure its reach.</p>
+        <h3 class="project-title"><span class="t-num">No. 5</span><span id="pt-excalidraw">Made with Excalidraw</span></h3>
+        <p class="project-desc" id="pd-excalidraw">A design strategy that adds a removable credit to shared drawings, so Excalidraw's team can see and expand how far its work travels.</p>
         <div class="project-tags">
           <span class="tag">UX Design</span>
           <span class="tag">Open Source</span>
           <span class="tag">Product Strategy</span>
         </div>
       </a>
-      <a class="project-card reveal" href="case-studies/st-joes-hoes.html">
+      <a class="project-card reveal" href="case-studies/st-joes-hoes.html" aria-labelledby="pt-st-joes" aria-describedby="pd-st-joes">
         <div class="project-media"><img src="images/card-st-joes-hoes.jpg" alt="The residents of St. Joseph’s gathered around the communal dinner table" loading="lazy"></div>
         
-        <h3 class="project-title"><span class="t-num">No. 6</span>St. Joe's Hoes</h3>
-        <p class="project-desc">A documentary on immigration and housing insecurity in NYC, premiered at Woodstock Film Festival.</p>
+        <h3 class="project-title"><span class="t-num">No. 6</span><span id="pt-st-joes">St. Joe's Hoes</span></h3>
+        <p class="project-desc" id="pd-st-joes">A documentary on immigration and housing insecurity in NYC, premiered at the Woodstock Film Festival and awarded a Special Jury Mention.</p>
         <div class="project-tags">
           <span class="tag">Storytelling</span>
           <span class="tag">Documentary Film-making</span>
@@ -2287,14 +2359,14 @@
     const FONTS = {
       research: [
         { f: "'Playfair Display',serif", w: "700", style: "italic", size: 20 },
-        { f: "'DM Mono',monospace", w: "500", style: "normal", size: 13 },
+        { f: "'Libre Franklin', sans-serif", w: "500", style: "normal", size: 13 },
         { f: "'Cormorant Garamond',serif", w: "600", style: "italic", size: 22 },
         { f: "'Bebas Neue',sans-serif", w: "400", style: "normal", size: 26 },
         { f: "'Space Grotesk',sans-serif", w: "700", style: "normal", size: 16 },
       ],
       design: [
         { f: "'Bebas Neue',sans-serif", w: "400", style: "normal", size: 32 },
-        { f: "'DM Mono',monospace", w: "500", style: "normal", size: 13 },
+        { f: "'Libre Franklin', sans-serif", w: "500", style: "normal", size: 13 },
         { f: "'Space Grotesk',sans-serif", w: "700", style: "normal", size: 18 },
         { f: "'Cormorant Garamond',serif", w: "600", style: "italic", size: 24 },
         { f: "'Playfair Display',serif", w: "700", style: "italic", size: 20 },
@@ -2302,7 +2374,7 @@
       storytelling: [
         { f: "'Playfair Display',serif", w: "900", style: "italic", size: 20 },
         { f: "'Cormorant Garamond',serif", w: "300", style: "italic", size: 24 },
-        { f: "'DM Mono',monospace", w: "500", style: "normal", size: 12 },
+        { f: "'Libre Franklin', sans-serif", w: "500", style: "normal", size: 12 },
         { f: "'Space Grotesk',sans-serif", w: "700", style: "normal", size: 16 },
         { f: "'Bebas Neue',sans-serif", w: "400", style: "normal", size: 30 },
       ]
@@ -2427,8 +2499,13 @@
 
       const strong = document.createElement('strong');
       const textNode = document.createTextNode('');
+      heroNameEl.textContent = ''; // the static HTML copy is for crawlers and no-JS; replay it as a typewriter
       heroNameEl.appendChild(strong);
       heroNameEl.appendChild(textNode);
+      const roleNote = document.createElement('span'); // read by screen readers and crawlers, not shown
+      roleNote.className = 'sr-only';
+      roleNote.textContent = ' Product designer and UX researcher in New York City.';
+      heroNameEl.appendChild(roleNote);
 
       let i = 0;
       const total = boldText.length + lightText.length;
