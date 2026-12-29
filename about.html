@@ -9,7 +9,7 @@
        still reads as a finished document if the script never runs. -->
   <script>document.documentElement.classList.add('js');</script>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@1,400;1,700&family=Inter:ital,wght@0,200;0,300;0,400;0,600;1,400;1,700&family=Caveat:wght@400;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Libre+Franklin:wght@400;500;600&family=Playfair+Display:ital,wght@1,400;1,700&family=Inter:ital,wght@0,200;0,300;0,400;0,600;1,400;1,700&family=Caveat:wght@400;600&display=swap"
     rel="stylesheet">
   <style>
     *,
@@ -26,7 +26,7 @@
       --teal: #1a6b6b;
       --yellow: #c9a227;
       --serif: 'Cormorant Garamond', Georgia, serif;
-      --mono: 'DM Mono', monospace;
+      --mono: 'Libre Franklin', sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
       /* half the space between two sections (each section pads its top and bottom by this); grows
          with the page width instead of the window height, so tall windows do not get huge gaps */
@@ -381,7 +381,7 @@
       color: var(--yellow);
     }
 
-    /* Right-side parent links — DM Mono, uppercase */
+    /* Right-side parent links — Libre Franklin, uppercase */
     .nav-menu {
       display: flex;
       align-items: center;
@@ -2282,7 +2282,7 @@
       var triggers = document.querySelectorAll('.word-trigger');
 
       var SERIF = "'Cormorant Garamond',serif", PLAYFAIR = "'Playfair Display',serif",
-        MONO = "'DM Mono',monospace", SANS = "'Inter',sans-serif", HAND = "'Caveat',cursive";
+        MONO = "'Libre Franklin', sans-serif", SANS = "'Inter',sans-serif", HAND = "'Caveat',cursive";
       var fonts = [
         { f: PLAYFAIR, w: '700', style: 'italic', size: 23 },
         { f: SANS, w: '600', style: 'normal', size: 18 },

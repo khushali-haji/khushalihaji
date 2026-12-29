@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FinEd, State Financial Vulnerability Map (NFCS 2009 to 2024)</title>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Libre+Franklin:wght@400;500;600&family=Inter:wght@300;400;600;700&display=swap"
     rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/deck.gl@8.9.35/dist.min.js"></script>
@@ -50,7 +50,7 @@
       --blueprint: #e0e6e3;
       /* Light blueprint map base */
       --serif: 'Cormorant Garamond', Georgia, serif;
-      --mono: 'DM Mono', monospace;
+      --mono: 'Libre Franklin', sans-serif;
       --sans: 'Inter', sans-serif;
       --transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2128,7 +2128,7 @@
   <script>
     (function () {
       const N = window.NFCS_NARR, S1 = N.section1, S2 = N.section2;
-      const AX = { color: '#5b554d', fontFamily: 'DM Mono', fontSize: 10 };
+      const AX = { color: '#5b554d', fontFamily: 'Libre Franklin', fontSize: 10 };
       const TEAL = '#1a6b6b', RED = '#b5562f', AMBER = '#c9a227', GREY = '#dfe4e1';
       const GCOL = { Lower: '#b5562f', Middle: '#c9a227', Higher: '#1a6b6b' };
 
@@ -2157,14 +2157,14 @@
           silent: true, symbol: 'none', data: [{ yAxis: 100 }],
           lineStyle: { color: '#8a857d', type: 'solid', width: 1.4 },
           // mid-chart, just above the line: the ends are where the series cross it
-          label: { formatter: '2009 level = 100', color: '#8a857d', fontFamily: 'DM Mono', fontSize: 10, position: 'insideMiddleTop' }
+          label: { formatter: '2009 level = 100', color: '#8a857d', fontFamily: 'Libre Franklin', fontSize: 10, position: 'insideMiddleTop' }
         };
         series[0].markArea = {
           silent: true, itemStyle: { color: 'rgba(181,86,47,0.07)' },
           data: [[{ xAxis: '2021' }, { xAxis: '2024' }]],
           label: {
             show: true, position: 'insideLeft', distance: 8, formatter: reversalText(), offset: reversalOffset(), color: '#b5562f',
-            fontFamily: 'DM Mono', fontSize: 10, backgroundColor: '#fcfbf6', padding: [3, 5], borderRadius: 2
+            fontFamily: 'Libre Franklin', fontSize: 10, backgroundColor: '#fcfbf6', padding: [3, 5], borderRadius: 2
           }
         };
         c.setOption({
@@ -2191,7 +2191,7 @@
         const part = [W.participated[i], NW.participated[i]];
         const offn = [W.offered_not[i], NW.offered_not[i]];
         const noff = [W.not_offered[i], NW.not_offered[i]];
-        const lab = { show: true, formatter: p => p.value >= 4 ? p.value + '%' : '', color: '#fff', fontFamily: 'DM Mono', fontSize: 11, fontWeight: 600 };
+        const lab = { show: true, formatter: p => p.value >= 4 ? p.value + '%' : '', color: '#fff', fontFamily: 'Libre Franklin', fontSize: 11, fontWeight: 600 };
         const narrow = isNarrow(document.getElementById('s2'));
         // On a phone the thin amber slice cannot hold its own number, so it sits just above the bar
         const amberLab = narrow ? { ...lab, position: 'top', distance: 3, color: '#8a6d12' } : { ...lab, color: '#5b4a1f' };
