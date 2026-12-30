@@ -7,6 +7,18 @@
   <title>About — Khushali Haji</title>
   <meta name="description" content="Khushali Haji's path from urban design and journalism to product design and UX research, with work in India, Liberia and New York.">
   <link rel="canonical" href="https://khushali-haji.github.io/khushalihaji/about.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://khushali-haji.github.io/khushalihaji/about.html">
+  <meta property="og:title" content="About — Khushali Haji">
+  <meta property="og:description" content="Khushali Haji's path from urban design and journalism to product design and UX research, with work in India, Liberia and New York.">
+  <meta property="og:image" content="https://khushali-haji.github.io/khushalihaji/images/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Khushali Haji, product designer and UX researcher, with a portrait">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — Khushali Haji">
+  <meta name="twitter:description" content="Khushali Haji's path from urban design and journalism to product design and UX research, with work in India, Liberia and New York.">
+  <meta name="twitter:image" content="https://khushali-haji.github.io/khushalihaji/images/og-share.jpg">
   <!-- Gate every "hidden until revealed" state on JS being alive, so the page
        still reads as a finished document if the script never runs. -->
   <script>document.documentElement.classList.add('js');</script>
@@ -1087,8 +1099,16 @@
       grid-template-columns: minmax(110px, 150px) 1fr;
       gap: 1.4rem;
       align-items: baseline;
-      padding: 1.1rem 0;
-      border-top: 1px solid rgba(24, 21, 18, 0.14);
+      padding: 1.35rem 0;
+      border-top: 1px solid rgba(24, 21, 18, 0.26);
+    }
+
+    /* Row labels: bigger and darker, so the left edge scans */
+    .kit-row .meta {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: #0a3d3d;
     }
 
     .chips {
@@ -1097,22 +1117,32 @@
       gap: 0.5rem;
     }
 
+    /* Values: sturdier sans, near-black */
     .kit-text {
-      font-size: 17px;
-      line-height: 1.7;
-      color: rgba(24, 21, 18, 0.85);
+      font-family: 'Libre Franklin', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: #181512;
       max-width: 720px;
     }
 
-    /* Core skills: the few things to remember, so they get the weight */
+    .kit-text strong { font-weight: 600; }
+
+    /* Tools, in short labelled lines */
+    .kit-groups { display: grid; gap: 0.55rem; max-width: 840px; }
+    .kit-groups .kit-text { display: grid; grid-template-columns: 96px 1fr; gap: 0.9rem; }
+    .kit-groups .kit-text strong { color: #0a3d3d; }
+
+    /* Core skills: outlined tags, same family as the project card tags */
     .tag.tag-core {
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.06em;
-      color: var(--paper);
-      background: #0a3d3d;
-      border-color: #0a3d3d;
-      padding: 0.5em 0.9em;
+      color: #0a3d3d;
+      background: rgba(26, 107, 107, 0.08);
+      border-color: rgba(26, 107, 107, 0.45);
+      padding: 0.45em 0.8em;
     }
 
     .tag {
@@ -1287,6 +1317,8 @@
         gap: 0.7rem;
       }
 
+      .kit-groups .kit-text { grid-template-columns: 1fr; gap: 0.1rem; }
+
       .projects-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -1338,7 +1370,7 @@
         top: calc(var(--ah) * 0.85 - 0.5em);
       }
 
-      /* Featured projects: two columns, Conflict Lens + Fin-Lit, then St. Joe's + Excalidraw */
+      /* Featured projects: two columns, Conflict Lens + SlideVault, then Ghar Se + St. Joe's */
       .projects-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -1810,6 +1842,8 @@
     }
     /* ─── Featured Projects: same cards as the case study pages ─── */
     .wrap > .section-label { font-size: clamp(26px, 2.6vw, 36px); }
+    /* Toolkit + Featured Projects headings: same small, light size as the homepage */
+    #toolkit > .section-label, #featured > .section-label { font-size: clamp(16px, 1.6vw, 20px); }
     #featured .section-label { margin-bottom: 1.4rem; }
     #featured .project-card { background: #fffdf9; padding: 1.8rem 1.6rem; }
     #featured .project-media img { top: 0; height: 100%; transform: none; }
@@ -1817,6 +1851,9 @@
     #featured .project-media.is-whole img { position: static; height: auto; }
     #featured .project-title { font-size: clamp(22px, 2.1vw, 28px); line-height: 1.2; margin-bottom: 1.2rem; }
     #featured .project-title .t-num { display: block; font-family: 'Caveat', cursive; font-weight: 400; font-size: 17px; letter-spacing: .01em; color: rgba(24, 21, 18, .55); margin-bottom: .15rem; }
+    #featured .project-media.no-drift img { transform: none; }
+    #featured .project-title .pt-private { display: block; font-family: 'Inter', sans-serif; font-style: italic; font-weight: 400; font-size: 0.42em; letter-spacing: 0; color: #a8452f; margin-top: .45rem; }
+    #featured .project-title .pt-lock { display: inline-block; vertical-align: -0.12em; margin-right: .2em; }
   </style>
   <script src="js/cursor-handoff.js"></script>
 </head>
@@ -1901,63 +1938,53 @@
         supports more species than either habitat alone. People between worlds are no different.</p>
 
       <div class="prose">
-        <p data-reveal style="--d:.16s">While reading fiction was my first love, studying urban design in undergrad
-          changed how I read the
-          stories around me. I saw how economics governed the social fabric of our lives, and how identity, power, and
-          politics were intertwined. I also saw the gap between what gets designed on paper and what actually gets built
-          once corruption and competing interests enter the picture. That pulled me into research and writing, and my
-          essays were recognized by the Berkeley Essay Prize, the CEPT Essay Prize, and Wipro Earthian. It also led me to a fellowship at the World Resources Institute,
-          researching <a href="https://womenstoriesofwate.wixsite.com/kahaanighar" target="_blank" rel="noopener noreferrer">water and sanitation access for women<span class="sr-only"> (opens in a new tab)</span></a> in low-income Muslim neighborhoods in Ahmedabad. From
-          there I moved through editorial fact-checking at a local magazine and scriptwriting with a theater collective.
-          Despite the change in medium, <span class="hl">the need to research and build a public-facing narrative to
-            convey it stayed the same</span>.</p>
+        <p data-reveal style="--d:.14s">While AI has made building cheaper, <strong>it has not made judgment cheaper</strong>. Someone
+          still has to decide the questions worth asking, whose problem is being solved, and how to describe a messy,
+          "wicked" situation precisely enough that a model produces something useful. That is where my work lies. I move
+          between research, data, storytelling, and design, turning what people say and leave unsaid into something <span
+            class="hl">tangible and buildable</span>, wherever technology meets public life.</p>
 
-        <p data-reveal>Seeking a bigger platform, I came to New York City to study journalism at the Newmark Graduate
-          School at CUNY. I specialized in <span class="hl">international reporting and documentary filmmaking</span>,
-          covering immigrant
-          communities across the city. I reported on asylum policy, caste, domestic violence, and cultural displacement
-          for <a href="https://documentedny.com/author/khushali-haji/" target="_blank" rel="noopener noreferrer">Documented<span class="sr-only"> (opens in a new tab)</span></a>, Brooklyn Paper, and <a href="https://centraldesi.beehiiv.com/p/the-complicated-legacy-of-tibetan-art" target="_blank" rel="noopener noreferrer">Central Desi<span class="sr-only"> (opens in a new tab)</span></a>. My <a href="case-studies/st-joes-hoes.html">short
+        <p data-reveal style="--d:.16s">Long before AI, reading fiction taught me how to read characters and layered stories, while studying
+          urban design showed me how to read the non-fiction around me. I saw how economics governed the social fabric of our lives,
+          how identity, power, and politics intertwined. I also saw the gap between what was designed on paper and what
+          got built once corruption and competing interests entered the picture. That pulled me into research and
+          writing, and into a fellowship at the World Resources Institute on
+          <a href="https://womenstoriesofwate.wixsite.com/kahaanighar" target="_blank" rel="noopener noreferrer">water and sanitation access<span class="sr-only"> (opens in a new tab)</span></a> for women in Ahmedabad. From
+          there I moved through fact-checking at an urban design magazine and scriptwriting with a theater collective.
+          Despite the change in medium, <span class="hl">the approach to research through systems thinking, and to build
+            public-facing narratives, remained</span>.</p>
+
+        <p data-reveal>Seeking a bigger platform, I came to New York City to study journalism at CUNY's Newmark
+          Graduate School, specializing in <span class="hl">international reporting and documentary filmmaking</span>.
+          I covered immigrant communities for <a href="https://documentedny.com/author/khushali-haji/" target="_blank" rel="noopener noreferrer">Documented<span class="sr-only"> (opens in a new tab)</span></a> and others, on asylum policy, domestic violence, and cultural displacement. My <a href="case-studies/st-joes-hoes.html">short
             documentary</a> about immigrant women artists received a
           Special Jury Mention at the 2025 Woodstock Film Festival, and my reporting earned the
           <a href="https://www.silurians.org/past-guests-speakers-internal/kushali-haji" target="_blank" rel="noopener noreferrer">Dennis Duggan Award<span class="sr-only"> (opens in a new tab)</span></a>
-          from the Silurians Press Club. I later reported from Liberia with New Narratives,
-          co-reporting two <span class="hl">first-reported investigations</span> into carbon credit markets and foreign
-          business influence,
-          using my outsider identity to build trust with sources who were otherwise hard to reach.</p>
+          from the Silurians Press Club. In Liberia, I co-reported two <span class="hl">first-reported investigations</span>
+          into carbon credit markets and foreign business influence with New Narratives, using my outsider identity to
+          build trust with sources who were otherwise hard to reach. Journalism is where I learned to <strong>verify, listen, and storytell complexity</strong>.</p>
 
         <button type="button" class="read-more" id="readMore" aria-expanded="false" aria-controls="proseMore"><span class="read-more-label">Read more</span></button>
         <div class="prose-more" id="proseMore">
-        <p data-reveal>I wanted now to solve, and not just document. I went back to my design roots. As
-          Research and Engagement Lead with Urbanizer in Varanasi, I conducted
-          <span class="hl">40+ interviews with government officials and residents</span> for an infrastructure
-          initiative serving 140
-          million annual visitors, and co-authored the public report and video that helped support a second round of
-          funding. At <a href="https://onamap.org/" target="_blank" rel="noopener noreferrer">On a Map<span class="sr-only"> (opens in a new tab)</span></a>, I designed the <span class="hl">information architecture</span> for a live,
-          public-facing
+        <p data-reveal>Wanting to solve and not just document, I went back to my design roots. As
+          Research and Engagement Lead with Urbanizer in Varanasi, I ran
+          <span class="hl">40+ interviews with officials and residents</span> for an infrastructure
+          initiative serving 140 million annual visitors, and co-authored the report and video that helped win a second
+          round of funding. At <a href="https://onamap.org/" target="_blank" rel="noopener noreferrer">On a Map<span class="sr-only"> (opens in a new tab)</span></a>, I designed the <span class="hl">information architecture</span> for a live
           conflict-monitoring platform and structured 50+ conflict datasets. At <a href="https://seatatthetablefilm.com/" target="_blank" rel="noopener noreferrer">Seat at the Table<span class="sr-only"> (opens in a new tab)</span></a>, I built the
-          documentary campaign's visual identity and designed content across web, social, and print, creating a path
-          from discovery to registration across 15 screenings.
+          documentary campaign's visual identity and designed content across web, social, and print for 20+ screenings
+          across the U.S.
         </p>
 
-        <p data-reveal>Now, as an AI Native Fellow at Pursuit, I <span class="hl">research, wireframe, prototype, and
+        <p data-reveal>Now, as an AI Product Builder at Pursuit, I <span class="hl">research, wireframe, prototype, and
             ship</span>. I built
-          <a href="case-studies/conflict-lens.html">Conflict Lens</a>, an AI verification tool that maps conflicts and
-          cross-references sources in a researcher
-          dashboard; <a href="case-studies/fin-lit-ed.html">interactive maps and visualizations</a> from 50,000+ survey
-          responses for a financial literacy product;
-          and a multilingual chat assistant that helps lower-income women in India market homemade food in their own
-          language with designed marketing assets. My capstone project, SlideVault, a search platform for M Moser
-          Associates, helps the proposal team surface slides from a 45-year archive and suggests outlines for assembling
-          new decks.
+          <a href="case-studies/conflict-lens.html">Conflict Lens</a>, an AI verification tool improved through AI evals
+          and error analysis; <a href="case-studies/slidevault.html">SlideVault</a>, a search platform for M Moser
+          Associates' 45 years of presentation slides; and <a href="case-studies/ghar-se.html">Ghar Se</a>, a platform for women in India selling
+          homemade food. Each is grounded in user research and iterative prototyping, an urban designer's systems thinking and a
+          reporter's verification, to build AI and digital products people can trust and enjoy.
         </p>
 
-        <p data-reveal>While AI has made building cheaper, <strong>it has not made judgment cheaper</strong>. Someone
-          still has to decide which question is worth asking, whose problem is being solved, which design fits the
-          context, and how to describe a messy, "wicked" situation precisely enough that a model produces something
-          useful. That is where my work lies. I move between research, data, storytelling, and product design, sit with
-          people to understand what's said and what's left unsaid, and turn that into something <span
-            class="hl">tangible and buildable</span>,
-          especially for <span class="hl">emerging markets</span> and where technology meets public life.</p>
         </div>
       </div>
 
@@ -2009,43 +2036,40 @@
   </div>
 
   <!-- 5 · TOOLKIT -->
-  <section class="wrap">
+  <section class="wrap" id="toolkit">
     <h2 class="section-label" data-reveal>Toolkit</h2>
     <div class="kit-row" data-reveal>
       <span class="meta">Core skills</span>
       <div class="chips">
-        <span class="tag tag-core">UX design</span><span class="tag tag-core">UI design</span><span
-          class="tag tag-core">UX research</span><span class="tag tag-core">Information architecture</span><span
-          class="tag tag-core">Prototyping</span><span class="tag tag-core">Agentic UX</span><span
-          class="tag tag-core">AI evals</span><span class="tag tag-core">AI-assisted design engineering</span><span
-          class="tag tag-core">Documentary storytelling</span>
+        <span class="tag tag-core">UX design</span><span class="tag tag-core">UX research</span><span class="tag tag-core">Prototyping</span><span class="tag tag-core">AI evals</span><span class="tag tag-core">Agentic UX</span><span class="tag tag-core">AI-assisted design engineering</span><span class="tag tag-core">Information architecture</span><span class="tag tag-core">UI design</span><span class="tag tag-core">Documentary storytelling</span>
       </div>
     </div>
 
     <div class="kit-row" data-reveal style="--d:.05s">
       <span class="meta">Also</span>
-      <p class="kit-text">Data visualization, design systems, user flows, journey mapping, usability testing,
-        competitive analysis,
-        accessibility (WCAG), brand identity, editorial layout, UX writing, video editing</p>
+      <p class="kit-text"><strong>Usability testing</strong>, <strong>user flows</strong>, <strong>journey mapping</strong>, <strong>design systems</strong>, data visualization, accessibility (WCAG), UX writing,
+        competitive analysis, brand identity, editorial layout, video editing</p>
     </div>
 
     <div class="kit-row" data-reveal style="--d:.05s">
       <span class="meta">Tools</span>
-      <p class="kit-text">Figma, Claude Design, Cursor, Google Antigravity, Google Stitch, GitHub, VS Code, Mapbox,
-        Airtable, Adobe Creative Suite</p>
+      <div class="kit-groups">
+        <p class="kit-text"><strong>Design</strong><span>Figma, FigJam, Miro, Canva, Adobe Creative Suite (Illustrator, Photoshop, InDesign, Premiere Pro)</span></p>
+        <p class="kit-text"><strong>AI &amp; build</strong><span>Claude Code, Cursor, Lovable, Google Antigravity, Google Stitch, GitHub, VS Code, Trello</span></p>
+        <p class="kit-text"><strong>Maps &amp; data</strong><span>Airtable, Excel, Google Sheets, Mapbox, QGIS</span></p>
+      </div>
     </div>
 
     <div class="kit-row" data-reveal>
       <span class="meta">Recognition</span>
-      <p class="kit-text">NYSCA Grant (2025) &middot; Woodstock Film Festival Special Jury Mention (2025) &middot;
-        Dennis
-        Duggan Journalism Award (2024) &middot; Walter Lister International Travel Award (2024) &middot; CEPT
-        Valedictorian (2021)</p>
+      <p class="kit-text"><strong>NYSCA Grant</strong> (2025) &middot; <strong>Woodstock Film Festival Special Jury Mention</strong> (2025) &middot;
+        <strong>Dennis Duggan Journalism Award</strong> (2024) &middot; <strong>Walter Lister International Travel Award</strong> (2024) &middot;
+        <strong>CEPT Valedictorian</strong> (2021) &middot; <strong>CEPT Essay Prize</strong> (2021) &middot; <strong>Berkeley Essay Prize</strong> (2020) &middot; <strong>Wipro Earthian</strong> (2020)</p>
     </div>
 
     <div class="kit-row" data-reveal>
       <span class="meta">Education</span>
-      <p class="kit-text">MA Journalism, CUNY Newmark &middot; B.Des Urban Design, CEPT University</p>
+      <p class="kit-text"><strong>MA Journalism</strong>, CUNY Newmark &middot; <strong>B.Des Urban Design</strong>, CEPT University &middot; <strong>Google UX Design Certificate</strong></p>
     </div>
 
     <div class="kit-row" data-reveal>
@@ -2067,33 +2091,35 @@
           <span class="tag">AI Eval &amp; Error Analysis</span>
         </div>
       </a>
-      <a class="project-card" data-reveal style="--d:.05s" href="case-studies/fin-lit-ed.html">
-        <div class="project-media"><img src="images/card-fin-lit-ed-v10.jpg" alt="The interactive 3D map of US states from the Fin-Lit case study, with a Texas tooltip showing vulnerability and financial-strain figures" loading="lazy"></div>
-        <h3 class="project-title"><span class="t-num">No. 4</span>Fin-Lit Education</h3>
+      <a class="project-card" data-reveal style="--d:.05s" href="case-studies/slidevault.html" aria-labelledby="pt-slidevault">
+        <div class="project-media"><img src="images/card-slidevault-v10.jpg" alt="SlideVault cover: the search screen on desktop, in dark mode and on a phone, with a draft deck panel" loading="lazy"></div>
+        
+        <h3 class="project-title"><span class="t-num">No. 2</span><span id="pt-slidevault">SlideVault</span></h3>
         <div class="project-tags">
-          <span class="tag">Product Strategy</span>
-          <span class="tag">Data Viz</span>
-          <span class="tag">Research</span>
+          <span class="tag">Product Building</span>
+          <span class="tag">UX Design</span>
+          <span class="tag">Agentic Search &amp; Workflows</span>
         </div>
       </a>
-      <a class="project-card" data-reveal style="--d:.1s" href="case-studies/st-joes-hoes.html">
+      <a class="project-card" data-reveal style="--d:.1s" href="case-studies/ghar-se.html" aria-labelledby="pt-ghar-se" aria-describedby="pn-ghar-se">
+        <div class="project-media is-whole no-drift" style="--media-bg:#1a1410"><img src="images/card-ghar-se-v2.jpg" alt="Ghar Se logo in white over shelves of khakhra and snacks in a home in Ahmedabad" loading="lazy"></div>
+
+        <h3 class="project-title"><span class="t-num">No. 3</span><span id="pt-ghar-se">Ghar Se</span><span class="pt-private" id="pn-ghar-se"><svg class="pt-lock" viewBox="0 0 18 20" width="1.05em" height="1.15em" aria-hidden="true"><g transform="rotate(-7 9 11)"><path d="M5.1 8.6C4.9 6.2 5 3.1 8.6 2.5c3.6-.5 4.5 2.4 4.3 5.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2.4 9.3c3.8-.5 8.9-.6 13.2-.1.4 2.7.5 5.5.1 8.4-4.1.6-8.8.5-13 .1-.5-2.8-.5-5.6-.3-8.4z" fill="currentColor" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path d="M9.1 11.9c-1.1.1-1.5 1.5-.6 2.2.3.3.3.9.2 1.6.4.2.9.1 1.1-.1-.1-.7-.1-1.2.2-1.5.9-.8.4-2.1-.9-2.2z" fill="#faf8f3"/></g></svg>Email for access</span></h3>
+        <div class="project-tags">
+          <span class="tag">Product Design &amp; Strategy</span>
+          <span class="tag">UX Research</span>
+          <span class="tag">Image Gen</span>
+        </div>
+      </a>
+
+      <!-- Only shown on iPad mini to iPad Pro 11" portrait, to complete the 2 × 2 grid -->
+      <a class="project-card is-tablet-only" data-reveal style="--d:.15s" href="case-studies/st-joes-hoes.html">
         <div class="project-media"><img src="images/card-st-joes-hoes.jpg" alt="The residents of St. Joseph’s gathered around the communal dinner table" loading="lazy"></div>
         <h3 class="project-title"><span class="t-num">No. 6</span>St. Joe's Hoes</h3>
         <div class="project-tags">
           <span class="tag">Storytelling</span>
           <span class="tag">Documentary Film-making</span>
           <span class="tag">Ethnography</span>
-        </div>
-      </a>
-
-      <!-- Only shown on iPad mini to iPad Pro 11" portrait, to complete the 2 × 2 grid -->
-      <a class="project-card is-tablet-only" data-reveal style="--d:.15s" href="case-studies/excalidraw-attribution.html">
-        <div class="project-media is-whole" style="--media-bg:#fff"><img src="images/card-excalidraw.jpg" alt="Annotated before and after of the Excalidraw export dialog, with notes on the added formats, aspect ratios and default attribution mark" loading="lazy"></div>
-        <h3 class="project-title"><span class="t-num">No. 5</span>Made with Excalidraw</h3>
-        <div class="project-tags">
-          <span class="tag">UX Design</span>
-          <span class="tag">Open Source</span>
-          <span class="tag">Product Strategy</span>
         </div>
       </a>
     </div>
