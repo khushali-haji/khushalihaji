@@ -69,3 +69,31 @@
     })
     .catch(function () { /* footer is non-critical; fail quietly */ });
 })();
+
+// Nav rolls away on the way down and comes back on the way up. It lives here
+// because every page already loads this file.
+(function navScroll() {
+  var nav = document.querySelector('.nav, .topnav');
+  if (!nav) return;
+
+  var style = document.createElement('style');
+  style.textContent = '.nav-away { translate: 0 -110%; }';
+  document.head.appendChild(style);
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var own = getComputedStyle(nav).transition;
+    nav.style.transition = (own && own.indexOf('all 0s') !== 0 ? own + ', ' : '') + 'translate .35s ease';
+  }
+
+  var last = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - last) < 6 && y > 0) return;
+    var hide = y > last && y > nav.offsetHeight &&
+      !nav.classList.contains('open') && !nav.querySelector(':focus-visible');
+    nav.classList.toggle('nav-away', hide);
+    last = y;
+  }, { passive: true });
+
+  nav.addEventListener('focusin', function () { nav.classList.remove('nav-away'); });
+})();
