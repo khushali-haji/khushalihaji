@@ -263,6 +263,8 @@
       text-decoration: none;
       line-height: 1;
       transition: color 0.3s ease;
+      /* shave the pen strokes a touch: Caveat has no lighter weight */
+      -webkit-text-stroke: 0.3px #faf8f4;
     }
 
     .nav-brand:hover {
@@ -742,7 +744,7 @@
       /* padding enlarges the hover target; the column gap keeps the three
          hit-boxes from touching/overlapping each other */
       padding: 0.4em 0.3em;
-      color: rgba(24, 21, 18, 0.7);
+      color: var(--ink);
       user-select: none;
       transform-origin: center center;
       transition:
@@ -769,10 +771,10 @@
         inset 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Resting yellow swipe (added once the words have typed in). A touch more saturated
-       than a pale lemon so the difference-blend cursor inverts to a clear blue over it. */
+    /* Faint resting swipe (added once the words have typed in). Kept before .active so the
+       stronger hover swipe wins. */
     .word-trigger.lit::after {
-      background: rgba(245, 220, 80, 0.55);
+      background: rgba(245, 220, 80, 0.32);
     }
 
     .word-trigger.active {
@@ -1094,17 +1096,16 @@
       flex-direction: column;
       padding: 1.8rem 1.6rem;
       background: rgba(250, 248, 244, 0.9);
-      border: 1.5px solid rgba(40, 36, 33, 0.42);
+      border: 1px solid rgba(40, 36, 33, 0.28);
       border-radius: 2px;
       text-decoration: none;
       color: inherit;
-      box-shadow: 4px 4px 0 rgba(40, 36, 33, 0.1);
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
     }
 
     .project-card:hover {
       transform: translate(-3px, -3px);
-      box-shadow: 7px 7px 0 rgba(40, 36, 33, 0.14);
+      box-shadow: 6px 6px 0 rgba(40, 36, 33, 0.12);
     }
 
     /* Card images: sit above the number and title, bleed to the card edges,
@@ -1275,10 +1276,6 @@
       border-radius: 0;
       box-shadow: 3px 3px 0 rgba(40, 36, 33, 0.1);
       transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, gap 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    .about-btn span {
-      transition: transform 0.35s ease;
     }
 
     .about-btn:hover {
@@ -1990,20 +1987,10 @@
         <a class="nav-parent" href="about.html">About</a>
       </li>
       <li class="nav-item">
-        <a class="nav-parent" href="#">Product &amp; Design <i class="nav-caret" aria-hidden="true"></i></a>
-        <ul class="nav-drop">
-          <li><a class="nav-child" href="#">Civic Tech &amp; UX</a></li>
-          <li><a class="nav-child" href="#">Content &amp; Graphic Design</a></li>
-          <li><a class="nav-child" href="#">Urban Design</a></li>
-        </ul>
+        <a class="nav-parent" href="design.html">Product &amp; Design</a>
       </li>
       <li class="nav-item">
-        <a class="nav-parent" href="#">Research &amp; Stories <i class="nav-caret" aria-hidden="true"></i></a>
-        <ul class="nav-drop">
-          <li><a class="nav-child nav-live" href="reporting.html">Journalism &amp; Reporting</a></li>
-          <li><a class="nav-child" href="#">Film &amp; Video</a></li>
-          <li><a class="nav-child" href="#">Essays</a></li>
-        </ul>
+        <a class="nav-parent" href="reporting-film.html">Reporting &amp; Film</a>
       </li>
       <li class="nav-item">
         <a class="nav-parent" href="#contact">Contact</a>
@@ -2041,17 +2028,16 @@
         </div>
       </div>
       <div class="hero-body">
-        <p>A <strong>researcher</strong> by heart, and a <strong>designer</strong> by consequence of filling
+        <p>A researcher by heart, and a designer by consequence of filling
           the gaps I find. Based in <strong>New York City</strong>, I'm seeking <strong class="hero-ask">product design and UX
           roles</strong> where I research, design, and use AI-native workflows to build digital products. I bring
           systems thinking to complex design challenges and
           <a href="https://en.wikipedia.org/wiki/Wicked_problem" target="_blank" rel="noopener"><strong>wicked problems</strong><span class="sr-only"> (opens in a new tab)</span></a>,
           always working within business goals and constraints.</p>
-        <p>My work has taken me from informal settlements in India to forests marked for carbon credits in Liberia,
-          from policy reporting in New York to AI products for conflict researchers. Trained as an <strong>urban
-            designer</strong>, retrained as a <strong>journalist</strong>, I bring a fact-checker's eye for accuracy and close understanding of the user's context to
-          <strong>UX, product design, and public-interest technology</strong>.
-        </p>
+        <p>My work has taken me from informal settlements in India to remote forests in Liberia,
+          from policy reporting in New York to building AI tools for researchers. Trained as an <strong>urban
+            designer</strong>, retrained as a <strong>journalist</strong>, I bring a groundedness in the user's context and a fact-checker's eye for accuracy to
+          UX, product design, and <strong>public-interest technology</strong>.</p>
       </div>
       <div class="hero-cta">
         <a class="hero-btn on" href="#featured">See work</a>
@@ -2136,7 +2122,7 @@
     </div>
 
     <div class="about-cta reveal">
-      <a class="about-btn" href="about.html">Learn more about me <span>&rarr;</span></a>
+      <a class="about-btn" href="about.html">More about me</a>
     </div>
   </section>
 

@@ -312,6 +312,13 @@
       max-width: 660px;
     }
 
+    /* Desktop and tablet landscape: lift the headline (the hover labels are placed from the
+       words, so they follow). Relative offset, so nothing else on the page moves. */
+    @media (min-width: 761px) and (orientation: landscape) and (min-height: 600px) {
+      .hero-title { position: relative; top: -16px; }
+    }
+
+    /* the argument, a step larger than the story under it */
     /* only phones in portrait fold the last three paragraphs; elsewhere the toggle is hidden */
     .read-more {
       display: none;
@@ -389,6 +396,8 @@
       text-decoration: none;
       line-height: 1;
       transition: color 0.3s ease;
+      /* shave the pen strokes a touch: Caveat has no lighter weight */
+      -webkit-text-stroke: 0.3px #faf8f4;
     }
 
     .nav-brand:hover {
@@ -771,13 +780,12 @@
       position: relative;
       /* padding enlarges the hover target */
       padding: 0.4em 0.3em;
-      color: #55534b;
-      /* hard offset shadow, same language as the hover cards; em so it scales with the heading */
-      text-shadow: 0.06em 0.06em 0 #e8cf6a;
+      /* The word itself is invisible and only holds the box, so the hover labels, which are
+         placed from it, never move. The thin letters you see are drawn by ::before. */
+      color: transparent;
       user-select: none;
       transition:
         color 0.5s var(--ease),
-        text-shadow 0.4s var(--ease),
         opacity 0.5s var(--ease),
         transform 0.5s var(--ease);
     }
@@ -803,9 +811,26 @@
         inset 0.4s var(--ease);
     }
 
-    .word-trigger.active {
+    .word-trigger::before {
+      content: attr(data-word);
+      position: absolute;
+      left: 50%;
+      top: 0.4em;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-weight: 200;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      transition: color 0.5s var(--ease);
+    }
+
+    .word-trigger.active::before {
       color: var(--teal);
-      text-shadow: none;
+    }
+
+    @media (forced-colors: active) {
+      .word-trigger { color: CanvasText; }
+      .word-trigger::before { content: none; }
     }
 
     /* the other roles step back while one is open */
@@ -940,8 +965,7 @@
       max-width: 660px;
       margin: 0 0 1.75rem;
       font-family: 'Inter', sans-serif;
-      font-style: italic;
-      font-weight: 400;
+      font-weight: 300;
       font-size: clamp(15px, 1.3vw, 18px);
       line-height: 1.85;
       letter-spacing: -0.01em;
@@ -960,7 +984,8 @@
 
     .ecotone dfn,
     .ecotone strong {
-      font-weight: 700;
+      font-style: normal;
+      font-weight: 400;
       color: var(--ink);
     }
 
@@ -1131,20 +1156,10 @@
 
     /* Tools, in short labelled lines */
     .kit-groups { display: grid; gap: 0.55rem; max-width: 840px; }
-    .kit-groups .kit-text { display: grid; grid-template-columns: 96px 1fr; gap: 0.9rem; }
-    .kit-groups .kit-text strong { color: #0a3d3d; }
+    .kit-groups .kit-group { display: grid; grid-template-columns: 96px 1fr; gap: 0.9rem; }
+    .kit-groups .kit-group strong { color: #0a3d3d; }
 
     /* Core skills: outlined tags, same family as the project card tags */
-    .tag.tag-core {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: #0a3d3d;
-      background: rgba(26, 107, 107, 0.08);
-      border-color: rgba(26, 107, 107, 0.45);
-      padding: 0.45em 0.8em;
-    }
-
     .tag {
       font-family: var(--mono);
       font-size: 10px;
@@ -1154,6 +1169,9 @@
       padding: 0.3em 0.7em;
       border: 1px solid rgba(26, 107, 107, 0.3);
     }
+
+    #toolkit .tag { font-size: 11px; border-radius: 2px; }
+    #toolkit .chips { gap: .4rem; }
 
     /* ─── 6 · Featured Projects (same cards as the landing page) ───────────── */
 
@@ -1317,7 +1335,7 @@
         gap: 0.7rem;
       }
 
-      .kit-groups .kit-text { grid-template-columns: 1fr; gap: 0.1rem; }
+      .kit-groups .kit-group { grid-template-columns: 1fr; gap: 0.1rem; }
 
       .projects-grid {
         grid-template-columns: 1fr 1fr;
@@ -1755,12 +1773,6 @@
       }
 
       /* core skills: lighter, outlined chips instead of solid dark blocks */
-      .tag.tag-core {
-        color: #0a3d3d;
-        background: rgba(26, 107, 107, 0.1);
-        border-color: rgba(26, 107, 107, 0.35);
-      }
-
       .currently {
         display: none;
       }
@@ -1854,6 +1866,26 @@
     #featured .project-media.no-drift img { transform: none; }
     #featured .project-title .pt-private { display: block; font-family: 'Inter', sans-serif; font-style: italic; font-weight: 400; font-size: 0.42em; letter-spacing: 0; color: #a8452f; margin-top: .45rem; }
     #featured .project-title .pt-lock { display: inline-block; vertical-align: -0.12em; margin-right: .2em; }
+
+    /* Toolkit: less bold, lighter rules */
+    #toolkit .kit-row { border-top-color: rgba(24, 21, 18, .14); }
+    #toolkit .kit-row > .kit-text strong { font-weight: 400; }
+
+    /* Comma lists with a little extra air after each comma and between lines */
+    #toolkit ul.kit-list { list-style: none; margin: 0; padding: 0; line-height: 2; }
+    #toolkit .kit-list li { display: inline; margin-right: .45em; }
+    #toolkit .kit-list li:not(:last-child)::after { content: ','; }
+    @media (min-width: 900px) { #toolkit .kit-list li { white-space: nowrap; } }
+    /* the long Adobe entry may wrap, so it starts on the same line as Canva */
+    #toolkit .kit-list li.kit-flow { white-space: normal; }
+    #toolkit .kit-gap { margin-right: .45em; }
+    #toolkit .kit-group { align-items: baseline; }
+    #toolkit .kit-group strong { line-height: 2; }
+
+    /* Featured cards: thin frame, shadow only on hover (matches the design page) */
+    #featured .project-card { border: 1px solid rgba(40, 36, 33, .28); box-shadow: none; }
+    #featured .project-card:hover { box-shadow: 6px 6px 0 rgba(40, 36, 33, .12); }
+    #featured .project-media { border-bottom: 1px solid rgba(40, 36, 33, .28); }
   </style>
   <script src="js/cursor-handoff.js"></script>
 </head>
@@ -1872,20 +1904,10 @@
         <a class="nav-parent" href="about.html">About</a>
       </li>
       <li class="nav-item">
-        <a class="nav-parent" href="#" aria-haspopup="true" aria-expanded="false">Product &amp; Design <i class="nav-caret" aria-hidden="true"></i></a>
-        <ul class="nav-drop">
-          <li><a class="nav-child" aria-disabled="true">Civic Tech &amp; UX<span class="sr-only"> (coming soon)</span></a></li>
-          <li><a class="nav-child" aria-disabled="true">Content &amp; Graphic Design<span class="sr-only"> (coming soon)</span></a></li>
-          <li><a class="nav-child" aria-disabled="true">Urban Design<span class="sr-only"> (coming soon)</span></a></li>
-        </ul>
+        <a class="nav-parent" href="design.html">Product &amp; Design</a>
       </li>
       <li class="nav-item">
-        <a class="nav-parent" href="#" aria-haspopup="true" aria-expanded="false">Research &amp; Stories <i class="nav-caret" aria-hidden="true"></i></a>
-        <ul class="nav-drop">
-          <li><a class="nav-child nav-live" href="reporting.html">Journalism &amp; Reporting</a></li>
-          <li><a class="nav-child" aria-disabled="true">Film &amp; Video<span class="sr-only"> (coming soon)</span></a></li>
-          <li><a class="nav-child" aria-disabled="true">Essays<span class="sr-only"> (coming soon)</span></a></li>
-        </ul>
+        <a class="nav-parent" href="reporting-film.html">Reporting &amp; Film</a>
       </li>
       <li class="nav-item">
         <a class="nav-parent" href="#contact">Contact</a>
@@ -1907,13 +1929,13 @@
 
       <h1 class="hero-title" data-reveal style="--d:.06s"
        >
-        <span class="role-group"><span class="word-trigger" data-key="urban" role="button" tabindex="0"
+        <span class="role-group"><span class="word-trigger" data-key="urban" data-word="Urban Designer" role="button" tabindex="0"
             aria-expanded="false" aria-label="Urban Designer: show related skills">Urban Designer</span><span
             class="role-arrow" aria-hidden="true">&rarr;</span></span>
-        <span class="role-group"><span class="word-trigger" data-key="journalist" role="button" tabindex="0"
+        <span class="role-group"><span class="word-trigger" data-key="journalist" data-word="Journalist" role="button" tabindex="0"
             aria-expanded="false" aria-label="Journalist: show related skills">Journalist</span><span
             class="role-arrow" aria-hidden="true">&rarr;</span></span>
-        <span class="role-group"><span class="word-trigger" data-key="ux" role="button" tabindex="0"
+        <span class="role-group"><span class="word-trigger" data-key="ux" data-word="UX &amp; Product Designer" role="button" tabindex="0"
             aria-expanded="false" aria-label="UX and Product Designer: show related skills">UX &amp; Product
             Designer</span>
           <span class="hover-invite" id="hoverInvite" aria-hidden="true">
@@ -1941,8 +1963,7 @@
         <p data-reveal style="--d:.14s">While AI has made building cheaper, <strong>it has not made judgment cheaper</strong>. Someone
           still has to decide the questions worth asking, whose problem is being solved, and how to describe a messy,
           "wicked" situation precisely enough that a model produces something useful. That is where my work lies. I move
-          between research, data, storytelling, and design, turning what people say and leave unsaid into something <span
-            class="hl">tangible and buildable</span>, wherever technology meets public life.</p>
+          between research, data, storytelling, and design, turning what people say and leave unsaid into something tangible and buildable, wherever technology meets public life.</p>
 
         <p data-reveal style="--d:.16s">Long before AI, reading fiction taught me how to read characters and layered stories, while studying
           urban design showed me how to read the non-fiction around me. I saw how economics governed the social fabric of our lives,
@@ -1951,16 +1972,16 @@
           writing, and into a fellowship at the World Resources Institute on
           <a href="https://womenstoriesofwate.wixsite.com/kahaanighar" target="_blank" rel="noopener noreferrer">water and sanitation access<span class="sr-only"> (opens in a new tab)</span></a> for women in Ahmedabad. From
           there I moved through fact-checking at an urban design magazine and scriptwriting with a theater collective.
-          Despite the change in medium, <span class="hl">the approach to research through systems thinking, and to build
-            public-facing narratives, remained</span>.</p>
+          Despite the change in medium, the approach to research through <span class="hl">systems thinking</span>, and to build
+            <span class="hl">public-facing narratives</span>, remained.</p>
 
         <p data-reveal>Seeking a bigger platform, I came to New York City to study journalism at CUNY's Newmark
-          Graduate School, specializing in <span class="hl">international reporting and documentary filmmaking</span>.
+          Graduate School, specializing in international reporting and documentary filmmaking.
           I covered immigrant communities for <a href="https://documentedny.com/author/khushali-haji/" target="_blank" rel="noopener noreferrer">Documented<span class="sr-only"> (opens in a new tab)</span></a> and others, on asylum policy, domestic violence, and cultural displacement. My <a href="case-studies/st-joes-hoes.html">short
             documentary</a> about immigrant women artists received a
           Special Jury Mention at the 2025 Woodstock Film Festival, and my reporting earned the
           <a href="https://www.silurians.org/past-guests-speakers-internal/kushali-haji" target="_blank" rel="noopener noreferrer">Dennis Duggan Award<span class="sr-only"> (opens in a new tab)</span></a>
-          from the Silurians Press Club. In Liberia, I co-reported two <span class="hl">first-reported investigations</span>
+          from the Silurians Press Club. In Liberia, I co-reported two first-reported investigations
           into carbon credit markets and foreign business influence with New Narratives, using my outsider identity to
           build trust with sources who were otherwise hard to reach. Journalism is where I learned to <strong>verify, listen, and storytell complexity</strong>.</p>
 
@@ -1968,20 +1989,20 @@
         <div class="prose-more" id="proseMore">
         <p data-reveal>Wanting to solve and not just document, I went back to my design roots. As
           Research and Engagement Lead with Urbanizer in Varanasi, I ran
-          <span class="hl">40+ interviews with officials and residents</span> for an infrastructure
+          40+ interviews with officials and residents for an infrastructure
           initiative serving 140 million annual visitors, and co-authored the report and video that helped win a second
-          round of funding. At <a href="https://onamap.org/" target="_blank" rel="noopener noreferrer">On a Map<span class="sr-only"> (opens in a new tab)</span></a>, I designed the <span class="hl">information architecture</span> for a live
+          round of funding. At <a href="https://onamap.org/" target="_blank" rel="noopener noreferrer">On a Map<span class="sr-only"> (opens in a new tab)</span></a>, I designed the information architecture for a live
           conflict-monitoring platform and structured 50+ conflict datasets. At <a href="https://seatatthetablefilm.com/" target="_blank" rel="noopener noreferrer">Seat at the Table<span class="sr-only"> (opens in a new tab)</span></a>, I built the
           documentary campaign's visual identity and designed content across web, social, and print for 20+ screenings
           across the U.S.
         </p>
 
-        <p data-reveal>Now, as an AI Product Builder at Pursuit, I <span class="hl">research, wireframe, prototype, and
-            ship</span>. I built
+        <p data-reveal>Now, as an AI Product Builder at Pursuit, I research, wireframe, prototype, and
+            ship. I built
           <a href="case-studies/conflict-lens.html">Conflict Lens</a>, an AI verification tool improved through AI evals
           and error analysis; <a href="case-studies/slidevault.html">SlideVault</a>, a search platform for M Moser
           Associates' 45 years of presentation slides; and <a href="case-studies/ghar-se.html">Ghar Se</a>, a platform for women in India selling
-          homemade food. Each is grounded in user research and iterative prototyping, an urban designer's systems thinking and a
+          homemade food. Each is grounded in <span class="hl">user research</span> and <span class="hl">iterative prototyping</span>, an urban designer's systems thinking and a
           reporter's verification, to build AI and digital products people can trust and enjoy.
         </p>
 
@@ -2047,34 +2068,39 @@
 
     <div class="kit-row" data-reveal style="--d:.05s">
       <span class="meta">Also</span>
-      <p class="kit-text"><strong>Usability testing</strong>, <strong>user flows</strong>, <strong>journey mapping</strong>, <strong>design systems</strong>, data visualization, accessibility (WCAG), UX writing,
-        competitive analysis, brand identity, editorial layout, video editing</p>
+      <ul class="kit-text kit-list">
+        <li>Usability testing</li> <li>User flows</li> <li>Journey mapping</li> <li>Design systems</li> <li>Data visualization</li> <li>Accessibility (WCAG)</li> <li>UX writing</li> <li>Competitive analysis</li> <li>Brand identity</li> <li>Editorial layout</li> <li>Video editing</li>
+      </ul>
     </div>
 
     <div class="kit-row" data-reveal style="--d:.05s">
       <span class="meta">Tools</span>
       <div class="kit-groups">
-        <p class="kit-text"><strong>Design</strong><span>Figma, FigJam, Miro, Canva, Adobe Creative Suite (Illustrator, Photoshop, InDesign, Premiere Pro)</span></p>
-        <p class="kit-text"><strong>AI &amp; build</strong><span>Claude Code, Cursor, Lovable, Google Antigravity, Google Stitch, GitHub, VS Code, Trello</span></p>
-        <p class="kit-text"><strong>Maps &amp; data</strong><span>Airtable, Excel, Google Sheets, Mapbox, QGIS</span></p>
+        <div class="kit-text kit-group"><strong>Design</strong><ul class="kit-list"><li>Figma</li> <li>FigJam</li> <li>Miro</li> <li>Canva</li> <li class="kit-flow">Adobe Creative Suite (Illustrator,<span class="kit-gap"></span> Photoshop,<span class="kit-gap"></span> InDesign,<span class="kit-gap"></span> Premiere Pro)</li></ul></div>
+        <div class="kit-text kit-group"><strong>AI &amp; build</strong><ul class="kit-list"><li>Claude Code</li> <li>Cursor</li> <li>Lovable</li> <li>Google Antigravity</li> <li>Google Stitch</li> <li>GitHub</li> <li>VS Code</li> <li>Trello</li></ul></div>
+        <div class="kit-text kit-group"><strong>Maps &amp; data</strong><ul class="kit-list"><li>Airtable</li> <li>Excel</li> <li>Google Sheets</li> <li>Mapbox</li> <li>QGIS</li></ul></div>
       </div>
     </div>
 
     <div class="kit-row" data-reveal>
       <span class="meta">Recognition</span>
-      <p class="kit-text"><strong>NYSCA Grant</strong> (2025) &middot; <strong>Woodstock Film Festival Special Jury Mention</strong> (2025) &middot;
-        <strong>Dennis Duggan Journalism Award</strong> (2024) &middot; <strong>Walter Lister International Travel Award</strong> (2024) &middot;
-        <strong>CEPT Valedictorian</strong> (2021) &middot; <strong>CEPT Essay Prize</strong> (2021) &middot; <strong>Berkeley Essay Prize</strong> (2020) &middot; <strong>Wipro Earthian</strong> (2020)</p>
+      <ul class="kit-text kit-list">
+        <li>NYSCA Grant (2025)</li> <li>Woodstock Film Festival Special Jury Mention (2025)</li> <li>Dennis Duggan Journalism Award (2024)</li> <li>Walter Lister International Travel Award (2024)</li> <li>CEPT Valedictorian (2021)</li> <li>CEPT Essay Prize (2021)</li> <li>Berkeley Essay Prize (2020)</li> <li>Wipro Earthian (2020)</li>
+      </ul>
     </div>
 
     <div class="kit-row" data-reveal>
       <span class="meta">Education</span>
-      <p class="kit-text"><strong>MA Journalism</strong>, CUNY Newmark &middot; <strong>B.Des Urban Design</strong>, CEPT University &middot; <strong>Google UX Design Certificate</strong></p>
+      <ul class="kit-text kit-list">
+        <li>MA Journalism (CUNY Newmark)</li> <li>B.Des Urban Design (CEPT University)</li> <li>Google UX Design Certificate</li>
+      </ul>
     </div>
 
     <div class="kit-row" data-reveal>
       <span class="meta">Languages</span>
-      <p class="kit-text">English, Hindi, Gujarati (fluent) &middot; Spanish (beginner)</p>
+      <ul class="kit-text kit-list">
+        <li>English (fluent)</li> <li>Hindi (fluent)</li> <li>Gujarati (fluent)</li> <li>Spanish (beginner)</li>
+      </ul>
     </div>
   </section>
 

@@ -211,6 +211,8 @@
       text-decoration: none;
       line-height: 1;
       transition: color 0.3s ease;
+      /* shave the pen strokes a touch: Caveat has no lighter weight */
+      -webkit-text-stroke: 0.3px #faf8f4;
     }
 
     .nav-brand:hover {
@@ -680,20 +682,10 @@
         <a class="nav-parent" href="about.html">About</a>
       </li>
       <li class="nav-item">
-        <a class="nav-parent" href="#">Product &amp; Design <i class="nav-caret"></i></a>
-        <ul class="nav-drop">
-          <li><a class="nav-child" href="#">Civic Tech &amp; UX</a></li>
-          <li><a class="nav-child" href="#">Content &amp; Graphic Design</a></li>
-          <li><a class="nav-child" href="#">Urban Design</a></li>
-        </ul>
+        <a class="nav-parent" href="design.html">Product &amp; Design</a>
       </li>
       <li class="nav-item">
-        <a class="nav-parent" href="#">Research &amp; Stories <i class="nav-caret"></i></a>
-        <ul class="nav-drop">
-          <li><a class="nav-child nav-live" href="reporting.html">Journalism &amp; Reporting</a></li>
-          <li><a class="nav-child" href="#">Film &amp; Video</a></li>
-          <li><a class="nav-child" href="#">Essays</a></li>
-        </ul>
+        <a class="nav-parent" href="reporting-film.html">Reporting &amp; Film</a>
       </li>
       <li class="nav-item">
         <a class="nav-parent" href="#contact">Contact</a>
